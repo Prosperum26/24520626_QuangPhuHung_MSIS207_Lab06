@@ -1,0 +1,53 @@
+# E2-06: MCP server qua stdio thật (npm run smoke -w mcp), 11/12/2026
+
+## Dự án Exercise_Lab06
+tools: check_env_leaks, audit_wcag_buttons
+check_env_leaks isError=false
+{
+  "clean": true,
+  "scanned": 81,
+  "findings": []
+}
+audit_wcag_buttons isError=false
+{
+  "clean": true,
+  "scanned": 10,
+  "findings": []
+}
+
+## Fixture cài sẵn secret giả + nút thiếu tên (thư mục tạm, không commit)
+tools: check_env_leaks, audit_wcag_buttons
+check_env_leaks isError=true
+{
+  "clean": false,
+  "scanned": 2,
+  "findings": [
+    {
+      "rule": "google-api-key",
+      "file": "src/config.ts",
+      "line": 1,
+      "message": "Nghi lộ secret (không in giá trị)"
+    }
+  ]
+}
+audit_wcag_buttons isError=true
+{
+  "clean": false,
+  "scanned": 1,
+  "findings": [
+    {
+      "rule": "clickable-non-interactive",
+      "file": "src/Bad.tsx",
+      "line": 3,
+      "message": "<div onClick> phải đổi thành <button>",
+      "snippet": "<div onClick={f}>"
+    },
+    {
+      "rule": "button-no-name",
+      "file": "src/Bad.tsx",
+      "line": 4,
+      "message": "<button> không có tên cho trình đọc màn hình (WCAG 4.1.2)",
+      "snippet": "<button type=\"button\" onClick={f} />"
+    }
+  ]
+}

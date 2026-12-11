@@ -45,10 +45,10 @@ Nguồn: slide 13, 14, 17, 26, 27.
 
 | ID | Việc | Xong khi |
 |---|---|---|
-| [ ] E2-01 | `McpServer` + `StdioServerTransport`, log ra stderr | Client MCP test (`@modelcontextprotocol/client` hoặc in-memory transport) list được tool |
-| [ ] E2-02 | Tool `check_env_leaks` (`readOnlyHint`, `outputSchema`, `structuredContent`, chặn thoát thư mục gốc) | Test: fixture có secret cài sẵn → phát hiện; dir không tồn tại → `isError: true` |
-| [ ] E2-03 | Tool `audit_wcag_buttons` (quét `.tsx`: `<div onClick>`, `<button>` không tên) | Test: fixture có nút không label → phát hiện |
-| [ ] E2-04 | `qaAgent` = `ToolLoopAgent` (`stopWhen: isStepCount(15)`, `toolApproval` cho `applyPatch`) | Test với mock model: dừng ≤ 15 bước; gọi `applyPatch` thì chờ approval |
+| [x] E2-01 | `McpServer` + `StdioServerTransport`, log ra stderr | Client MCP test (`@modelcontextprotocol/client` hoặc in-memory transport) list được tool |
+| [x] E2-02 | Tool `check_env_leaks` (`readOnlyHint`, `outputSchema`, `structuredContent`, chặn thoát thư mục gốc) | Test: fixture có secret cài sẵn → phát hiện; dir không tồn tại → `isError: true` |
+| [x] E2-03 | Tool `audit_wcag_buttons` (quét `.tsx`: `<div onClick>`, `<button>` không tên) | Test: fixture có nút không label → phát hiện |
+| [x] E2-04 | `qaAgent` = `ToolLoopAgent` (`stopWhen: isStepCount(15)`, `toolApproval` cho `applyPatch`) | Test với mock model: dừng ≤ 15 bước; gọi `applyPatch` thì chờ approval |
 | [ ] E2-05 | Playwright snapshot audit feed `/ex0` bằng `ariaSnapshot()` | `npm run e2e` pass |
 | [ ] E2-06 | Bằng chứng Sprint 3 | `evidence/ex2-*` |
 
