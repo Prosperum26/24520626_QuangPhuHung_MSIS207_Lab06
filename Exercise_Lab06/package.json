@@ -13,6 +13,7 @@
     "lint": "eslint .",
     "test": "npm run test --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
+    "audit": "npm run audit -w mcp",
     "e2e": "playwright test"
   },
   "devDependencies": {

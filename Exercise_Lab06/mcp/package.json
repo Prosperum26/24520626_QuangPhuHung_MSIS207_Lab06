@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "mcp": "tsx src/server.ts",
+    "audit": "tsx src/auditCli.ts",
     "smoke": "tsx src/smoke.ts",
     "snapshot": "tsx src/snapshot.ts",
     "agent": "tsx --env-file-if-exists=../.env src/agent/run.ts",
