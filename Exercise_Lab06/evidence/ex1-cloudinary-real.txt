@@ -1,0 +1,14 @@
+# E1-08: upload thật lên Cloudinary qua route của API, 11/12/2026
+Đăng nhập Firebase được giả lập (verifyToken giả); upload gọi từ Node, chưa bấm trên trình duyệt.
+
+đổi public_id sau khi ký -> Cloudinary 401
+upload ảnh PNG nhỏ bằng chữ ký của /sign -> Cloudinary 200
+POST /posts -> 201; mediaUrl https Cloudinary: true
+tải lại mediaUrl -> 200
+upload ảnh 6.0MB thẳng lên Cloudinary -> 200
+POST /posts ảnh quá cỡ -> 400 Ảnh quá 5MB hoặc sai định dạng
+ảnh quá cỡ còn trên Cloudinary: false
+đã dọn: true
+
+bundle web/dist có secret: không
+lịch sử git có secret: không

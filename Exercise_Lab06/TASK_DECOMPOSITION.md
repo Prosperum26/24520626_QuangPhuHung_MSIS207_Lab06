@@ -37,7 +37,7 @@ Nguồn: slide 10, 11, 12, 24, 25.
 | [x] E1-05 | api: route avatar qua Multer `memoryStorage` + `limits` + `fileFilter` + magic bytes (Challenge A) | Test: file `.png` chứa nội dung exe → 400; > 5MB → 413/400 |
 | [x] E1-06 | web: `MediaUpload` (kiểm client 5MB + MIME, `res.ok`, POST `FormData` thẳng lên Cloudinary với progress qua XHR, lỗi `role="alert"`, rồi `POST /posts`) | Test với fetch/XHR giả: nhánh 401, 400, thành công |
 | [x] E1-07 | Change Stream `posts` → Pusher `inserted` | Tạo post thì tab khác thấy ngay |
-| [ ] E1-08 | Bằng chứng Sprint 2: 400/401, upload thành công, grep bundle không có secret | `evidence/ex1-*` |
+| [x] E1-08 | Bằng chứng Sprint 2: 400/401, upload thành công, grep bundle không có secret | `evidence/ex1-*` |
 
 ## Exercise 2 (Sprint 3) → `mcp/src/`
 
