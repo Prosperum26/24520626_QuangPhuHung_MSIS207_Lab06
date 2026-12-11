@@ -31,7 +31,7 @@ Vì sao bonus và capstone nằm trong `Homework_Lab06/`: bonus nào cũng mở 
 
 ## Chạy nhanh
 
-Cần Node 22 trở lên, Docker và một tài khoản Cloudinary (lưu ảnh). MongoDB (replica set, cho Change Streams) chạy bằng [compose.yaml](compose.yaml):
+Cần Node 24.12 trở lên, Docker và một tài khoản Cloudinary (lưu ảnh). MongoDB (replica set, cho Change Streams) chạy bằng [compose.yaml](compose.yaml):
 
 ```bash
 docker compose up -d                   # mongo

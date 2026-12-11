@@ -19,20 +19,39 @@ Luật cho mọi AI agent làm việc trong repo này (Claude Code, Copilot, Cod
 - **Test/CI:** Vitest, Testing Library, supertest, MongoDB chạy bằng `compose.yaml`, Playwright, GitHub Actions. **Observability:** `@sentry/react`.
 - Thêm package ngoài danh sách: chạy `npm view <pkg> version` trước để chắc nó tồn tại, rồi ghi lý do vào `project-rules.md`.
 
-## 3. Lệnh kiểm chứng bắt buộc (chạy trong folder khối)
+### Code style
+
+- TypeScript `strict` + `noUncheckedIndexedAccess`; dữ liệu từ ngoài (req, API, Pusher, env, input tool) parse bằng Zod, type lấy từ `z.infer`.
+- Component React: function component, một component chính mỗi file, tên file `PascalCase.tsx`; hook `useXxx.ts`; module khác `camelCase.ts`.
+- Test đặt cạnh file được test (`*.test.ts(x)`), e2e ở `e2e/*.spec.ts`.
+- API/ESM import có đuôi `.js`. Không có Prettier: theo ESLint và style file đang sửa (2 space, nháy đơn, `;`).
+- Comment giải thích **vì sao**, kèm số slide khi là yêu cầu của đề.
+
+## 3. Setup và lệnh kiểm chứng bắt buộc
+
+Setup (Node ≥ 24.12, Docker):
+
+```bash
+docker compose up -d               # ở root: MongoDB replica set
+cd Exercise_Lab06                  # hoặc Homework_Lab06
+cp .env.example .env && npm ci
+npx playwright install chromium    # một lần mỗi máy, cho e2e
+```
+
+Lệnh bắt buộc, chạy trong folder khối:
 
 ```bash
 npm run typecheck   # tsc --noEmit, 0 lỗi
 npm run lint        # ESLint, 0 lỗi
 npm run test        # Vitest
 npm run build
-npm run e2e         # Playwright (khi task có UI)
+npm run e2e         # = npx playwright test (khi task có UI)
 ```
 
-Grep kiểm pattern cấm (phải ra 0 dòng, chạy ở root repo):
+Kiểm pattern cấm, chạy ở root (CI cũng chạy đúng file này):
 
 ```bash
-grep -rnE "ReactDOM\.render|gridfs|from 'form-data'|herokuapp\.com|firebase\.initializeApp|server\.tool\(|SSEServerTransport|maxSteps|useNewUrlParser|page\.accessibility" --include=*.ts --include=*.tsx Exercise_Lab06 Homework_Lab06 --exclude-dir=node_modules
+bash scripts/check-banned.sh
 ```
 
 ## 4. Pattern bị cấm
@@ -65,7 +84,7 @@ Gặp lỗi AI thật (API sai, package bịa, test xanh giả, lộ secret...) 
 - Hỏi người dùng trước khi commit hoặc push. Commit atomic, Conventional Commits, scope theo task: `feat(ex1): ...`, `feat(hw2-mcp): ...`, `feat(a1): ...`, `feat(capstone): ...`, `docs: ...`.
 - Chỉ `git add` đúng file của task. Không `--force`, không `--no-verify`, không thêm dòng `Co-Authored-By` (người dùng tự thêm).
 - Trước commit: quét diff đã stage tìm secret (`ya29\.`, `BEGIN PRIVATE KEY`, `private_key`, `AIza`, `CLOUDINARY_API_SECRET=.`).
-- PR (khi dùng GitHub): mô tả task ID, lệnh đã chạy, kết quả CI.
+- PR (khi dùng GitHub): điền [.github/pull_request_template.md](.github/pull_request_template.md); CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) xanh mới merge.
 
 ## 8. Trả lời
 

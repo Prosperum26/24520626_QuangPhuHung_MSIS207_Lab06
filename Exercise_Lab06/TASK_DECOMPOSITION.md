@@ -75,7 +75,7 @@ Contract workflow (`.github/workflows/ci.yml`, ở gốc Lab06 = gốc git):
 | Trigger | `push`, `pull_request` |
 | Job | `exercise` (`ubuntu-latest`, `working-directory: Exercise_Lab06`, `timeout-minutes: 15`). H3-05 thêm job `homework` vào cùng file |
 | Quyền / secret | `permissions: contents: read`; **không** dùng secret nào |
-| Node | 22, cache `npm` theo `Exercise_Lab06/package-lock.json` |
+| Node | 24 (`firebase` yêu cầu ≥ 24.12), cache `npm` theo `Exercise_Lab06/package-lock.json` |
 | MongoDB | `docker compose up -d --wait mongo` (dùng lại `compose.yaml`, có replica set) |
 | Thứ tự gate | `npm ci` → typecheck → lint → test → build → cài Chromium trên runner → e2e |
 | Khi fail | upload Playwright report/trace |

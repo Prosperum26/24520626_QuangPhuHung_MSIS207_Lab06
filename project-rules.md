@@ -14,7 +14,7 @@
 
 | Tầng | Chọn | Ghi chú |
 |---|---|---|
-| Runtime | Node 22+ (CI dùng 22) | [Cá nhân] slide 32 ghi 20, đã hết hạn hỗ trợ |
+| Runtime | Node 24.12+ (CI dùng 24) | [Cá nhân] slide 32 ghi 20, đã hết hạn hỗ trợ; `firebase` yêu cầu ≥ 24.12 |
 | Web | React 19, Vite 8, TS strict, Zod 4, `react-router` v7, CSS Modules, `pusher-js`, `firebase` modular | [Thầy] + [Lab 4] CSS Modules thay Tailwind |
 | API | Express 5, `mongoose@^8`, Zod 4, `firebase-admin` (import `firebase-admin/app`, `firebase-admin/auth`), `pusher`, `multer` ≥ 2.3.0 | [Lab 5] firebase-admin v14 không còn `admin.auth()` trên default export |
 | Storage | `cloudinary` v2, signed direct upload (Exercise và Homework) | [Cá nhân] xem design spec; MinIO bỏ vì không còn kéo được image |
