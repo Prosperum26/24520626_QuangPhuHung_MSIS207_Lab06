@@ -1,0 +1,14 @@
+# Gate chặn lỗi cài sẵn: chạy LOCAL trên clone sạch (chưa chạy trên GitHub), 11/12/2026
+HEAD: 25ad0bb docs(ex3): complete agents.md files and require node 24
+
+[typecheck] cài lỗi -> exit 2; gỡ ra -> exit 0
+    src/zz.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.
+[lint] cài lỗi -> exit 1; gỡ ra -> exit 0
+    1:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+[test] cài lỗi -> exit 1; gỡ ra -> exit 0
+    × cài lỗi 9ms
+    FAIL  src/zz.test.ts > cài lỗi
+[banned] cài lỗi -> exit 1; gỡ ra -> exit 0
+    Exercise_Lab06/web/src/zz.ts:1:export const url = '<URL heroku giả, đã che để không dính chính gate này>';
+[audit] cài lỗi -> exit 1; gỡ ra -> exit 0
+    clickable-non-interactive web/src/Zz.tsx:1 <div onClick> phải đổi thành <button>

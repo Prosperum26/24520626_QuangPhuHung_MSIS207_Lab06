@@ -1,0 +1,9 @@
+# Gates local Exercise 0-3 (Node 26; CI dùng Node 24 và chưa chạy), 11/12/2026
+check-banned.sh (Git Bash): sạch
+
+npm run typecheck -> exit 0
+npm run lint -> exit 0
+npm run test -> exit 0
+npm run build -> exit 0
+npm run audit -> exit 0
+npm run e2e -> exit 0

@@ -62,9 +62,9 @@ Nguồn: slide 15, 16 (liên quan: 17, 27, 32, 33). Làm theo thứ tự 3.1A �
 
 | ID | Việc | Xong khi |
 |---|---|---|
-| [ ] E3-01 | Root `AGENTS.md`: đối chiếu slide 15 + 27 (stack, setup, lệnh test, code style, giới hạn, quy tắc PR, pattern cấm). Bổ sung phần còn thiếu: mục **Setup** và **Code style** | Đủ 7 mục trên, mỗi mục là luật cụ thể kiểm được, không phải lời khuyên chung |
-| [ ] E3-02 | `Exercise_Lab06/AGENTS.md`: thêm lệnh `smoke`, `agent`, `snapshot`; bảng tool MCP (tên, input, output, read-only); giới hạn agent (15 bước, `applyPatch` cần duyệt, chỉ sửa `.ts/.tsx/.css`) | Không lặp lại nội dung root; khớp code trong `mcp/src/` |
-| [ ] E3-03 | Kiểm `AGENTS.md` nói đúng sự thật: chạy từng lệnh trong cả 2 file, chạy grep pattern cấm, mở từng link | Mọi lệnh exit 0; grep ra 0 dòng (hoặc sửa grep nếu bắt nhầm); không link chết |
+| [x] E3-01 | Root `AGENTS.md`: đối chiếu slide 15 + 27 (stack, setup, lệnh test, code style, giới hạn, quy tắc PR, pattern cấm). Bổ sung phần còn thiếu: mục **Setup** và **Code style** | Đủ 7 mục trên, mỗi mục là luật cụ thể kiểm được, không phải lời khuyên chung |
+| [x] E3-02 | `Exercise_Lab06/AGENTS.md`: thêm lệnh `smoke`, `agent`, `snapshot`; bảng tool MCP (tên, input, output, read-only); giới hạn agent (15 bước, `applyPatch` cần duyệt, chỉ sửa `.ts/.tsx/.css`) | Không lặp lại nội dung root; khớp code trong `mcp/src/` |
+| [x] E3-03 | Kiểm `AGENTS.md` nói đúng sự thật: chạy từng lệnh trong cả 2 file, chạy grep pattern cấm, mở từng link | Mọi lệnh exit 0; grep ra 0 dòng (hoặc sửa grep nếu bắt nhầm); không link chết |
 
 ### 3.1B — CI gates
 
@@ -82,11 +82,11 @@ Contract workflow (`.github/workflows/ci.yml`, ở gốc Lab06 = gốc git):
 
 | ID | Việc | Xong khi |
 |---|---|---|
-| [ ] E3-04 | Diễn tập CI ở local: clone sạch vào thư mục tạm (không có `.env`, không có file untracked), `npm ci` rồi chạy đủ gate | Mọi gate exit 0. Test/e2e nào ngầm phụ thuộc `.env` thì sửa ở đây |
-| [ ] E3-05 | Viết `ci.yml` theo contract trên | YAML parse được; lệnh trong workflow trùng với `AGENTS.md` |
-| [ ] E3-06 | Step chặn pattern cấm (grep ở `AGENTS.md` §3) | Cài thử một dòng cấm → step fail; gỡ ra → pass |
-| [ ] E3-07 | **(thêm)** `npm run audit -w mcp`: chạy 2 tool MCP lên chính repo, có vi phạm thì exit 1; thêm vào CI | Test: fixture cài lỗi → exit 1; repo hiện tại → exit 0 |
-| [ ] E3-08 | `.github/pull_request_template.md`: task ID, lệnh đã chạy, "bug fix có test tái hiện chưa?" (slide 15 gate 3) | File có đủ 3 mục |
+| [x] E3-04 | Diễn tập CI ở local: clone sạch vào thư mục tạm (không có `.env`, không có file untracked), `npm ci` rồi chạy đủ gate | Mọi gate exit 0. Test/e2e nào ngầm phụ thuộc `.env` thì sửa ở đây |
+| [x] E3-05 | Viết `ci.yml` theo contract trên | YAML parse được; lệnh trong workflow trùng với `AGENTS.md` |
+| [x] E3-06 | Step chặn pattern cấm (grep ở `AGENTS.md` §3) | Cài thử một dòng cấm → step fail; gỡ ra → pass |
+| [x] E3-07 | **(thêm)** `npm run audit -w mcp`: chạy 2 tool MCP lên chính repo, có vi phạm thì exit 1; thêm vào CI | Test: fixture cài lỗi → exit 1; repo hiện tại → exit 0 |
+| [x] E3-08 | `.github/pull_request_template.md`: task ID, lệnh đã chạy, "bug fix có test tái hiện chưa?" (slide 15 gate 3) | File có đủ 3 mục |
 | [ ] E3-09 | Chạy thật trên GitHub. **Cần bạn:** tạo repo và đồng ý push | Workflow xanh, link run ghi vào `evidence/ex3-ci.txt` |
 | [ ] E3-10 | Chứng minh gate chặn được: trên branch thử, lần lượt cài lỗi type, lint, test | Mỗi lỗi làm CI đỏ đúng step; lưu log/ảnh `evidence/ex3-gate-*`; xóa branch thử |
 
@@ -98,7 +98,7 @@ Format `ex3-career/SKILLS_MAP.md`: `| Kỹ năng | Trạng thái (có / một ph
 
 | ID | Việc | Xong khi |
 |---|---|---|
-| [ ] E3-11 | Dòng 1, 5, 6 (TS strict + Zod; AI verification; MCP + WCAG 2.2 AA): đã có code ở Ex 0–2 | Mỗi dòng có link file, hash commit thật và lệnh chạy ra kết quả |
-| [ ] E3-12 | Dòng 2, 3, 4 (React 19/Next.js; PostgreSQL + OAuth 2.1; CI/CD + observability): ghi đúng mức hiện có | Phần chưa làm (Next.js, PostgreSQL, OAuth, Sentry) ghi "chưa" hoặc "một phần", trỏ task bù (`A2`, `H3`); không khai khống |
+| [x] E3-11 | Dòng 1, 5, 6 (TS strict + Zod; AI verification; MCP + WCAG 2.2 AA): đã có code ở Ex 0–2 | Mỗi dòng có link file, hash commit thật và lệnh chạy ra kết quả |
+| [x] E3-12 | Dòng 2, 3, 4 (React 19/Next.js; PostgreSQL + OAuth 2.1; CI/CD + observability): ghi đúng mức hiện có | Phần chưa làm (Next.js, PostgreSQL, OAuth, Sentry) ghi "chưa" hoặc "một phần", trỏ task bù (`A2`, `H3`); không khai khống |
 | [ ] E3-13 | `AI_FAILURE_AUDIT.md`: viết các lỗi AI **thật** đã gặp ở Ex 0–3, đủ 4 phần (prompt, output sai, root cause, fix + test) | Mỗi mục có commit/test kiểm được; không bịa; thiếu prompt gốc thì ghi là thiếu |
 | [ ] E3-14 | Chốt bằng chứng: kiểm link trong `SKILLS_MAP.md`, cập nhật README, tick WBS | `evidence/ex3-*`; mọi link mở được |
