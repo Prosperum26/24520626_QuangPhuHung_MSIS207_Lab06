@@ -1,0 +1,8 @@
+# E3-09, E3-10: CI trên GitHub Actions, 11/12/2026
+
+main (xanh, e2e 4/4): https://github.com/Prosperum26/24520626_QuangPhuHung_MSIS207_Lab06/actions/runs/48750939569
+
+Branch thử, mỗi branch cài 1 lỗi (đã xóa branch sau khi lấy bằng chứng):
+gate/typecheck	failure	https://github.com/Prosperum26/24520626_QuangPhuHung_MSIS207_Lab06/actions/runs/48751226107	Gate 1 - TypeScript strict
+gate/lint	failure	https://github.com/Prosperum26/24520626_QuangPhuHung_MSIS207_Lab06/actions/runs/48751235680	Gate 2 - ESLint
+gate/test	failure	https://github.com/Prosperum26/24520626_QuangPhuHung_MSIS207_Lab06/actions/runs/48751244601	Gate 3 - Vitest

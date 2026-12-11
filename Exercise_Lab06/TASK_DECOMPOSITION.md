@@ -87,8 +87,8 @@ Contract workflow (`.github/workflows/ci.yml`, ở gốc Lab06 = gốc git):
 | [x] E3-06 | Step chặn pattern cấm (grep ở `AGENTS.md` §3) | Cài thử một dòng cấm → step fail; gỡ ra → pass |
 | [x] E3-07 | **(thêm)** `npm run audit -w mcp`: chạy 2 tool MCP lên chính repo, có vi phạm thì exit 1; thêm vào CI | Test: fixture cài lỗi → exit 1; repo hiện tại → exit 0 |
 | [x] E3-08 | `.github/pull_request_template.md`: task ID, lệnh đã chạy, "bug fix có test tái hiện chưa?" (slide 15 gate 3) | File có đủ 3 mục |
-| [ ] E3-09 | Chạy thật trên GitHub. **Cần bạn:** tạo repo và đồng ý push | Workflow xanh, link run ghi vào `evidence/ex3-ci.txt` |
-| [ ] E3-10 | Chứng minh gate chặn được: trên branch thử, lần lượt cài lỗi type, lint, test | Mỗi lỗi làm CI đỏ đúng step; lưu log/ảnh `evidence/ex3-gate-*`; xóa branch thử |
+| [x] E3-09 | Chạy thật trên GitHub. **Cần bạn:** tạo repo và đồng ý push | Workflow xanh, link run ghi vào `evidence/ex3-ci.txt` |
+| [x] E3-10 | Chứng minh gate chặn được: trên branch thử, lần lượt cài lỗi type, lint, test | Mỗi lỗi làm CI đỏ đúng step; lưu log/ảnh `evidence/ex3-gate-*`; xóa branch thử |
 
 > Nếu chưa push được: E3-09, E3-10 để trống; bằng chứng thay thế là log của E3-04 và chạy lỗi cài sẵn ở local (ghi rõ là local).
 
