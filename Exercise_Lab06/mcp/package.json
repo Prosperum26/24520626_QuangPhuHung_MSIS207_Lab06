@@ -14,9 +14,12 @@
     "@modelcontextprotocol/server": "^2.5.0",
     "ai": "^7.1.4",
     "playwright": "^1.66.0",
+    "typescript": "~6.0.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@playwright/mcp": "^0.0.87",
     "tsx": "^4.23.15"
   }
 }
