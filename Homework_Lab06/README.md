@@ -1,0 +1,52 @@
+# Homework Lab 06 (HW1–3, bonus A1–A4, capstone S3T Pulse)
+
+Một npm workspace theo repo tree slide 34: `apps/web`, `apps/api`, `packages/mcp-audit-server`, `tests/e2e`. HW1–3 dùng chung auth, database, Pusher và layout. Bonus mở rộng code của HW, còn capstone là app này cộng thêm Track A và trang hub.
+
+**Thầy chấm phần nào thì xem đúng mục của phần đó bên dưới.**
+
+## 1. Bản đồ tổng
+
+| Phần | Route / lệnh | Code web | Code api / package | Task ID | Bằng chứng |
+|---|---|---|---|---|---|
+| Nền dùng chung | – | `apps/web/src/lib/`, `apps/web/src/app/` | `apps/api/src/{env,db,auth,realtime}/` | `H0` | – |
+| **HW1** Media Social Platform | `/feed` | `apps/web/src/features/feed/` | `apps/api/src/routes/{media,posts}.ts`, `models/Post.ts` | `H1` | `evidence/hw1/` |
+| **HW2** MCP server + QA agent | `npm run mcp -w packages/mcp-audit-server` | – | `packages/mcp-audit-server/src/{tools,agent}/` | `H2` | `evidence/hw2/` |
+| **HW3** Man Dan FC tracker, CI, Sentry | `/streak` | `apps/web/src/features/streak/`, `apps/web/src/lib/observability.ts` | `apps/api/src/routes/streak.ts`, `../.github/workflows/ci.yml` | `H3` | `evidence/hw3/` |
+| **A1** Optimistic + idempotency + offline | `/feed` | `features/feed/` (`useOptimistic`, `offlineQueue.ts`) | `clientRequestId` unique trong `Post` | `A1` | `evidence/a1/` |
+| **A2** PostgreSQL RBAC + audit log | `/admin/audit` | `features/admin/` | `apps/api/prisma/`, `apps/api/src/rbac/` | `A2` | `evidence/a2/` |
+| **A3** MCP PR reviewer (Streamable HTTP) | `POST /mcp` | – | `packages/mcp-audit-server/src/http.ts`, `../.github/workflows/pr-review.yml` | `A3` | `evidence/a3/` |
+| **A4** Security + INP hardening | `/agent-console` | `features/agent-console/` | `apps/api/src/middleware/{security,magicBytes}.ts` | `A4` | `evidence/a4/` |
+| **Capstone** S3T Pulse | `/` (hub), `/pulse/reels` | `features/pulse/` | `apps/api/src/routes/{reels,petition}.ts` | `C` | `evidence/capstone/` |
+
+Trạng thái từng task: [TASK_DECOMPOSITION.md](TASK_DECOMPOSITION.md).
+
+## 2. Code dùng chung (dùng bởi)
+
+| File / folder | Vai trò | Dùng bởi |
+|---|---|---|
+| `apps/web/src/lib/firebase.ts`, `useAuthUser.ts` | Đăng nhập Firebase modular | HW1, A1, A2, C |
+| `apps/web/src/lib/api.ts` | `fetch` kiểm `res.ok` + parse Zod | Tất cả |
+| `apps/web/src/lib/usePusherChannel.ts` | Subscribe + cleanup chuẩn | HW1, HW3, C |
+| `apps/api/src/auth/verifyFirebaseToken.ts` | Bearer guard → 401 | HW1, HW3, A2, C |
+| `apps/api/src/realtime/` | Pusher server + Change Stream | HW1, HW3, C |
+
+## 3. Capstone S3T Pulse (bản gọn)
+
+Theo slide 40–45 nhưng giữ nhỏ:
+
+- **Hub `/`**: 2 thẻ Track A / Track B, số liệu live (chữ ký petition, chuỗi thua hiện tại).
+- **Track A** `#JusticeForHimassTanVuu`: reels dọc (scroll-snap, IntersectionObserver), nút ký petition `$inc` realtime, 1 tool WebMCP có consent (port từ Lab05 sang TS), `/public/llms.txt`.
+- **Track B** Man Dan FC: dùng lại `/streak` của HW3.
+- **Dual agent**: WebMCP (browser) + `mcp-audit-server` (HW2).
+- Không làm: Recoil Telemetry HUD đầy đủ, `/dossier/:id`, Kubernetes. Milestone M1–M4 ánh xạ trong WBS nhóm C.
+
+## 4. Chạy
+
+```bash
+docker compose up -d          # ở gốc Lab06 (thêm --profile bonus khi làm A2)
+cp .env.example .env
+npm install
+npm run dev                   # web :5173 + api :3001
+npm run typecheck && npm run lint && npm run test
+npm run e2e
+```
