@@ -25,7 +25,7 @@ Người dùng chọn A (11/12/2026).
 ├── AI_FAILURE_AUDIT.md        # 15% điểm
 ├── TASK_DECOMPOSITION.md      # WBS tổng
 ├── README.md                  # bài nào ở đâu
-├── compose.yaml               # mongo replica set + minio (+ postgres profile bonus)
+├── compose.yaml               # mongo replica set (+ postgres profile bonus)
 ├── .github/workflows/         # ci.yml (H3), pr-review.yml (A3)
 ├── docs/                      # Context.md, specs, prompt_logs
 ├── Exercise_Lab06/            # npm workspaces: web, api, mcp
@@ -55,7 +55,7 @@ Người dùng chọn A (11/12/2026).
 
 ## Quyết định của Claude (người dùng kiểm lại)
 
-- **Storage:** Exercise dùng Presigned PUT S3-compatible trên **MinIO local** (đúng code slide 25, không cần tài khoản); Homework/deploy dùng **Cloudinary signed** (slide 30, free không cần thẻ). R2/AWS không bắt buộc.
+- **Storage:** Cloudinary signed upload cho cả Exercise và Homework (người dùng chốt). Trước đó định dùng MinIO cho Exercise, nhưng image `minio/minio` không còn kéo được. Hệ quả: Ex 1 không theo đúng từng dòng code S3 Presigned PUT ở slide 24–25.
 - **LLM cho ToolLoopAgent:** model lấy từ env (`QA_AGENT_MODEL`), mặc định Gemini qua `@ai-sdk/google` (có free tier, slide 14 nhắc Gemini). Test dùng mock model, CI không cần key.
 - **Mongoose ghim `^8`** (npm latest đã là 9). **Node 22** trong CI thay cho 20 ở slide 32.
 - **CSS Modules** thay Tailwind (như Lab 4–5).

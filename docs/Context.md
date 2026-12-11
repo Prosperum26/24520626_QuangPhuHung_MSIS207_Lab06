@@ -675,7 +675,7 @@ Stack Overflow 2026, GitHub Octoverse 2026, State of React 2025, Stanford Digita
 | 11 | Mongoose version | Đề: Mongoose 8; npm `latest` = 9.x | Ghim `mongoose@^8` |
 | 12 | Node trong CI | Slide 32: `node-version: 20` | Dùng **22** (Node 20 đã hết hạn hỗ trợ 04/2026; máy local đang chạy 26) |
 | 13 | `structuredContent` | Slide 26 không có `outputSchema`; Sprint 3 + Challenge C bắt buộc | Mọi tool đều khai `outputSchema` và trả `structuredContent` |
-| 14 | Storage provider | Đề cho chọn R2 / S3 / Cloudinary | Exercise: Presigned PUT S3-compatible chạy local bằng **MinIO** (`compose.yaml`); Homework + deploy: **Cloudinary** signed (free, không cần thẻ) |
+| 14 | Storage provider | Đề cho chọn R2 / S3 / Cloudinary | **Cloudinary signed** cho cả Exercise, Homework và deploy (free, không cần thẻ). MinIO không dùng: image không còn kéo được |
 | 15 | Tailwind vs CSS Modules | Slide 4, 34 nhắc Tailwind | CSS Modules như Lab 4–5 |
 
 ---

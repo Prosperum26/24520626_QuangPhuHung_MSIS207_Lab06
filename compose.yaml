@@ -1,7 +1,7 @@
 # Dịch vụ local cho Lab 06. Chạy tại gốc Lab06:
-#   docker compose up -d                    -> mongo + minio (đủ cho Exercise và HW1–3)
+#   docker compose up -d                    -> mongo (đủ cho Exercise và HW1–3; ảnh lưu trên Cloudinary)
 #   docker compose --profile bonus up -d    -> thêm postgres (bonus A2)
-# Exercise và Homework dùng chung, khác tên database / bucket.
+# Exercise và Homework dùng chung, khác tên database.
 services:
   # MongoDB 8 replica set một node: Change Streams (feed delta, capstone) cần replica set.
   mongo:
@@ -21,37 +21,6 @@ services:
       retries: 10
       start_period: 10s
 
-  # MinIO: object storage tương thích S3, để thử Presigned PUT (slide 24–25) không cần tài khoản R2/AWS.
-  # Console: http://localhost:9001 (user/pass bên dưới chỉ dùng local).
-  minio:
-    image: minio/minio:latest
-    container_name: msis207-lab06-minio
-    command: ["server", "/data", "--console-address", ":9001"]
-    environment:
-      MINIO_ROOT_USER: lab06local
-      MINIO_ROOT_PASSWORD: lab06local-secret
-    ports:
-      - "9000:9000"
-      - "9001:9001"
-    volumes:
-      - minio-data:/data
-    restart: unless-stopped
-
-  # Tạo bucket + CORS cho upload trực tiếp từ trình duyệt, chạy một lần rồi thoát.
-  minio-init:
-    image: minio/mc:latest
-    depends_on:
-      - minio
-    entrypoint: >
-      /bin/sh -c "
-      until mc alias set local http://minio:9000 lab06local lab06local-secret; do sleep 1; done;
-      mc mb --ignore-existing local/lab06-exercise;
-      mc mb --ignore-existing local/lab06-homework;
-      mc anonymous set download local/lab06-exercise;
-      mc anonymous set download local/lab06-homework;
-      exit 0;
-      "
-
   # PostgreSQL cho bonus A2 (RBAC + moderation audit log). Chỉ bật khi cần.
   postgres:
     image: postgres:17
@@ -70,7 +39,5 @@ services:
 volumes:
   mongo-data:
     name: msis207-lab06-mongo-data
-  minio-data:
-    name: msis207-lab06-minio-data
   pg-data:
     name: msis207-lab06-pg-data

@@ -17,7 +17,7 @@
 | Runtime | Node 22+ (CI dùng 22) | [Cá nhân] slide 32 ghi 20, đã hết hạn hỗ trợ |
 | Web | React 19, Vite 8, TS strict, Zod 4, `react-router` v7, CSS Modules, `pusher-js`, `firebase` modular | [Thầy] + [Lab 4] CSS Modules thay Tailwind |
 | API | Express 5, `mongoose@^8`, Zod 4, `firebase-admin` (import `firebase-admin/app`, `firebase-admin/auth`), `pusher`, `multer` ≥ 2.3.0 | [Lab 5] firebase-admin v14 không còn `admin.auth()` trên default export |
-| Storage | Exercise: `@aws-sdk/client-s3` + `@aws-sdk/s3-request-presigner` trỏ MinIO local; Homework: `cloudinary` v2 signed | [Cá nhân] xem design spec |
+| Storage | `cloudinary` v2, signed direct upload (Exercise và Homework) | [Cá nhân] xem design spec; MinIO bỏ vì không còn kéo được image |
 | MCP | `@modelcontextprotocol/server` v2, `zod` v4 | [Thầy] slide 13, 26 |
 | Agent | `ai` v7 `ToolLoopAgent`; provider qua env, mặc định `@ai-sdk/google` | [Cá nhân] |
 | Test | Vitest + jsdom + Testing Library (web); Vitest + supertest + `mongodb-memory-server` replica set (api); Playwright (e2e) | [Lab 5] |
@@ -73,7 +73,7 @@ Contract → test đỏ → code tối thiểu → refactor. Một prompt AI = m
 ### 5.3 Media upload [Thầy, slide 10–12, 24–25, 30]
 
 - Luồng: `POST /api/v2/media/sign` (auth + Zod: MIME `image/jpeg|image/png|image/webp`, `size ≤ 5_242_880`) → client PUT/POST thẳng lên storage có progress (`XMLHttpRequest.upload.onprogress`) → `POST /api/v2/posts` lưu `{ caption, mediaUrl }`.
-- Presigned PUT: bind `ContentType`, `expiresIn: 120`. Key object: `evidence/<uid>/<timestamp>-<random>.<ext>`.
+- Cloudinary: server ký `{ timestamp, folder }` bằng `api_sign_request`, client POST `FormData` thẳng lên Cloudinary. Chữ ký không giới hạn được dung lượng, nên `POST /api/v2/posts` phải kiểm lại ảnh (bytes ≤ 5MB, format jpg/png/webp, đúng folder) trước khi lưu.
 - Server kiểm `mediaUrl` phải bắt đầu bằng base URL storage đã cấu hình (không lưu URL tùy ý).
 - Avatar nhỏ qua Multer (`memoryStorage`, `limits.fileSize`, `fileFilter`) + kiểm magic bytes (JPEG `FF D8 FF`, PNG `89 50 4E 47`, WebP `RIFF....WEBP`).
 

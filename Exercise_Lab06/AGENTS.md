@@ -25,6 +25,6 @@ npm install
 ## Giới hạn riêng
 
 - Code mỗi exercise ở đúng folder: `web/src/ex0-feed-core/`, `web/src/ex1-media-upload/`, `api/src/`, `mcp/src/`. Phần dùng chung của web ở `web/src/lib/`, `web/src/types/`.
-- Storage là MinIO local qua S3 SDK (`forcePathStyle: true`). Không dùng Cloudinary ở khối này.
+- Storage là Cloudinary signed upload, như khối Homework.
 - Task ID `E0`–`E3`, WBS: [TASK_DECOMPOSITION.md](TASK_DECOMPOSITION.md).
 - Không sửa `Homework_Lab06/` khi đang làm task `E*`.

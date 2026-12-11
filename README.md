@@ -7,7 +7,7 @@ Media Social Architecture, AI Agents for Web Dev và 2026 Career Readiness. Sinh
 | Bài | Nội dung | Thư mục | Hướng dẫn |
 |---|---|---|---|
 | Exercise 0 | `createRoot`, TS strict, auth hygiene, `FormData`, delta feed (Sprint 1) | [Exercise_Lab06/](Exercise_Lab06/), `web/src/ex0-feed-core/` | [README Exercise](Exercise_Lab06/README.md) |
-| Exercise 1 | Presigned storage, Express 5 signing API, Multer (Sprint 2) | [Exercise_Lab06/](Exercise_Lab06/), `web/src/ex1-media-upload/`, `api/` | [README Exercise](Exercise_Lab06/README.md) |
+| Exercise 1 | Signed direct upload (Cloudinary), Express 5 signing API, Multer (Sprint 2) | [Exercise_Lab06/](Exercise_Lab06/), `web/src/ex1-media-upload/`, `api/` | [README Exercise](Exercise_Lab06/README.md) |
 | Exercise 2 | Custom MCP server v2, ToolLoopAgent, Playwright MCP (Sprint 3) | [Exercise_Lab06/](Exercise_Lab06/), `mcp/` | [README Exercise](Exercise_Lab06/README.md) |
 | Exercise 3 | `AGENTS.md`, CI gates, kỹ năng 2026 (Sprint 3) | [AGENTS.md](AGENTS.md), [.github/workflows/](.github/workflows/), `Exercise_Lab06/ex3-career/` | [README Exercise](Exercise_Lab06/README.md) |
 | Homework 1 | Media Social Platform | [Homework_Lab06/](Homework_Lab06/), `apps/web/src/features/feed/`, `apps/api/` | [README Homework](Homework_Lab06/README.md) |
@@ -31,10 +31,10 @@ Vì sao bonus và capstone nằm trong `Homework_Lab06/`: bonus nào cũng mở 
 
 ## Chạy nhanh
 
-Cần Node 22 trở lên và Docker. MongoDB (replica set, cho Change Streams) và MinIO (object storage local cho Presigned PUT) chạy bằng [compose.yaml](compose.yaml):
+Cần Node 22 trở lên, Docker và một tài khoản Cloudinary (lưu ảnh). MongoDB (replica set, cho Change Streams) chạy bằng [compose.yaml](compose.yaml):
 
 ```bash
-docker compose up -d                   # mongo + minio
+docker compose up -d                   # mongo
 docker compose --profile bonus up -d   # thêm postgres cho bonus A2
 ```
 
