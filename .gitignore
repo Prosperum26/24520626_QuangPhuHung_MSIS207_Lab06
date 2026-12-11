@@ -1,0 +1,27 @@
+node_modules/
+dist/
+build/
+coverage/
+*.log
+*.tsbuildinfo
+
+# Secrets: chỉ commit .env.example (lộ secret: -20 điểm)
+.env
+.env.*
+!.env.example
+# Firebase Admin service account (để ngoài repo)
+*service-account*.json
+*firebase-adminsdk*.json
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Prisma (bonus A2) sinh client vào node_modules; migration thì commit
+# Report LaTeX (biên dịch trên Overleaf, giống Lab04/Lab05)
+docs/report_*
+
+# Cache deploy
+.firebase/
