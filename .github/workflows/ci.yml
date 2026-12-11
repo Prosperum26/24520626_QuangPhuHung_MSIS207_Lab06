@@ -1,0 +1,46 @@
+# CI gates của Lab 06 (slide 15, 32). Không dùng secret nào: test chạy với mock và MongoDB trong Docker.
+name: CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  exercise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Exercise_Lab06
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24 # firebase yêu cầu >= 24.12
+          cache: npm
+          cache-dependency-path: Exercise_Lab06/package-lock.json
+      - name: Banned patterns
+        working-directory: .
+        run: bash scripts/check-banned.sh
+      - name: MongoDB replica set
+        working-directory: .
+        run: docker compose up -d --wait mongo
+      - run: npm ci
+      - name: Gate 1 - TypeScript strict
+        run: npm run typecheck
+      - name: Gate 2 - ESLint
+        run: npm run lint
+      - name: Gate 3 - Vitest
+        run: npm run test
+      - run: npm run build
+      - name: Audit secret và WCAG (tool MCP)
+        run: npm run audit
+      - run: npx playwright install --with-deps chromium
+      - name: Gate 4 - Playwright
+        run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-results
+          path: Exercise_Lab06/test-results
+          if-no-files-found: ignore
