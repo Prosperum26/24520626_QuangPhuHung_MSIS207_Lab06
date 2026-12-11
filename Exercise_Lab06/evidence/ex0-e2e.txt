@@ -1,0 +1,4 @@
+# E0-08: npm run e2e (e2e/ex0.spec.ts kiểm console không có warning/error, nút >= 44x44)
+  ok 2 [chromium] › e2e\smoke.spec.ts:3:1 › trang chủ có landmark main và tiêu đề (373ms)
+  ok 1 [chromium] › e2e\ex0.spec.ts:8:1 › feed Sprint 1: không warning console, nút đủ 44px, dialog đăng nhập dùng được (2.2s)
+  2 passed (6.0s)

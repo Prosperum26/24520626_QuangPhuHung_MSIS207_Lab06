@@ -15,14 +15,14 @@ Nguồn: slide 7, 8, 9, 23.
 
 | ID | Việc | Xong khi |
 |---|---|---|
-| [ ] E0-01 | `PostSchema`, `StorySchema` (Zod) + type `Post`, `Story`, `PostProps`, `StoryProps` | Test parse hợp lệ / không hợp lệ |
-| [ ] E0-02 | `lib/firebase.ts` modular, khởi tạo chỉ khi có key; hook `useAuthUser` đăng ký `onAuthStateChanged` một lần | Test: gõ input không đăng ký lại (đếm số lần subscribe) |
-| [ ] E0-03 | `AuthDialog`: `<dialog>` native, `<label htmlFor={useId()}>`, `<form onSubmit>`, Zod validate credential, không `<center>` | Test: submit rỗng hiện lỗi `role="alert"`; label gắn đúng input |
-| [ ] E0-04 | `StoriesStrip`, `PostStream`, `PostCard` (Like / Verify / Share là `<button>` có `aria-pressed`, `aria-label`), `key={post._id}` | Test a11y role; không warning key |
-| [ ] E0-05 | `EvidenceUploadForm` shell: `FormData` native từ `<form>`, không set `Content-Type` | Test: payload là `FormData`, không import `form-data` |
-| [ ] E0-06 | `usePusherDelta`: prepend + dedupe `_id`, parse Zod, cleanup đủ 3 bước | Test với Pusher giả: event trùng không nhân đôi, unmount gọi `disconnect` |
-| [ ] E0-07 | Trang `/ex0` ghép các phần; seed dữ liệu mẫu | Mở `/ex0`, console không warning |
-| [ ] E0-08 | Bằng chứng Sprint 1 | `evidence/ex0-*` (ảnh, log console sạch) |
+| [x] E0-01 | `PostSchema`, `StorySchema` (Zod) + type `Post`, `Story`, `PostProps`, `StoryProps` | Test parse hợp lệ / không hợp lệ |
+| [x] E0-02 | `lib/firebase.ts` modular, khởi tạo chỉ khi có key; hook `useAuthUser` đăng ký `onAuthStateChanged` một lần | Test: gõ input không đăng ký lại (đếm số lần subscribe) |
+| [x] E0-03 | `AuthDialog`: `<dialog>` native, `<label htmlFor={useId()}>`, `<form onSubmit>`, Zod validate credential, không `<center>` | Test: submit rỗng hiện lỗi `role="alert"`; label gắn đúng input |
+| [x] E0-04 | `StoriesStrip`, `PostStream`, `PostCard` (Like / Verify / Share là `<button>` có `aria-pressed`, `aria-label`), `key={post._id}` | Test a11y role; không warning key |
+| [x] E0-05 | `EvidenceUploadForm` shell: `FormData` native từ `<form>`, không set `Content-Type` | Test: payload là `FormData`, không import `form-data` |
+| [x] E0-06 | `usePusherDelta`: prepend + dedupe `_id`, parse Zod, cleanup đủ 3 bước | Test với Pusher giả: event trùng không nhân đôi, unmount gọi `disconnect` |
+| [x] E0-07 | Trang `/ex0` ghép các phần; seed dữ liệu mẫu | Mở `/ex0`, console không warning |
+| [x] E0-08 | Bằng chứng Sprint 1 | `evidence/ex0-*` (ảnh, log console sạch) |
 
 ## Exercise 1 (Sprint 2) → `web/src/ex1-media-upload/`, `api/src/`
 
