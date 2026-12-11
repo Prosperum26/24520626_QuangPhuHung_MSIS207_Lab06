@@ -1,0 +1,3 @@
+POST /api/v2/posts không token -> 401 {"error":"Unauthorized"}
+POST /api/v2/posts token giả -> 401 {"error":"Unauthorized"}
+Change Stream -> Pusher thật -> pusher-js nhận 'inserted' trên channel 'posts', đúng caption: true

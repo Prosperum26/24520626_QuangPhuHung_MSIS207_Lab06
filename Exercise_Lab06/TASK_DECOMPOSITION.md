@@ -30,13 +30,13 @@ Nguồn: slide 10, 11, 12, 24, 25.
 
 | ID | Việc | Xong khi |
 |---|---|---|
-| [ ] E1-01 | api: `EnvSchema`, kết nối Mongoose 8, error middleware (`ZodError` → 400) | Test supertest: body sai → 400 |
-| [ ] E1-02 | api: `verifyFirebaseToken` (firebase-admin modular) | Test: thiếu/sai token → 401 |
-| [ ] E1-03 | api: model `Post` (`timestamps`, index `createdAt: -1`), `GET/POST /api/v2/posts` (`lean()`, limit 20), kiểm `mediaUrl` thuộc folder Cloudinary đã cấu hình và ảnh ≤ 5MB | Test với `mongodb-memory-server`, Cloudinary giả |
-| [ ] E1-04 | api: `POST /api/v2/media/sign` (Cloudinary `api_sign_request`, Zod MIME + size) | Test: > 5MB / MIME sai → 400, không token → 401, hợp lệ → có chữ ký, response không chứa API secret |
-| [ ] E1-05 | api: route avatar qua Multer `memoryStorage` + `limits` + `fileFilter` + magic bytes (Challenge A) | Test: file `.png` chứa nội dung exe → 400; > 5MB → 413/400 |
-| [ ] E1-06 | web: `MediaUpload` (kiểm client 5MB + MIME, `res.ok`, POST `FormData` thẳng lên Cloudinary với progress qua XHR, lỗi `role="alert"`, rồi `POST /posts`) | Test với fetch/XHR giả: nhánh 401, 400, thành công |
-| [ ] E1-07 | Change Stream `posts` → Pusher `inserted` | Tạo post thì tab khác thấy ngay |
+| [x] E1-01 | api: `EnvSchema`, kết nối Mongoose 8, error middleware (`ZodError` → 400) | Test supertest: body sai → 400 |
+| [x] E1-02 | api: `verifyFirebaseToken` (firebase-admin modular) | Test: thiếu/sai token → 401 |
+| [x] E1-03 | api: model `Post` (`timestamps`, index `createdAt: -1`), `GET/POST /api/v2/posts` (`lean()`, limit 20), kiểm `mediaUrl` thuộc folder Cloudinary đã cấu hình và ảnh ≤ 5MB | Test với MongoDB của compose, Cloudinary giả |
+| [x] E1-04 | api: `POST /api/v2/media/sign` (Cloudinary `api_sign_request`, Zod MIME + size) | Test: > 5MB / MIME sai → 400, không token → 401, hợp lệ → có chữ ký, response không chứa API secret |
+| [x] E1-05 | api: route avatar qua Multer `memoryStorage` + `limits` + `fileFilter` + magic bytes (Challenge A) | Test: file `.png` chứa nội dung exe → 400; > 5MB → 413/400 |
+| [x] E1-06 | web: `MediaUpload` (kiểm client 5MB + MIME, `res.ok`, POST `FormData` thẳng lên Cloudinary với progress qua XHR, lỗi `role="alert"`, rồi `POST /posts`) | Test với fetch/XHR giả: nhánh 401, 400, thành công |
+| [x] E1-07 | Change Stream `posts` → Pusher `inserted` | Tạo post thì tab khác thấy ngay |
 | [ ] E1-08 | Bằng chứng Sprint 2: 400/401, upload thành công, grep bundle không có secret | `evidence/ex1-*` |
 
 ## Exercise 2 (Sprint 3) → `mcp/src/`

@@ -1,0 +1,4 @@
+# E1-08 (11/12/2026)
+- vitest api (app.test.ts): 401 thiếu/sai token; 400 quá 5MB, MIME sai, ảnh người khác, file giả đuôi; 413 avatar > 5MB; response /sign không chứa API secret.
+- Quét web/dist: không có tên hay giá trị PUSHER_SECRET, không có tên CLOUDINARY_API_SECRET, không có "BEGIN PRIVATE KEY".
+- CHƯA có: upload thật lên Cloudinary (chưa có key).
