@@ -101,4 +101,4 @@ Format `ex3-career/SKILLS_MAP.md`: `| Kỹ năng | Trạng thái (có / một ph
 | [x] E3-11 | Dòng 1, 5, 6 (TS strict + Zod; AI verification; MCP + WCAG 2.2 AA): đã có code ở Ex 0–2 | Mỗi dòng có link file, hash commit thật và lệnh chạy ra kết quả |
 | [x] E3-12 | Dòng 2, 3, 4 (React 19/Next.js; PostgreSQL + OAuth 2.1; CI/CD + observability): ghi đúng mức hiện có | Phần chưa làm (Next.js, PostgreSQL, OAuth, Sentry) ghi "chưa" hoặc "một phần", trỏ task bù (`A2`, `H3`); không khai khống |
 | [ ] E3-13 | `AI_FAILURE_AUDIT.md`: viết các lỗi AI **thật** đã gặp ở Ex 0–3, đủ 4 phần (prompt, output sai, root cause, fix + test) | Mỗi mục có commit/test kiểm được; không bịa; thiếu prompt gốc thì ghi là thiếu |
-| [ ] E3-14 | Chốt bằng chứng: kiểm link trong `SKILLS_MAP.md`, cập nhật README, tick WBS | `evidence/ex3-*`; mọi link mở được |
+| [x] E3-14 | Chốt bằng chứng: kiểm link trong `SKILLS_MAP.md`, cập nhật README, tick WBS | `evidence/ex3-*`; mọi link mở được |
