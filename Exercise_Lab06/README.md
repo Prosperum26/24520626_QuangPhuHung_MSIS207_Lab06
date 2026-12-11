@@ -12,8 +12,8 @@ Một npm workspace gồm 3 project: `web` (React 19 + TS), `api` (Express 5 + T
 | **Ex 0.2** | `FormData` native, key `_id`, delta feed `usePusherDelta` | Sprint 1 | `/ex0` | [web/src/ex0-feed-core/](web/src/ex0-feed-core/) (`StoriesStrip`, `EvidenceUploadForm`, `PostStream`) | `E0-xx` |
 | **Ex 1.1** | Signed direct upload (Cloudinary) | Sprint 2 | `/ex1` | [web/src/ex1-media-upload/](web/src/ex1-media-upload/) (`MediaUpload`) | `E1-xx` |
 | **Ex 1.2** | Express 5 signing API, Mongoose 8 `Post`, Multer + magic bytes | Sprint 2 | `POST /api/v2/media/sign`, `/api/v2/posts` | [api/src/](api/src/) | `E1-xx` |
-| **Ex 2.1** | MCP server v2: `check_env_leaks`, `audit_wcag_buttons` | Sprint 3 | `npm run mcp -w mcp` | [mcp/src/](mcp/src/) | `E2-xx` |
-| **Ex 2.2** | `ToolLoopAgent` bounded + approval, Playwright snapshot audit | Sprint 3 | `npm run agent -w mcp`, `npm run e2e` | `mcp/src/agent/`, [e2e/](e2e/) | `E2-xx` |
+| **Ex 2.1** | MCP server v2: `check_env_leaks`, `audit_wcag_buttons` | Sprint 3 | `npm run mcp -w mcp`, `npm run smoke -w mcp` | [mcp/src/](mcp/src/) | `E2-xx` |
+| **Ex 2.2** | `ToolLoopAgent` bounded + approval, Playwright snapshot audit | Sprint 3 | `npm run agent -w mcp`, `npm run e2e`, `npm run snapshot -w mcp` (cần web chạy ở :4173) | `mcp/src/agent/`, [e2e/](e2e/) | `E2-xx` |
 | **Ex 3.1** | `AGENTS.md` phân cấp + CI gates | Sprint 3 | GitHub Actions | [../AGENTS.md](../AGENTS.md), [AGENTS.md](AGENTS.md), `../.github/workflows/ci.yml` | `E3-xx` |
 | **Ex 3.2** | Kỹ năng tuyển dụng 2026 → bằng chứng trong repo | Block 5 | – | [ex3-career/](ex3-career/) | `E3-xx` |
 

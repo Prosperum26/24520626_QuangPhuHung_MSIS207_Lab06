@@ -677,6 +677,7 @@ Stack Overflow 2026, GitHub Octoverse 2026, State of React 2025, Stanford Digita
 | 13 | `structuredContent` | Slide 26 không có `outputSchema`; Sprint 3 + Challenge C bắt buộc | Mọi tool đều khai `outputSchema` và trả `structuredContent` |
 | 14 | Storage provider | Đề cho chọn R2 / S3 / Cloudinary | **Cloudinary signed** cho cả Exercise, Homework và deploy (free, không cần thẻ). MinIO không dùng: image không còn kéo được |
 | 15 | Tailwind vs CSS Modules | Slide 4, 34 nhắc Tailwind | CSS Modules như Lab 4–5 |
+| 16 | `isError` khi phát hiện vi phạm | Slide 17: phát hiện secret / nút thiếu nhãn trả `isError: true`; slide 26: `isError` chỉ dùng cho lỗi chạy | Theo slide 17: có vi phạm → `isError: true` **kèm** `structuredContent`; lỗi chạy → `isError: true` chỉ có text |
 
 ---
 
