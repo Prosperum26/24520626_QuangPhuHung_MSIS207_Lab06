@@ -1,10 +1,14 @@
 import Pusher from 'pusher-js';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { PostSchema, type Post } from '../types/post';
 
 // Slide 23: chỉ chèn thêm bài mới (delta), không tải lại cả feed.
 export function usePusherDelta(initialPosts: Post[]) {
   const [posts, setPosts] = useState(initialPosts);
+
+  const addPost = useCallback((doc: Post) => {
+    setPosts((prev) => (prev.some((p) => p._id === doc._id) ? prev : [doc, ...prev]));
+  }, []);
 
   useEffect(() => {
     const key = import.meta.env.VITE_PUSHER_KEY;
@@ -14,15 +18,14 @@ export function usePusherDelta(initialPosts: Post[]) {
     channel.bind('inserted', (raw: unknown) => {
       const parsed = PostSchema.safeParse(raw);
       if (!parsed.success) return;
-      const doc = parsed.data;
-      setPosts((prev) => (prev.some((p) => p._id === doc._id) ? prev : [doc, ...prev]));
+      addPost(parsed.data);
     });
     return () => {
       channel.unbind_all();
       pusher.unsubscribe('posts');
       pusher.disconnect();
     };
-  }, []);
+  }, [addPost]);
 
-  return posts;
+  return { posts, addPost };
 }

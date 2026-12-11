@@ -8,7 +8,7 @@ import { usePusherDelta } from './usePusherDelta';
 import styles from './Ex0.module.css';
 
 export function Ex0Page() {
-  const posts = usePusherDelta(samplePosts);
+  const { posts } = usePusherDelta(samplePosts);
   const [notice, setNotice] = useState('');
 
   return (

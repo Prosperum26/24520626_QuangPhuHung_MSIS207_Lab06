@@ -35,8 +35,8 @@ describe('usePusherDelta', () => {
     act(() => fake.handler?.(incoming));
     act(() => fake.handler?.(incoming));
     act(() => fake.handler?.({ _id: 'hong' }));
-    expect(result.current).toHaveLength(samplePosts.length + 1);
-    expect(result.current[0]?._id).toBe('moi');
+    expect(result.current.posts).toHaveLength(samplePosts.length + 1);
+    expect(result.current.posts[0]?._id).toBe('moi');
   });
 
   it('unmount thì dọn đủ 3 bước', () => {
