@@ -16,7 +16,7 @@ Luật cho mọi AI agent làm việc trong repo này (Claude Code, Copilot, Cod
 - **Frontend:** React 19 (`createRoot`), TypeScript strict, Zod 4, Vite 8, React Router v7 (import từ `'react-router'`), CSS Modules, `pusher-js`, Firebase v10+ modular.
 - **Backend:** Express 5, Mongoose **8** (ghim `^8`), Zod 4, `cloudinary` (signed upload, cả Exercise và Homework), `multer` ≥ 2.3.0, `firebase-admin`.
 - **Agent:** `@modelcontextprotocol/server` v2 (+ `@modelcontextprotocol/server/stdio`), `ai` v7 (`ToolLoopAgent`, `isStepCount`), Playwright.
-- **Test/CI:** Vitest, Testing Library, supertest, `mongodb-memory-server`, Playwright, GitHub Actions. **Observability:** `@sentry/react`.
+- **Test/CI:** Vitest, Testing Library, supertest, MongoDB chạy bằng `compose.yaml`, Playwright, GitHub Actions. **Observability:** `@sentry/react`.
 - Thêm package ngoài danh sách: chạy `npm view <pkg> version` trước để chắc nó tồn tại, rồi ghi lý do vào `project-rules.md`.
 
 ## 3. Lệnh kiểm chứng bắt buộc (chạy trong folder khối)

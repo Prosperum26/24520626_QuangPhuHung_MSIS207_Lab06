@@ -18,7 +18,7 @@
 
 | ID | Việc | Xong khi |
 |---|---|---|
-| [ ] H1-01 | api: `Post` (index `createdAt: -1`, `timestamps`), `GET/POST /api/v2/posts` | supertest + memory server |
+| [ ] H1-01 | api: `Post` (index `createdAt: -1`, `timestamps`), `GET/POST /api/v2/posts` | supertest + MongoDB của compose |
 | [ ] H1-02 | api: `POST /api/v2/media/sign` Cloudinary (`api_sign_request`, folder `evidence-feed`), Zod MIME + size | 401 / 400 / 200 đúng; response không chứa API secret |
 | [ ] H1-03 | api: Change Stream `posts` → Pusher `inserted` | Tạo post thì client khác nhận |
 | [ ] H1-04 | web: `StoriesCarousel` (sự cố), `EvidencePostCard` (`<button aria-pressed>`, `loading="lazy"`, key ở `.map()`) | Test role/aria; không warning |

@@ -651,7 +651,7 @@ Stack Overflow 2026, GitHub Octoverse 2026, State of React 2025, Stanford Digita
 | Frontend | React 19.3, Vite 8, TypeScript strict, Zod 4, React Router v7, CSS Modules, `pusher-js`, `firebase` 13 (modular) |
 | Backend | Express 5.3, **Mongoose 8** (npm `latest` là 9: phải ghim `^8`), `@aws-sdk/client-s3` + `s3-request-presigner`, `cloudinary` 2, `multer` 2.5, `firebase-admin` 14 |
 | Agent | `@modelcontextprotocol/server` 2.5 (+ `/stdio`), `ai` 7 (`ToolLoopAgent`, `isStepCount`, `toolApproval`), `@playwright/mcp`, `chrome-devtools-mcp`, `@google/genai` |
-| Test / CI | Vitest, Testing Library, supertest, `mongodb-memory-server`, Playwright 1.66, GitHub Actions |
+| Test / CI | Vitest, Testing Library, supertest, MongoDB chạy bằng `compose.yaml`, Playwright 1.66, GitHub Actions |
 | Observability | `@sentry/react` 11 |
 | Bonus | Prisma + PostgreSQL (A2), IndexedDB (A1), Helmet hoặc header tự set (A4) |
 | Bỏ | `ReactDOM.render`, CRA, MUI v4 `makeStyles`, styled-components, Firebase v8, `gridfs-stream`, `multer-gridfs-storage`, `form-data` trong browser, Heroku, MCP v1 `server.tool()` + `SSEServerTransport`, `maxSteps` |

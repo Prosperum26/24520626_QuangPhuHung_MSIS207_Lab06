@@ -20,7 +20,7 @@
 | Storage | `cloudinary` v2, signed direct upload (Exercise và Homework) | [Cá nhân] xem design spec; MinIO bỏ vì không còn kéo được image |
 | MCP | `@modelcontextprotocol/server` v2, `zod` v4 | [Thầy] slide 13, 26 |
 | Agent | `ai` v7 `ToolLoopAgent`; provider qua env, mặc định `@ai-sdk/google` | [Cá nhân] |
-| Test | Vitest + jsdom + Testing Library (web); Vitest + supertest + `mongodb-memory-server` replica set (api); Playwright (e2e) | [Lab 5] |
+| Test | Vitest + jsdom + Testing Library (web); Vitest + supertest + MongoDB replica set của `compose.yaml` (api); Playwright (e2e) | [Lab 5] |
 | Observability | `@sentry/react` | [Thầy] slide 32 |
 
 Mỗi khối (`Exercise_Lab06/`, `Homework_Lab06/`) là một npm workspace root. Script chuẩn ở root khối: `dev`, `typecheck`, `lint`, `test`, `build`, `e2e`.
