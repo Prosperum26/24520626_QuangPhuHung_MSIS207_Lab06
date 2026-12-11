@@ -1,0 +1,60 @@
+# E2-05: browser_snapshot của /ex0 qua @playwright/mcp (Edge headless), 11/12/2026
+
+### Page
+- Page URL: http://127.0.0.1:4173/ex0
+- Page Title: Lab 06 · Exercise
+### Snapshot r1
+```yaml
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - heading "Lab 06 · Exercise" [level=1] [ref=e4]
+  - main [ref=e5]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - heading "#JusticeForHimassTanVuu" [level=2] [ref=e8]
+        - button "Đăng nhập" [ref=e9]
+      - region "Stories sự cố" [ref=e10]:
+        - list [ref=e11]:
+          - listitem [ref=e12]:
+            - strong [ref=e13]: Himass
+            - generic [ref=e14]: Công bố handcam
+            - time [ref=e15]: 1/12/2026
+          - listitem [ref=e16]:
+            - strong [ref=e17]: TanVuu
+            - generic [ref=e18]: Gửi log trận đấu
+            - time [ref=e19]: 1/12/2026
+          - listitem [ref=e20]:
+            - strong [ref=e21]: Mod
+            - generic [ref=e22]: Bắt đầu đối chiếu
+            - time [ref=e23]: 29/11/2026
+      - form "Gửi bằng chứng" [ref=e24]:
+        - generic [ref=e25]: Mô tả
+        - textbox "Mô tả" [ref=e26]
+        - generic [ref=e27]: Ảnh (JPG, PNG, WebP, tối đa 5MB)
+        - button "Ảnh (JPG, PNG, WebP, tối đa 5MB)" [ref=e28]
+        - button "Gửi bằng chứng" [ref=e29]
+      - status
+      - region "Bằng chứng" [ref=e30]:
+        - article [ref=e31]:
+          - generic [ref=e32]:
+            - heading "An" [level=3] [ref=e33]
+            - time [ref=e34]: 1/12/2026
+          - 'img "Handcam ván 3: tay không rời chuột khi ghìm tâm." [ref=e35]'
+          - paragraph [ref=e36]: "Handcam ván 3: tay không rời chuột khi ghìm tâm."
+          - generic [ref=e37]:
+            - button "Thích bài của An" [ref=e38]: Thích
+            - button "Xác minh bài của An" [ref=e39]: Xác minh
+            - button "Chia sẻ bài của An" [ref=e40]: Chia sẻ
+            - status
+        - article [ref=e41]:
+          - generic [ref=e42]:
+            - heading "Bình" [level=3] [ref=e43]
+            - time [ref=e44]: 30/11/2026
+          - img "Biểu đồ độ giật của Himass qua 20 loạt đạn." [ref=e45]
+          - paragraph [ref=e46]: Biểu đồ độ giật của Himass qua 20 loạt đạn.
+          - generic [ref=e47]:
+            - button "Thích bài của Bình" [ref=e48]: Thích
+            - button "Xác minh bài của Bình" [ref=e49]: Xác minh
+            - button "Chia sẻ bài của Bình" [ref=e50]: Chia sẻ
+            - status
+```
