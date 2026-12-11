@@ -48,7 +48,7 @@ npm run build
 npm run e2e         # = npx playwright test (khi task có UI)
 ```
 
-Kiểm pattern cấm, chạy ở root (CI cũng chạy đúng file này):
+Kiểm pattern cấm, chạy ở root bằng bash (Windows: **Git Bash**, vì `bash` trong PowerShell có thể là WSL); CI cũng chạy đúng file này:
 
 ```bash
 bash scripts/check-banned.sh
