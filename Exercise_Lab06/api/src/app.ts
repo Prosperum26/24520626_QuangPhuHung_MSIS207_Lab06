@@ -1,22 +1,40 @@
 import express, { type ErrorRequestHandler } from 'express';
+import multer from 'multer';
 import { ZodError } from 'zod';
+import type { MediaStore } from './media/mediaStore.js';
+import { verifyFirebaseToken, type VerifyToken } from './middleware/verifyFirebaseToken.js';
+import { mediaRouter } from './routes/media.js';
+import { postsRouter } from './routes/posts.js';
+
+export interface Deps {
+  verifyToken: VerifyToken;
+  media: MediaStore | null;
+}
 
 // Express 5 tự chuyển promise bị reject sang error middleware, route không cần try/catch (slide 11).
-export function createApp() {
+export function createApp({ verifyToken, media }: Deps) {
   const app = express();
   app.use(express.json({ limit: '100kb' }));
+  const auth = verifyFirebaseToken(verifyToken);
 
   app.get('/api/v2/health', (_req, res) => {
     res.json({ status: 'ok' });
   });
+  if (media) app.use('/api/v2/media', mediaRouter(auth, media));
+  else app.use('/api/v2/media', (_req, res) => void res.status(503).json({ error: 'Chưa cấu hình Cloudinary' }));
+  app.use('/api/v2/posts', postsRouter(auth, media));
 
   const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     if (err instanceof ZodError) {
       res.status(400).json({ error: 'Bad Request', issues: err.issues });
-      return;
+    } else if (err instanceof multer.MulterError) {
+      res.status(err.code === 'LIMIT_FILE_SIZE' ? 413 : 400).json({ error: err.message });
+    } else if (err?.type === 'entity.parse.failed') {
+      res.status(400).json({ error: 'JSON không hợp lệ' });
+    } else {
+      console.error(err);
+      res.status(500).json({ error: 'Internal Server Error' });
     }
-    console.error(err);
-    res.status(500).json({ error: 'Internal Server Error' });
   };
   app.use(errorHandler);
 

@@ -1,7 +1,34 @@
+import { initializeApp } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
+import mongoose from 'mongoose';
+import Pusher from 'pusher';
 import { createApp } from './app.js';
+import { EnvSchema } from './env.js';
+import { cloudinaryStore } from './media/mediaStore.js';
+import type { VerifyToken } from './middleware/verifyFirebaseToken.js';
+import { watchPosts } from './realtime/changeStream.js';
 
-const port = Number(process.env.PORT ?? 3001);
+const env = EnvSchema.parse(process.env);
+await mongoose.connect(env.MONGODB_URI);
 
-createApp().listen(port, () => {
-  console.log(`api listening on http://localhost:${port}`);
+// Xác minh ID token chỉ cần projectId, không cần service account.
+const firebaseAuth = env.FIREBASE_PROJECT_ID ? getAuth(initializeApp({ projectId: env.FIREBASE_PROJECT_ID })) : null;
+const verifyToken: VerifyToken = async (token) => {
+  if (!firebaseAuth) throw new Error('Chưa cấu hình Firebase');
+  const decoded = await firebaseAuth.verifyIdToken(token);
+  return { uid: decoded.uid, name: decoded.name ?? decoded.email?.split('@')[0] ?? 'user' };
+};
+
+const media =
+  env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET
+    ? cloudinaryStore({ cloudName: env.CLOUDINARY_CLOUD_NAME, apiKey: env.CLOUDINARY_API_KEY, apiSecret: env.CLOUDINARY_API_SECRET })
+    : null;
+
+if (env.PUSHER_APP_ID && env.PUSHER_KEY && env.PUSHER_SECRET && env.PUSHER_CLUSTER) {
+  const pusher = new Pusher({ appId: env.PUSHER_APP_ID, key: env.PUSHER_KEY, secret: env.PUSHER_SECRET, cluster: env.PUSHER_CLUSTER, useTLS: true });
+  watchPosts((channel, event, data) => pusher.trigger(channel, event, data));
+}
+
+createApp({ verifyToken, media }).listen(env.PORT, () => {
+  console.log(`api listening on http://localhost:${env.PORT} (cloudinary: ${media ? 'on' : 'off'})`);
 });
