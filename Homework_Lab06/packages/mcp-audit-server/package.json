@@ -1,0 +1,22 @@
+{
+  "name": "@hw/mcp-audit-server",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "mcp": "tsx src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.138",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "ai": "^7.1.4",
+    "playwright": "^1.66.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}
