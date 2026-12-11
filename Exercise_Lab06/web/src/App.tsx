@@ -1,4 +1,5 @@
 import { NavLink, Route, Routes } from 'react-router';
+import { Ex0Page } from './ex0-feed-core/Ex0Page';
 
 const exercises = [
   { path: '/ex0', label: 'Ex 0 · Feed core (Sprint 1)' },
@@ -30,7 +31,7 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/ex0" element={<Pending title="Exercise 0" />} />
+          <Route path="/ex0" element={<Ex0Page />} />
           <Route path="/ex1" element={<Pending title="Exercise 1" />} />
         </Routes>
       </main>

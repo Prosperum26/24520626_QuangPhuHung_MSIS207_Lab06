@@ -26,3 +26,7 @@ button {
   min-width: 44px;
   min-height: 44px;
 }
+
+header {
+  padding-inline: 1rem;
+}
