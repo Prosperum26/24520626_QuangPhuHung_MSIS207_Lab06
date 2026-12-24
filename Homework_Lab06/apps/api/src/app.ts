@@ -2,6 +2,7 @@ import express, { type ErrorRequestHandler } from 'express';
 import multer from 'multer';
 import { ZodError } from 'zod';
 import type { MediaStore } from './media/mediaStore.js';
+import { securityHeaders } from './middleware/security.js';
 import { verifyFirebaseToken, type VerifyToken } from './middleware/verifyFirebaseToken.js';
 import { mediaRouter } from './routes/media.js';
 import { postsRouter } from './routes/posts.js';
@@ -19,6 +20,7 @@ export interface Deps {
 // Express 5 tự chuyển promise bị reject sang error middleware, route không cần try/catch (slide 11).
 export function createApp({ verifyToken, media, origins = [], publish = null }: Deps) {
   const app = express();
+  app.use(securityHeaders);
   // Web và API deploy khác domain: chỉ origin trong CLIENT_ORIGIN được gọi API từ trình duyệt.
   app.use((req, res, next) => {
     const origin = req.headers.origin;
