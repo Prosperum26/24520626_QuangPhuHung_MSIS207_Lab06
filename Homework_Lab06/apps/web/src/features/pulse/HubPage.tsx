@@ -26,6 +26,9 @@ export function HubPage() {
   return (
     <div className={styles.page}>
       <h2>S3T Pulse: Verified Civic &amp; Media Hub</h2>
+      <button type="button">
+        <span aria-hidden="true">🔔</span>
+      </button>
       <div className={styles.cards}>
         <section aria-labelledby="track-a" className={styles.card}>
           <h3 id="track-a">Track A · #JusticeForHimassTanVuu</h3>
