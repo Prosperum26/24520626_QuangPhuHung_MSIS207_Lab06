@@ -1,0 +1,1221 @@
+  ⎿  Referenced file AgentConsolePage.test.tsx
+  ⎿  Referenced file AgentConsolePage.tsx
+  ⎿  Referenced file AgentConsole.module.css
+  ⎿  Referenced file useTokenStream.ts
+  ⎿  Referenced file ..\..\..\..\api\src\middleware\security.test.ts
+  ⎿  Referenced file ..\..\..\..\..\..\..\..\..\..\Users\quang\.claude\projects\
+     c--Dev-Projects-MSIS207-Labs\013b1b48-b8db-40ab-b227-c8a91a0f0891\tool-resu
+     lts\beff8p8jz.txt
+
+● <output> có role status là live region, nên trình đọc màn hình sẽ đọc từng
+  token, trái với ý định của comment. Mình chuyển sang <section> có aria-label.
+  · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+> <ide_opened_file>The user opened the file c:\Dev\Projects\MSIS207_Labs\245206
+  26_QuangPhuHung_MSIS207_Lab06\Homework_Lab06\.env in the IDE. This may or may
+  not be related to the current task.</ide_opened_file>
+  evidence nè tự lưu ik, U11 thì ok, mongodb thì lấy chuỗi cũ của lab05 bên.env
+  bển đi, sau đó hoàn thiện tất cả còn lại cuối cùng hãy chỉ mình những gì còn
+  lại cần mình làm
+
+> u09 cũng ok
+
+● Mình lưu evidence Sentry, rồi làm tiếp A4 → A3 (U-09 OK) → A2 (U-11 OK). Trước
+  hết mình chạy kiểm tra và commit phần A4-02 đang dở.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● All tests, typecheck and lint pass. Committing A4-02 as two commits.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Next, the Sentry screenshots. They show your public IP (<IP-da-che>) and city,
+  and the repo is public, so I'll black that out before saving.
+
+  Read 2 files, ran 2 shell commands (ctrl+o to expand)
+
+● The masking worked. Next I'll update the WBS for H3-04/U-02.
+
+  Searched for 1 pattern, ran 1 shell command (ctrl+o to expand)
+
+● Now MongoDB. I'm looking for the Lab05 .env and will list only key names, not
+  values.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● I'll add the Atlas URI to the Lab06 .env as a separate variable,
+  MONGODB_URI_ATLAS, pointing at database lab06_homework. Local dev and tests
+  keep using Docker. Then I'll check the connection.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● I'll start the API against Atlas on port 4100 for a quick check (this also
+  seeds the data), then stop it.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Atlas works: health returns 200, streak = 4, and there are 4 reels, so the
+  data is seeded. That closes U-05. Next is the A4-02 measurement script. I'll
+  check the existing structure first.
+
+  Searched for 1 pattern, ran 1 shell command (ctrl+o to expand)
+
+● I'm writing a measurement script that runs against the production build, with
+  the preview on localhost:5173 to match CORS and 4× CPU throttle so the
+  difference shows.
+
+● Write(Homework_Lab06\tests\e2e\inp-measure.mjs)
+  ⎿  Wrote 62 lines to Homework_Lab06\tests\e2e\inp-measure.mjs
+       1 // A4-02 (chạy tay, không nằm trong test suite): đo độ trễ tương
+          tác trên /agent-console khi token đang đổ về.
+       2 // Cần: api chạy ở :3001 (npm run dev -w apps/api) và bản build
+         web ở :5173
+       3 // (npm run build -w apps/web && npm run preview -w apps/web --
+         --port 5173 --strictPort).
+       4 // Dùng: node tests/e2e/inp-measure.mjs [baseUrl] [số lần mỗi ch
+         ế độ]
+       5 /* global process, console, PerformanceObserver, performance, wi
+         ndow */
+     … +57 lines (ctrl+o to expand)
+
+  Read 1 file, ran 3 shell commands · 2 failed (ctrl+o to expand)
+
+● The browser's Sentry headers are blocked by the API's CORS config, so every
+  API call fails preflight. I'm fixing the CORS config now. · summary
+
+  Searched for 4 patterns, ran 1 shell command (ctrl+o to expand)
+
+● Restarting the API with the fix and rerunning the measurement:
+
+  Searched for 1 pattern, ran 2 shell commands (ctrl+o to expand)
+
+● The claim matches the test (batched commits are less than half of naive).
+  Committing the CORS fix and the evidence separately:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Next is A4-03, the a11y audit. I'll use @axe-core/playwright (installed inside
+  the e2e workspace) for contrast and labels, plus my own checks for 44px
+  targets, focus-visible and Esc.
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Write(Homework_Lab06\tests\e2e\specs\a11y.spec.ts)
+  ⎿  Wrote 66 lines to Homework_Lab06\tests\e2e\specs\a11y.spec.ts
+       1 import AxeBuilder from '@axe-core/playwright';
+       2 import { expect, test, type Page } from '@playwright/test';
+       3 import { appendFileSync, mkdirSync } from 'node:fs';
+       4
+       5 // A4-03: audit a11y tự động cho mọi trang. axe-core kiểm contra
+         st 4.5:1, nhãn, landmark (WCAG 2.2 AA);
+       6 // phần axe không kiểm được thì tự kiểm: vùng bấm 44px, focus nh
+         ìn thấy được, không bẫy bàn phím.
+       7 const ROUTES = ['/', '/feed', '/streak', '/pulse/reels', '/agent
+         -console'];
+     … +59 lines (ctrl+o to expand)
+
+  Ran 2 shell commands · 1 failed (ctrl+o to expand)
+
+● I'm stopping the two servers I started for the measurement (API + preview),
+  then rerunning:
+
+  Ran 2 shell commands · 2 failed (ctrl+o to expand)
+
+● An axe rule is failing: scrollable-region-focusable. A scrollable region
+  (probably the StoriesCarousel) can't be scrolled from the keyboard. I'll check
+  that component.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● I'm making the scroll regions keyboard-focusable with tabIndex={0}, per
+  axe/WCAG 2.1.1, covering the carousel, reel feed and token output pane.
+  · summary
+
+  Ran 3 shell commands · 1 failed (ctrl+o to expand)
+
+● jsx-a11y and axe conflict over focusable scroll regions, so I'll disable the
+  lint rule per line with a reason. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Now I'll run the full gate set: lint, typecheck, web/API tests, the full e2e
+  suite with EVIDENCE writing, and banned patterns.
+
+  Ran 1 shell command · 1 failed (ctrl+o to expand)
+
+● Accessibility checks pass on all 5 routes. One e2e test failed on a Pusher
+  WebSocket warning, which is network noise from navigating away and shouldn't
+  occur in CI, and I'm now checking which test it was. · summary
+
+  Ran 3 shell commands · 2 failed (ctrl+o to expand)
+
+● The hub test fails every time when it navigates from Hub to /streak. I'll
+  check whether usePusherEvent creates a new socket per component.
+
+  Searched for 1 pattern, read 1 file (ctrl+o to expand)
+
+● Each hook currently opens its own WebSocket and closes it on unmount, which is
+  wasteful and closes sockets before they connect during navigation. I'm
+  switching to one shared client and only unsubscribing channels. · summary
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Writing the shared client and updating the hooks plus mocks:
+
+● Write(Homework_Lab06\apps\web\src\lib\usePusherEvent.ts)
+  ⎿  Added 24 lines, removed 7 lines
+       2  import { useEffect, useRef } from 'react';
+       3  import type { z } from 'zod';
+       4 
+       5 +// Một kết nối Pusher dùng chung cho cả app. Trước đây mỗi hook
+         + mở socket riêng và disconnect khi unmount:                    
+       6 +// chuyển trang Hub → Streak đóng socket trước khi nó kịp mở (l
+         +ỗi console "closed before the connection is established").     
+       7 +let shared: Pusher | null = null;                              
+       8 +const refs = new Map<string, number>();                        
+       9 +                                                               
+      10 +function client(key: string) {                                 
+      11 +  shared ??= new Pusher(key, { cluster: import.meta.env.VITE_PU
+         +SHER_CLUSTER ?? 'ap1' });                                      
+      12 +  return shared;                                               
+      13 +}                                                              
+      14 +                                                               
+      15  // Subscribe một event Pusher, parse bằng Zod, cleanup khi unmo
+          unt. Handler mới nhất đọc qua ref
+       6 -// nên effect chỉ chạy lại khi đổi channel/event (không mở sock
+         -et mới mỗi lần render).                                        
+      16 +// nên effect chỉ chạy lại khi đổi channel/event.              
+      17  export function usePusherEvent<T>(channelName: string, event: s
+          tring, schema: z.ZodType<T>, onData: (data: T) => void) {
+      18    const handler = useRef(onData);
+      19    useEffect(() => {
+     ...
+      23    useEffect(() => {
+      24      const key = import.meta.env.VITE_PUSHER_KEY;
+      25      if (!key) return undefined;
+      16 -    const pusher = new Pusher(key, { cluster: import.meta.env.V
+         -ITE_PUSHER_CLUSTER ?? 'ap1' });                                
+      26 +    const pusher = client(key);                                
+      27      const channel = pusher.subscribe(channelName);
+      18 -    channel.bind(event, (raw: unknown) => {                    
+      28 +    refs.set(channelName, (refs.get(channelName) ?? 0) + 1);   
+      29 +    const listener = (raw: unknown) => {                       
+      30        const parsed = schema.safeParse(raw);
+      31        if (parsed.success) handler.current(parsed.data);
+      21 -    });                                                        
+      32 +    };                                                         
+      33 +    channel.bind(event, listener);                             
+      34      return () => {
+      23 -      channel.unbind_all();                                    
+      24 -      pusher.unsubscribe(channelName);                         
+      25 -      pusher.disconnect();                                     
+      35 +      // Chỉ gỡ handler của mình; channel chỉ unsubscribe khi k
+         +hông còn component nào nghe.                                   
+      36 +      channel.unbind(event, listener);                         
+      37 +      const left = (refs.get(channelName) ?? 1) - 1;           
+      38 +      if (left > 0) refs.set(channelName, left);               
+      39 +      else {                                                   
+      40 +        refs.delete(channelName);                              
+      41 +        pusher.unsubscribe(channelName);                       
+      42 +      }                                                        
+      43      };
+      44    }, [channelName, event, schema]);
+      45  }
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● All green: web 45/45, e2e 10/10, lint and typecheck clean. Committing in two
+  pieces:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Next I'll run Lighthouse myself (U-08), installing lighthouse inside the e2e
+  workspace and using Playwright's Chromium, so you don't have to take
+  screenshots by hand.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Write(Homework_Lab06\tests\e2e\lighthouse.mjs)
+  ⎿  Wrote 30 lines to Homework_Lab06\tests\e2e\lighthouse.mjs
+       1 // H3-07 / A4-03 (chạy tay): Lighthouse cho các trang chính, dùn
+         g Chromium của Playwright (không cần cài Chrome).
+       2 // Cần api ở :3001 và bản build web (vite preview) ở baseUrl. Dù
+         ng: node tests/e2e/lighthouse.mjs [baseUrl]
+       3 /* global process, console */
+       4 import { chromium } from '@playwright/test';
+       5 import { launch } from 'chrome-launcher';
+       6 import lighthouse from 'lighthouse';
+       7 import { mkdirSync, writeFileSync } from 'node:fs';
+       8
+     … +22 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Accessibility is 100 on all 5 pages. SEO is 82, probably because of a missing
+  meta description; that's a one-line fix.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Three small fixes: a favicon (SVG), a meta description, and robots.txt.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● A11y, Best Practices and SEO are 100 on every page. I'll stop the servers I
+  started and write up the evidence.
+
+  Ran 5 shell commands (ctrl+o to expand)
+
+● The secret scan found 5 matches and the commit went through anyway; my command
+  didn't stop on the scan. It isn't pushed yet, so I'm checking what matched
+  before going further.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The match is a Firebase web API key that Lighthouse copied into its HTML
+  reports, and it's public by design but still breaks the no-keys rule. I'm
+  redacting it and the Sentry DSN, then amending the unpushed commit. · summary
+  Ran 1 shell command (ctrl+o to expand)
+
+● Clean. I'll also make lighthouse.mjs redact automatically so future runs can't
+  leak keys, then amend the commit.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● No keys anywhere in the tree. Pushing and watching CI:
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● While CI runs, I'll start A3 (MCP over Streamable HTTP). First I'm checking
+  what the MCP SDK version in the repo exports for HTTP.
+
+  Searched for 1 pattern, ran 3 shell commands (ctrl+o to expand)
+
+● The SDK exposes createMcpHandler, validateHostHeader and
+  SUPPORTED_PROTOCOL_VERSIONS. I'm checking testKit and server.ts next to keep
+  the code consistent. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● I'm writing http.ts: one fetch handler (easy to test without opening a port)
+  plus a small Node adapter bound to 127.0.0.1.
+
+● Write(Homework_Lab06\packages\mcp-audit-server\src\http.ts)
+  ⎿  Wrote 80 lines to Homework_Lab06\packages\mcp-audit-server\src\http.ts
+       1 import { createMcpHandler, SUPPORTED_PROTOCOL_VERSIONS, validate
+         HostHeader } from '@modelcontextprotocol/server';
+       2 import { createServer as createNodeServer, type IncomingMessage,
+          type ServerResponse } from 'node:http';
+       3 import { pathToFileURL } from 'node:url';
+       4 import { createServer } from './createServer.js';
+       5 import { ROOT } from './root.js';
+       6
+       7 // A3: MCP qua Streamable HTTP (slide 13, 33). Ba lớp chặn trước
+          khi tới server MCP:
+     … +73 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Writing the A3-01 tests (403 for a foreign Origin, 403 for a foreign Host, 400
+  for a bad version, 200 with a real client over HTTP):
+
+● Write(Homework_Lab06\packages\mcp-audit-server\src\http.test.ts)
+  ⎿  Wrote 55 lines to
+     Homework_Lab06\packages\mcp-audit-server\src\http.test.ts
+       1 import { Client } from '@modelcontextprotocol/client';
+       2 import { StreamableHTTPClientTransport } from '@modelcontextprot
+         ocol/client';
+       3 import type { AddressInfo } from 'node:net';
+       4 import { createMcpFetch, startHttpServer } from './http.js';
+       5
+       6 const ORIGIN = 'http://127.0.0.1:3333';
+       7 const fetchMcp = createMcpFetch({ allowedOrigins: [ORIGIN] });
+       8 const listTools = { jsonrpc: '2.0', id: 1, method: 'tools/list',
+          params: {} };
+     … +47 lines (ctrl+o to expand)
+
+  Ran 2 shell commands · 1 failed (ctrl+o to expand)
+
+● A3-01 passes (28/28 in the package). Before writing the review script (A3-02)
+  I'm checking the output shape of the two tools.
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● Write(Homework_Lab06\packages\mcp-audit-server\src\review.ts)
+  ⎿  Wrote 61 lines to
+     Homework_Lab06\packages\mcp-audit-server\src\review.ts
+      1 // A3-02: bot review cho PR. Mở MCP server HTTP (127.0.0.1, cổng
+        ngẫu nhiên), gọi tool qua Streamable HTTP như một
+      2 // client thật, gom kết quả thành bảng Markdown để workflow comme
+        nt lên PR.
+      3 // Slide dùng Gemini để viết nhận xét; không có key nên phần tóm
+        tắt dùng template cố định (ghi rõ trong report).
+      4 // Dùng: npm run review -w packages/mcp-audit-server -- <baseUrl
+        web đã build> [file output]
+      5 import { Client, StreamableHTTPClientTransport } from '@modelcont
+        extprotocol/client';
+     … +56 lines (ctrl+o to expand)
+
+  Read 1 file, ran 1 shell command · 1 failed (ctrl+o to expand)
+
+● Background command "Watch CI run" completed (exit code 0)
+
+● CI on the last push has finished, and the review bot flagged a heading-order
+  jump from h1 to h3 on the Hub page that axe misses. I'm also making the script
+  read structuredContent when the tool reports isError. · summary
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+● The source headings are correct (h1 → h2 → h3), so the problem is probably in
+  the tool's parser. I'll inspect the actual aria snapshot.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The HW2 tool's parser is skipping h2 headings whose names contain : or #, so
+  this is a false positive; I'm fixing the parser and adding a test. · summary
+
+  Searched for 1 pattern, read 1 file, ran 1 shell command (ctrl+o to expand)
+
+● Now the review.ts fix, so it reads structuredContent even when isError is set:
+
+● Update(Homework_Lab06\packages\mcp-audit-server\src\review.ts)
+  ⎿  Added 3 lines, removed 1 line
+      20 
+      21  async function call(name: string, args: Record<string, unknown>
+          ) {
+      22    const result = await client.callTool({ name, arguments: args
+          });
+      23 -  if (result.isError) return { clean: false, scanned: 0, findin
+         -gs: [{ rule: 'tool-error', file: String(args.url ?? args.dir), 
+         -line: 0, message: JSON.stringify(result.content).slice(0, 200) 
+         -}] } satisfies Report;                                         
+      23 +  // Tool báo isError khi có finding nhưng vẫn kèm structuredCo
+         +ntent; chỉ thiếu nó mới là lỗi chạy tool.                      
+      24 +  if (result.structuredContent) return result.structuredContent
+         + as Report;                                                    
+      25 +  return { clean: false, scanned: 0, findings: [{ rule: 'tool-e
+         +rror', file: String(args.url ?? args.dir), line: 0, message: JS
+         +ON.stringify(result.content).slice(0, 200) }] } satisfies Repor
+         +t;                                                             
+      26    return result.structuredContent as Report;
+      27  }
+      28 
+
+● Update(Homework_Lab06\packages\mcp-audit-server\src\review.ts)
+  ⎿  Removed 1 line
+      23    // Tool báo isError khi có finding nhưng vẫn kèm structuredCo
+          ntent; chỉ thiếu nó mới là lỗi chạy tool.
+      24    if (result.structuredContent) return result.structuredContent
+           as Report;
+      25    return { clean: false, scanned: 0, findings: [{ rule: 'tool-e
+          rror', file: String(args.url ?? args.dir), line: 0, message: JS
+          ON.stringify(result.content).slice(0, 200) }] } satisfies Repor
+          t;
+      26 -  return result.structuredContent as Report;                   
+      26  }
+      27 
+      28  const rows: string[] = [];
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Next A3-03: the PR review workflow. I'll reuse the setup from ci.yml.
+
+  Read 1 file (ctrl+o to expand)
+
+● Write(.github\workflows\pr-review.yml)
+  ⎿  Wrote 52 lines to .github\workflows\pr-review.yml
+       1 # A3-03: bot review PR bằng MCP server (Streamable HTTP) của Hom
+         ework_Lab06.
+       2 # Không dùng secret nào (không có key LLM, tóm tắt bằng template
+         ), nên PR từ fork cũng chạy được;
+       3 # với fork, GITHUB_TOKEN chỉ có quyền đọc nên chỉ ghi vào Job su
+         mmary, không comment.
+       4 name: PR review (MCP)
+       5 on:
+       6   pull_request:
+       7     types: [opened, synchronize, reopened]
+     … +45 lines (ctrl+o to expand)
+
+● Update(.github\workflows\pr-review.yml)  ⎿  Added 1 line, removed 1 line
+      34        - name: Chạy bản build (vite preview)
+      35          run: |
+      36            npm run preview -w apps/web -- --host 127.0.0.1 --por
+          t 4173 --strictPort &
+      37 -          npx wait-on --timeout 60000 http://127.0.0.1:4173    
+      37 +          for i in $(seq 1 30); do curl -sf http://127.0.0.1:41
+         +73 > /dev/null && exit 0; sleep 2; done; exit 1                
+      38        - name: Review qua MCP HTTP
+      39          id: review
+      40          continue-on-error: true
+
+● Committing the workflow and pushing. Then I'll open a demo PR with a
+  deliberate a11y bug so the bot comments ❌, push a fix so the comment flips to
+  ✅, and turn on branch protection (U-09).
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+● The bot caught the bug and commented ❌ on PR #1. Saving that comment as
+  evidence, then pushing the fix so it reruns:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The fix went through: the bot updated its comment to ✅ and all checks pass.
+  I'm setting up branch protection next, requiring only checks and leaving
+  direct pushes to main allowed. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Now I'll take a screenshot of the PR page (public) for evidence, then close
+  the demo PR without merging.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+● The screenshot looks right. Closing the demo PR, switching back to main and
+  writing the A3 evidence:
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● A3 is done. Next A2 (U-11 OK). I'll check the docker-compose bonus profile and
+  the planned A2 placeholders first.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Postgres 17 is up. Prisma CLI is at 8.0.1 while @prisma/client is still 7.x,
+  so v8 has probably changed its structure. I'll install it and inspect what
+  prisma init generates before writing code.
+
+  Ran 2 shell commands · 1 failed (ctrl+o to expand)
+
+● Prisma 8 has changed a lot ("contract", orm init). I'll try the scripted mode
+  in the scratchpad to see what it generates before deciding between v8 and v7.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Prisma 8 uses a new contract-based model, so I'm sticking with Prisma 7 for
+  the lab and will note that in the report. Removing the v8 install and the
+  scratch folder next. · summary
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● While the install runs, I'll write the Prisma schema and config.
+
+● Write(Homework_Lab06\apps\api\prisma\schema.prisma)
+  ⎿  Wrote 52 lines to Homework_Lab06\apps\api\prisma\schema.prisma
+       1 // A2 (slide 37): PostgreSQL chỉ giữ user, role và audit log kiể
+         m duyệt; post/reel/streak vẫn ở MongoDB.
+       2 // Slide ghi "Prisma": Prisma 8 (12/2026) đổi sang mô hình contr
+         act mới, bài này dùng Prisma 7 (generator prisma-client + adapte
+         r pg).
+       3 generator client {
+       4   provider = "prisma-client"
+       5   output   = "../src/generated/prisma"
+       6 }
+       7
+     … +45 lines (ctrl+o to expand)
+
+● Write(Homework_Lab06\apps\api\prisma.config.ts)
+  ⎿  Wrote 8 lines to Homework_Lab06\apps\api\prisma.config.ts
+      1 import { defineConfig } from 'prisma/config';
+      2
+      3 // DATABASE_URL lấy từ .env ở gốc Homework (script chạy với --env
+        -file). `generate` không cần kết nối nên để rỗng được.
+      4 export default defineConfig({
+      5   schema: 'prisma/schema.prisma',
+      6   migrations: { path: 'prisma/migrations' },
+      7   datasource: { url: process.env.DATABASE_URL ?? '' },
+      8 });
+
+● Background command "Install Prisma 7, view api config" completed (exit code 0)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Prisma 7 is installed. npm blocked postinstall scripts, though, and the
+  migrate engine may need one. Trying generate and migrate:
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Adding the append-only trigger and the default roles to the migration:
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+> Tiện phân cho 1 sub agent viết report latex những gì đã có hiện tại đi
+
+● Sure, I'll hand the LaTeX report to one subagent and keep working on A2 in
+  parallel. First a quick look at the existing Exercise report structure so it
+  can follow the same layout.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Agent(Write Homework LaTeX report)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+● The subagent is writing the LaTeX report in the background (only in
+  docs/report_homework_lab06/, no commits). Meanwhile I'll continue A2 and check
+  the shape of the generated client.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Now the RBAC store, middleware and route:
+
+● Write(Homework_Lab06\apps\api\src\rbac\store.ts)
+  ⎿  Wrote 53 lines to Homework_Lab06\apps\api\src\rbac\store.ts
+       1 import { PrismaPg } from '@prisma/adapter-pg';
+       2 import { PrismaClient } from '../generated/prisma/client.js';
+       3
+       4 // A2: route chỉ phụ thuộc interface này, test dùng bản giả tron
+         g bộ nhớ, server dùng Prisma + PostgreSQL.
+       5 export interface AuditEntry {
+       6   id: string;
+       7   actorUid: string;
+       8   action: string;
+       9   targetId: string;
+     … +44 lines (ctrl+o to expand)
+● Write(Homework_Lab06\apps\api\src\rbac\requireRole.ts)
+  ⎿  Wrote 13 lines to Homework_Lab06\apps\api\src\rbac\requireRole.ts
+       1 import type { RequestHandler } from 'express';
+       2 import { requireUser } from '../middleware/verifyFirebaseToken.j
+         s';
+       3 import type { RbacStore } from './store.js';
+       4
+       5 // Dùng sau verifyFirebaseToken: 401 do middleware trước lo, ở đ
+         ây chỉ còn 403 khi thiếu role.
+       6 // Role tra theo Firebase uid trong PostgreSQL mỗi request (khôn
+         g tin role do client gửi lên).
+       7 export function requireRole(role: string, store: RbacStore): Req
+     … +7 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Write(Homework_Lab06\apps\api\src\routes\moderation.ts)
+  ⎿  Wrote 45 lines to Homework_Lab06\apps\api\src\routes\moderation.ts
+      1 import { Router, type RequestHandler } from 'express';
+      2 import mongoose from 'mongoose';
+      3 import { z } from 'zod';
+      4 import { requireUser } from '../middleware/verifyFirebaseToken.js
+        ';
+      5 import { Post } from '../models/Post.js';
+      6 import { requireRole } from '../rbac/requireRole.js';
+      7 import type { RbacStore } from '../rbac/store.js';
+      8
+      9 const VerifyBody = z.object({ reason: z.string().trim().max(200).
+     … +37 lines (~1 KB) (ctrl+o to expand)
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Next: package scripts, prisma.config that loads .env itself, and ignore rules
+  for the generated client.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Write(Homework_Lab06\apps\api\prisma.config.ts)
+  ⎿  Added 5 lines, removed 1 line
+       1 +import { existsSync } from 'node:fs';                          
+       2  import { defineConfig } from 'prisma/config';
+       3 
+       3 -// DATABASE_URL lấy từ .env ở gốc Homework (script chạy với --e
+         -nv-file). `generate` không cần kết nối nên để rỗng được.       
+       4 +// Prisma 7 không tự đọc .env: nạp .env ở gốc Homework (không g
+         +hi đè biến đã có, CI đặt sẵn DATABASE_URL).                    
+       5 +if (existsSync('../../.env')) process.loadEnvFile('../../.env')
+         +;                                                              
+       6 +                                                               
+       7 +// `generate` không cần kết nối nên DATABASE_URL để rỗng được. 
+       8  export default defineConfig({
+       9    schema: 'prisma/schema.prisma',
+      10    migrations: { path: 'prisma/migrations' },
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Now the tests: one with a fake store (401/403/201, no routes to edit or delete
+  logs), and one against real Postgres (append-only trigger, parameterized
+  insert, index).
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Write(Homework_Lab06\apps\api\src\rbac\rbac.test.ts)
+  ⎿  Wrote 77 lines to Homework_Lab06\apps\api\src\rbac\rbac.test.ts
+       1 import mongoose from 'mongoose';
+       2 import request from 'supertest';
+       3 import { createApp } from '../app.js';
+       4 import { Post } from '../models/Post.js';
+       5 import type { AuditEntry, RbacStore } from './store.js';
+       6
+       7 // Store giả trong bộ nhớ: test route và middleware, phần SQL th
+         ật ở pg.test.ts.
+       8 const logs: AuditEntry[] = [];
+       9 const roles: Record<string, string[]> = { mod: ['moderator'], us
+     … +69 lines (~3 KB) (ctrl+o to expand)
+
+● Write(Homework_Lab06\apps\api\src\rbac\pg.test.ts)
+  ⎿  Wrote 42 lines to Homework_Lab06\apps\api\src\rbac\pg.test.ts
+       1 import { execSync } from 'node:child_process';
+       2 import { createPrisma, grantRole, prismaRbacStore } from './stor
+         e.js';
+       3
+       4 // PostgreSQL thật của compose.yaml (docker compose --profile bo
+         nus up -d), database test riêng.
+       5 // migrate deploy tự tạo database nếu chưa có, rồi chạy migratio
+         n (kèm trigger append-only).
+       6 const url = process.env.DATABASE_TEST_URL ?? 'postgresql://lab06
+         :lab06local@localhost:5432/lab06_homework_test';
+     … +36 lines (ctrl+o to expand)
+
+  Ran 2 shell commands · 1 failed (ctrl+o to expand)
+
+● Prisma's reset would wipe the database, so I'm not bypassing that block; I'll
+  use the non-destructive migrate deploy and isolate test data with per-run IDs.
+  · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● 9/9 pass against real Postgres. Next: CI needs Postgres too, so I'm adding a
+  healthcheck to compose and starting the bonus profile in CI.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+› Message from general-purpose
+  Báo cáo đã viết xong và biên dịch được, ra PDF 27 trang.
+
+  **Vị trí file**
+  - `C:\Dev\Projects\MSIS207_Labs\24520626_QuangPhuHung_MSIS207_Lab06\docs\repor
+  t_homework_lab06\main.tex`
+  - `...\docs\report_homework_lab06\main.pdf` (bản đã biên dịch, giống Lab05 có
+  để sẵn `main.pdf` cạnh file tex)
+  - `...\docs\report_homework_lab06\figures\` (8 ảnh)
+
+  Ngoài thư mục này mình không sửa file nào. Không mở `.env`, không chạy npm
+  install, không commit.
+
+  **Các chương** (dùng lại preamble, bìa và các macro
+  `figwide`/`verifytable`/`sourcelinks` của report Exercise Lab06 và Homework
+  Lab05, thêm `listings`; tiêu đề đổi sang tiếng Việt kiểu "Chương N")
+  1. Tổng quan và kiến trúc: sơ đồ luồng dữ liệu, bảng phần → route → code, và
+  mục 1.1 "Chỗ slide sai và cách đã xử lý" (12 dòng dạng slide ghi X, thay bằng
+  Y, lấy từ Context.md §4)
+  2. HW1 Media Social Platform
+  3. HW2 MCP server và QA agent: ghi thẳng là chạy bằng **model kịch bản**, chưa
+  chạy với LLM thật
+  4. HW3 Man Dan FC, CI matrix, Sentry: ghi rõ dữ liệu là bịa để seed; Web
+  Vitals lấy từ ảnh Sentry (LCP 1756 ms, INP 48 ms, CLS 0)
+  5. Capstone S3T Pulse: hub, reels, petition `$inc` với stress test 50 request,
+  WebMCP shim và consent
+  6. Bonus A1: optimistic, idempotency, offline queue
+  7. Bonus A2: chỉ có một đoạn ngắn "đang hoàn thiện"
+  8. Bonus A3: MCP Streamable HTTP, PR #1 lần đầu fail rồi pass, branch
+  protection 3 check; ghi rõ bảng review sinh bằng template, không dùng Gemini
+  9. Bonus A4: helmet và magic bytes, bảng INP trước/sau (64 → 48 ms), bảng axe
+  5 trang, bảng Lighthouse (Accessibility 100 cả 5 trang; Performance của
+  `/streak` là 93 và `/agent-console` là 94, đã ghi là dưới 95)
+  10. Lỗi thật phát hiện trong quá trình làm: CORS chặn `sentry-trace`/`baggage`
+  (3530b9f), Pusher dùng chung một socket (c3145bb), aria snapshot YAML nháy
+  đơn (e85e148), flush offline gửi trùng (5eda84b). Lỗi flush không có commit
+  `fix` riêng, nó được sửa ngay trong commit feat 5eda84b.
+  11. Nộp bài và tài nguyên
+
+  Mỗi chương HW/Bonus đều theo thứ tự: yêu cầu đề → cách làm → code chính
+  (listing ngắn, đã bỏ comment tiếng Việt và chữ có dấu trong chuỗi để listings
+  không lỗi khi biên dịch, có ghi "rút gọn") → bằng chứng → link source. Mọi con
+  số lấy từ evidence. Report không có secret nào; ảnh Sentry là bản đã che IP
+  sẵn trong evidence, chỉ hiện trace ID và event ID.
+
+  **Ảnh đã dùng** (copy từ evidence): `logo-uit.png` (lấy từ report Exercise),
+  `hw1-feed.png`, `hw3-streak.png`, `hw3-sentry-issue.png`,
+  `hw3-sentry-web-vitals.png`, `capstone-hub.png`, `capstone-consent.png`,
+  `a3-pr1-bot-comment.png`. Không dùng `sentry-trace.png`,
+  `sentry-stacktrace.png`, `sentry-tags-context.png` vì trùng nội dung.
+  Lighthouse HTML không nhúng, chỉ đưa bảng điểm.
+
+  **Biên dịch:** máy không có `xelatex`/`latexmk` nhưng có sẵn `tectonic` (Lab05
+  cũng dùng), không cài thêm gì. Biên dịch thành công: không có lỗi, không
+  thiếu glyph tiếng Việt, chỉ còn một dòng tràn lề khoảng 5.7pt ở Chương 2 (gạch
+  đầu dòng HW1) và một số cảnh báo Underfull vô hại.
+
+  **Placeholder còn lại** (tìm chữ `TODO` trong main.tex)
+  - `% TODO A2`: Chương 7, có ghi sẵn dàn ý cần điền (compose postgres, Prisma
+  schema, `requireRole` → 403, audit log append-only, `/admin/audit`, ảnh trong
+  `evidence/a2/`).
+  - `% TODO deploy URL`: ở các chỗ sau
+    - macro `\weburl`/`\apiurl` ở đầu file, đang để giá trị
+  `TODO-web-url`/`TODO-api-url`
+    - câu "chưa deploy" ở Chương 1
+    - ghi chú kiểm lại Sentry, 401 và Pusher trên bản deploy ở Chương 4
+    - ghi chú C-06 ở Chương 5
+    - danh sách link ở Chương 11
+  - `% TODO prompt log homework`: Chương 11, hiện mới có `promtlog_ex.txt`.
+  - Bảng tổng kết Chương 11 đang ghi "Còn mở" là A2, deploy và
+  `AI_FAILURE_AUDIT.md` cho Homework (U-10); cần sửa khi xong.
+  - Report không ghi tổng số test toàn bộ vì evidence không có số tổng, chỉ có
+  A1: web 12/12 và API 2/2. Nếu muốn thêm thì chạy `npm run test` rồi điền vào
+  bảng Chương 11.
+
+● Agent "Write Homework LaTeX report" finished · 6m 12s
+
+● The report (27-page PDF) is done; I'll fill in the A2/deploy TODOs at the end.
+  Waiting on the API checks:
+
+  Read 1 file (ctrl+o to expand)
+
+● API 52/52. While typecheck/lint finish, I'll write the /admin/audit page.
+  First a look at api.ts:
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Background command "Full API tests, typecheck, lint" completed (exit code 0)
+
+  Read 1 file (ctrl+o to expand)
+
+● API typecheck and lint are clean. Committing the A2 API part before moving to
+  the web side:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Now the AuditPage:
+
+● Write(Homework_Lab06\apps\web\src\features\admin\AuditPage.tsx)
+  ⎿  Wrote 110 lines to
+     Homework_Lab06\apps\web\src\features\admin\AuditPage.tsx
+       1 import { useCallback, useEffect, useState } from 'react';
+       2 import { getAuditLogs, getMyRoles, getPosts, verifyPost } from '
+         ../../lib/api';
+       3 import { useAuthUser } from '../../lib/useAuthUser';
+       4 import type { AuditEntry } from '../../types/moderation';
+       5 import type { Post } from '../../types/post';
+       6 import styles from './Audit.module.css';
+       7
+       8 type State = { kind: 'loading' } | { kind: 'denied' } | { kind:
+         'error'; message: string } | { kind: 'ready'; posts: Post[]; log
+     … +103 lines (~4 KB) (ctrl+o to expand)
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Next, the unit test for AuditPage (mocking firebase the same way the other
+  tests do):
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● Write(Homework_Lab06\apps\web\src\features\admin\AuditPage.test.tsx)
+  ⎿  Wrote 60 lines to
+     Homework_Lab06\apps\web\src\features\admin\AuditPage.test.tsx
+       1 import { render, screen, within } from '@testing-library/react';
+       2 import userEvent from '@testing-library/user-event';
+       3 import { AuditPage } from './AuditPage';
+       4
+       5 const fake = vi.hoisted(() => ({ user: null as { uid: string; ge
+         tIdToken: () => Promise<string> } | null }));
+       6 vi.mock('../../lib/useAuthUser', () => ({ useAuthUser: () => fak
+         e.user }));
+       7
+       8 const post = { _id: 'p1', authorUid: 'a', username: 'An', captio
+     … +53 lines (~3 KB) (ctrl+o to expand)
+  Ran 1 shell command (ctrl+o to expand)
+
+● Web 48/48, typecheck and lint clean. Adding the e2e for /admin/audit (WBS
+  A2-04) and putting it in the a11y audit:
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● e2e 12/12, a11y is clean on all 6 routes. Next I'll collect A2 evidence: the
+  test output plus a direct psql demo of the append-only trigger.
+
+  Ran 1 shell command · 1 failed (ctrl+o to expand)
+
+● The evidence is as expected (the psql exit 1 comes from the UPDATE/DELETE that
+  the trigger deliberately blocks). Updating WBS/README/DEPLOY, then committing
+  and pushing:
+
+  Searched for 1 pattern, ran 4 shell commands (ctrl+o to expand)
+
+● While CI runs, I'll ask the report subagent to fill in the A2 chapter now that
+  it's done (it already has the report context).
+  ⎿  Resuming agent afa18e1
+
+● Now I'm waiting for CI and the subagent.
+
+  Read 1 file (ctrl+o to expand)
+
+● CI is still running; I'll wait for the notification.
+
+› Message from general-purpose
+  Chương 7 (A2) đã viết đầy đủ thay cho `% TODO A2`, và report biên dịch lại
+  bằng tectonic không lỗi (29 trang). Chỉ còn một dòng tràn lề 5.7pt có từ trước
+  ở Chương 2.
+
+  **Chương 7 có những gì:** yêu cầu đề (slide 37), cách làm, một listing gồm
+  `requireRole`, route `POST /moderation/posts/:id/verify` và trigger viết tay
+  trong migration, rồi bảng bằng chứng lấy từ `evidence/a2/tests.txt`. Đủ các ý
+  bạn yêu cầu:
+  - PostgreSQL chỉ có 4 bảng users/roles/user_roles/moderation_logs, bài đăng
+  vẫn ở MongoDB.
+  - Câu Prisma 7.10 đúng nguyên văn.
+  - `requireRole` tra role theo Firebase uid mỗi request, thiếu role thì 403.
+  - Append-only ở hai tầng: không có route sửa/xoá (404) và trigger chặn
+  UPDATE/DELETE/TRUNCATE; có kèm kết quả psql báo lỗi khi UPDATE/DELETE.
+  - Insert tham số hoá: chuỗi injection được lưu nguyên văn.
+  - Hai index `(target_id, action_timestamp)` và `role_id`.
+  - Không có `DATABASE_URL` thì `/moderation` trả 503.
+  - Lý do test dùng `migrate deploy` với id riêng mỗi lần chạy thay cho `migrate
+  reset`.
+  - Trang `/admin/audit` và e2e của nó; kết quả Vitest 9/9.
+  - Service postgres:17 ở profile bonus và lệnh CI mới.
+
+  **Sửa ở chỗ khác trong report:**
+  - Bảng "chỗ slide sai" ở mục 1.1: thêm dòng Prisma.
+  - Bảng bản đồ code ở Chương 1: bỏ "(đang làm)" ở dòng A2, thêm
+  `features/admin/`.
+  - Listing CI ở Chương 4: đổi thành `docker compose --profile bonus up -d
+  --wait mongo postgres`.
+  - Chương 9: bảng axe giờ có 6 route (thêm dòng `/admin/audit`: 18 passes, 0
+  violation, 7 phần tử focus được). Bảng Lighthouse vẫn 5 trang vì evidence chỉ
+  đo 5 trang.
+  - Bảng tổng kết Chương 11: A2 chuyển sang "Đã xong"; "Còn mở" chỉ còn deploy
+  H3-06, C-06 và `AI_FAILURE_AUDIT.md` (U-10).
+
+  **TODO còn lại trong `main.tex`:**
+  - `TODO deploy URL`: các macro `\weburl`/`\apiurl`, cùng các ghi chú ở Chương
+  1, 4, 5 và 11.
+  - `TODO prompt log homework`: ở Chương 11.
+
+  Mình chỉ sửa trong `docs/report_homework_lab06/`. Không mở `.env`, không chạy
+  npm install, không commit.
+
+  Files are in C:\Dev\Projects\MSIS207_Labs\24520626_QuangPhuHung_MSIS207_Lab06\
+  docs\report_homework_lab06:
+  - main.tex
+  - main.pdf
+
+  Read 1 file (ctrl+o to expand)
+
+● Agent "Write Homework LaTeX report" finished · 1m 50s
+
+● The report now includes the A2 chapter. Waiting on the final CI run:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Background command "Watch CI on main" completed (exit code 0)
+
+● Mình đã làm xong mọi phần tự làm được: A1–A4, Capstone, và evidence Sentry đã
+  lưu. Mọi thứ đã push, CI trên main xanh (cả 2 block).
+
+  Đã làm thêm trong lượt này
+
+  - Sentry (U-02): lưu 5 ảnh vào evidence/hw3/sentry-*.png. Repo public nên mình
+    đã che IP và thành phố của bạn trong ảnh.
+  - MongoDB (U-05): lấy chuỗi Atlas của Lab05 đưa vào .env (không commit), đặt ở
+    biến riêng MONGODB_URI_ATLAS trỏ tới database lab06_homework. Đã kết nối
+    thử và seed được: health 200, streak 4, 4 reels.
+  - A4:
+    - /agent-console: gom token theo frame thì event dài nhất giảm từ 64 xuống
+      48 ms.
+    - Audit bằng axe: 6 trang đều 0 lỗi, nút đủ 44px, có focus outline, không
+      bẫy bàn phím.
+    - Lighthouse mình tự chạy nên U-08 bạn không cần làm nữa: Accessibility,
+      Best Practices, SEO đều 100 trên cả 5 trang đo. Performance thấp nhất là
+      /streak 93 và /agent-console 94.
+  - A3 (U-09):
+    - MCP chạy qua HTTP, chỉ nghe 127.0.0.1. Origin hoặc Host lạ bị chặn 403,
+      MCP-Protocol-Version lạ thì trả 400.
+    - Workflow bot review PR không dùng secret. Mình mở PR #1 thử: bot comment
+      ❌ khi có lỗi, sau khi sửa thì chính comment đó chuyển ✅. PR đã đóng,
+      không merge.
+    - Đã bật branch protection cho main: PR phải pass 3 check. Bạn vẫn push
+      thẳng được vì protection không áp lên admin.
+  - A2 (U-11): postgres:17 với Prisma 7. Prisma 8 mới đổi hẳn sang mô hình
+    "contract", nên report ghi "slide ghi Prisma, thay bằng Prisma 7".
+    - Kiểm role ở middleware: không phải moderator thì 403.
+    - Audit log chỉ ghi thêm được: không có route sửa/xóa, và trigger trong
+      database chặn UPDATE/DELETE/TRUNCATE.
+    - Có trang /admin/audit. Test 9/9 chạy với Postgres thật.
+    - Prisma chặn lệnh xóa sạch database (migrate reset) nếu bạn chưa đồng ý,
+      nên mình không ép chạy; test dùng migrate deploy (không xóa dữ liệu).
+  - 4 lỗi thật tìm ra và đã sửa:
+    - Khi bật Sentry, preflight CORS chặn mọi lời gọi API.
+    - Mỗi hook mở một socket Pusher riêng, chuyển trang thì socket bị đóng trước
+      khi kịp kết nối.
+    - Tool HW2 báo nhảy heading giả với tên có dấu :.
+    - Báo cáo Lighthouse chép theo cả key Firebase trong bundle JS. Mình bắt
+      được trước khi push và đã che, script giờ tự che.
+  - Report LaTeX: subagent đã viết xong main.tex
+    (docs/report_homework_lab06/main.tex) và biên dịch ra main.pdf
+    (docs/report_homework_lab06/main.pdf), 29 trang, gồm cả chương A2. Thư mục
+    này nằm trong .gitignore (giống Lab05, bạn compile trên Overleaf).
+
+  Còn lại bạn cần làm
+
+  1. Deploy API lên Render (U-06): làm theo DEPLOY.md (Homework_Lab06/DEPLOY.md)
+     mục 2. Ở MONGODB_URI bạn dán giá trị của MONGODB_URI_ATLAS trong .env.
+     DATABASE_URL có thể bỏ trống, khi đó /admin/audit trên bản deploy trả 503.
+  2. Firebase Hosting (U-07): chạy npx firebase-tools login một lần (lệnh này mở
+     trình duyệt nên mình không làm thay được). Tạo site msis207-lab06 và thêm
+     domain vào Authorized domains. Xong bạn báo, mình build, deploy và kiểm
+     401, Pusher, Sentry trên bản live.
+  3. AI_FAILURE_AUDIT.md (U-10): phần này bạn tự viết. Gợi ý lấy từ các lỗi ở
+     trên, cộng thêm lỗi flush gửi trùng (A1) và test delta sai (HW3).
+  4. Report: sau deploy thì điền các chỗ TODO deploy URL, rồi thêm prompt log
+     Homework (TODO prompt log homework).
+  5. Không bắt buộc: chạy npm run rbac:grant -w apps/api -- <uid Firebase của
+     bạn> (lấy uid trong Firebase Console → Authentication), đăng nhập rồi mở
+     /admin/audit để chụp ảnh thật luồng moderator cho A2.
+
+  Container Postgres (msis207-lab06-postgres) vẫn đang chạy cạnh Mongo; không
+  cần thì tắt bằng docker compose --profile bonus stop postgres.
+
+> <ide_opened_file>The user opened the file c:\Dev\Projects\MSIS207_Labs\245206
+  26_QuangPhuHung_MSIS207_Lab06\Homework_Lab06\DEPLOY.md in the IDE. This may
+  or may not be related to the current task.</ide_opened_file>
+
+> ng | Invoke-Expression
+  PS C:\Dev\Projects\MSIS207_Labs> npx firebase-tools login
+  Need to install the following packages:
+  firebase-tools@16.0.1
+  Ok to proceed? (y)
+  npm error canceled
+  npm error A complete log of this run can be found in: C:\Users\quang\AppData\
+  Local\npm-cache\_logs\2026-12-24T14_34_22_196Z-debug-0.log
+  PS C:\Dev\Projects\MSIS207_Labs>
+  ủa mình nhớ mình tải r mà
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+● Firebase CLI 15.39.0 is still cached from Lab05 and already logged in, so I'll
+  pin that version to avoid the download and check that the old login token
+  still works. · summary
+
+  Ran 1 shell command · 1 failed (ctrl+o to expand)
+
+● npx keys its cache by the exact package spec, so the pinned version still
+  doesn't match. I'll call the cached binary directly:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The firebase-tools 15.39.0 cached from Lab05 is still logged in and lists the
+  project, so no new download or login is needed. I'm creating the Hosting site
+  msis207-lab06 in that project next. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● The site is up: https://msis207-lab06.web.app (in project msis207-lab05). I'll
+  add .firebaserc so deploy doesn't need --project, note this in DEPLOY/WBS,
+  then commit.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Bạn nhớ đúng, firebase-tools đã có sẵn và vẫn đang đăng nhập. Bản 15.39.0 cài
+  lúc làm Lab05 (10/12) vẫn nằm trong npx cache, và lệnh liệt kê project
+  Firebase chạy được.
+
+  npx đòi tải lại vì npx firebase-tools không ghi version thì luôn đi tìm bản
+  mới nhất. Bản 16.0.1 vừa ra mà chưa có trong cache nên nó hỏi cài. Bạn bấm hủy
+  là đúng, không cần tải.
+
+  Vì đã đăng nhập nên bước login của U-07 coi như xong. Mình đã làm luôn mấy
+  việc sau và đã commit, push:
+  - Tạo site Hosting msis207-lab06 trong project msis207-lab05, địa chỉ
+    https://msis207-lab06.web.app. Site hiện còn trống vì chưa deploy web.
+  - Thêm .firebaserc để lúc deploy khỏi phải ghi --project.
+  - Sửa DEPLOY.md (Homework_Lab06/DEPLOY.md) để deploy bằng npx
+    firebase-tools@15.39.0 ..., ghi rõ version thì không bị đòi tải lại.
+
+  Mình chưa deploy web, vì bản build cần biết URL của API trên Render. Bạn làm
+  theo thứ tự:
+  1. Render (U-06): tạo Web Service theo DEPLOY.md mục 2. Ở MONGODB_URI, bạn dán
+     giá trị MONGODB_URI_ATLAS có trong .env.
+  2. Firebase Console → Authentication → Settings → Authorized domains: thêm
+     msis207-lab06.web.app và msis207-lab06.firebaseapp.com. Thiếu bước này thì
+     popup đăng nhập Google trên bản live sẽ báo lỗi.
+  3. Gửi mình URL Render, mình sẽ build web với URL đó, deploy lên Hosting rồi
+     kiểm health, 401, Pusher và Sentry trên bản live.
+
+> mình đang deploy render, bạn tạo 1 file env.md GOM TẤT CẢ BIẾN ENV từ các
+  file .env lab 5 và lab 6 để deploy render để mình copy vào render tự động cho
+  dễ đi
+
+● The file will hold real secrets and the repo is public, so I'll add env.md to
+  .gitignore first and check that it's ignored before writing anything into it.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The ignore rule works. Next I'll generate the file, taking values from Lab06
+  first and falling back to Lab05 when Lab06 has none. No values get printed
+  here.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The file got written; only the console print failed on Vietnamese characters.
+  I'll print the source summary in ASCII:
+
+  Ran 2 shell commands (ctrl+o to expand)
+● File Homework_Lab06/env.md đã sẵn sàng, đủ 10 biến API cần, không biến nào
+  rỗng.
+
+  Cách dán: Render → service → Environment → Add from .env → copy nguyên khối
+  env trong file → Save, rebuild, and deploy.
+
+  Vì file có secret thật nên mình đã:
+  - thêm env.md vào .gitignore và kiểm tra là git đã bỏ qua nó (chỉ commit dòng
+    ignore);
+  - không in giá trị nào ra đây.
+
+  Dán xong bạn xóa file đi cũng được.
+
+  Có trong file: NODE_VERSION, MONGODB_URI (chuỗi Atlas), CLIENT_ORIGIN (2
+  domain Firebase Hosting), TRUST_PROXY, FIREBASE_PROJECT_ID, CLOUDINARY_URL,
+  PUSHER_APP_ID/KEY/SECRET/CLUSTER.
+
+  Mình không chép toàn bộ hai file .env lên Render, vì vài biến sẽ làm hỏng bản
+  deploy hoặc là thừa:
+  - MONGODB_URI local trỏ vào Docker trên máy bạn, Render không kết nối được.
+    Trong file mình dùng chuỗi Atlas thay vào.
+  - PORT do Render tự cấp.
+  - Các biến VITE_* là của web, chỉ dùng lúc build trên máy rồi đưa lên
+    Firebase.
+  - Postgres (A2), Gemini, MCP, service account đều không cần cho API trên
+    Render.
+
+  Lý do từng biến có ghi ở cuối file. Mọi giá trị đều lấy được từ .env Lab06,
+  không cần lấy thêm gì từ Lab05.
+
+  Khi Render chạy xong, bạn gửi mình URL https://<tên>.onrender.com để mình
+  build web, deploy lên Hosting và kiểm tra bản live.
+
+> <ide_opened_file>The user opened the file c:\Dev\Projects\MSIS207_Labs\245206
+  26_QuangPhuHung_MSIS207_Lab06\Homework_Lab06\env.md in the IDE. This may or
+  may not be related to the current task.</ide_opened_file>
+
+> cái a2 bắt buộc postgree à
+
+● A2 có yêu cầu PostgreSQL, nhưng chỉ là điều kiện của bài bonus. Bản deploy thì
+  không cần Postgres.
+
+  Về đề bài: slide 37 tên là "Polyglot Bridge (PostgreSQL + MongoDB)". Bài này
+  yêu cầu dùng hai loại database: user, role và audit log để ở PostgreSQL, còn
+  post, reel, streak vẫn ở MongoDB. Nếu bỏ Postgres thì A2 không còn đúng yêu
+  cầu. A2 lại là điểm cộng, không bắt buộc.
+
+  Về deploy:
+  - Mình đã viết code sao cho Postgres là tùy chọn. Render không có DATABASE_URL
+    thì API vẫn chạy bình thường, chỉ riêng /api/v2/moderation/* trả 503.
+  - Vì vậy env.md mình cố ý không có DATABASE_URL.
+  - Bằng chứng A2 đã đủ ở local: Postgres 17 trong Docker, test 9/9, kết quả
+    psql cho thấy trigger chặn UPDATE/DELETE (evidence/a2/tests.txt), CI cũng
+    chạy Postgres thật. Report đã ghi rõ trên bản deploy chỉ phần này tắt.
+
+  Nếu bạn muốn A2 chạy trên bản live: tạo một Postgres miễn phí (Render → New →
+  PostgreSQL, hoặc Neon). Free tier của Render có giới hạn thời gian. Sau đó dán
+  chuỗi kết nối vào DATABASE_URL trên Render và thêm && npx prisma migrate
+  deploy -w apps/api vào cuối Build Command.
+
+  Mình khuyên không cần làm thêm: thầy chấm A2 bằng code, test và evidence local
+  là đủ. Bạn cứ deploy Render như hiện tại.
+
+> ==> Cloning from
+  https://github.com/Prosperum26/24520626_QuangPhuHung_MSIS207_Lab06
+  ==> Checking out commit a7ae26dccde0d295ac2d530e7da54bc947079de4 in branch
+  main
+  ==> Requesting Node.js version 24
+  ==> Using Node.js version 24.24.0 via environment variable NODE_VERSION
+  ==> Docs on specifying a Node.js version:
+  https://render.com/docs/node-version
+  ==> Installing Node.js version 24.24.0...
+  ==> Running build command 'npm ci && npm run build -w apps/api'...
+
+  added 898 packages, and audited 903 packages in 17s
+
+  218 packages are looking for funding
+    run npm fund for details
+
+  6 vulnerabilities (4 high, 2 critical)
+
+  To address all issues (including breaking changes), run:
+    npm audit fix --force
+
+  Run npm audit for details.
+
+  > @hw/api@0.0.0 build
+  > prisma generate && tsc -p tsconfig.build.json
+
+  Loaded Prisma config from prisma.config.ts.
+
+  Prisma schema loaded from prisma/schema.prisma.
+
+  ✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 38ms
+
+  ==> Uploading build...
+  ==> Deploying...
+  ==> Setting WEB_CONCURRENCY=1 by default, based on available CPUs in the
+  instance
+  ==> Compressed and uploaded 256 MiB build in 10s.
+  ==> Build successful 🎉
+  ==> Running 'npm start -w apps/api'
+  bash: line 1: npm: command not found
+  ==> Instance srv-dcmivdrrjlhs73c29cng-hspnb restarted
+  ==> Exited with status 127
+  ==> Common ways to troubleshoot your deploy:
+  https://render.com/docs/troubleshooting-deploys
+  ==> Running 'npm start -w apps/api'
+  bash: line 1: npm: command not found
+  ==> Instance srv-dcmivdrrjlhs73c29cng-hspnb restarted
+  ==> Running 'npm start -w apps/api'
+  bash: line 1: npm: command not found
+  nè
+
+● Build đã chạy xong. Lỗi chỉ ở bước start: Render không tìm thấy npm lúc chạy
+  (npm: command not found, exit 127). Code không có vấn đề gì.
+
+  Mình đoán nguyên nhân là lúc tạo service, mục Runtime/Language không được chọn
+  Node mà là Python, Docker hoặc loại khác. Lúc build vẫn có Node vì biến
+  NODE_VERSION bắt Render cài Node tạm thời, nên npm ci chạy được. Nhưng lúc
+  start, runtime không phải Node nên không có npm trong PATH. Mình chưa xem được
+  dashboard của bạn nên đây vẫn là đoán, bạn kiểm tra giúp:
+
+  1. Render → service → Settings, xem dòng Runtime (hoặc Language).
+  2. Nếu không phải Node: đổi sang Node rồi Manual Deploy → Deploy latest
+     commit. Nếu Render không cho đổi thì xóa service, tạo lại, nhớ chọn Node,
+     điền như cũ:
+     - Root Directory: Homework_Lab06
+     - Build Command: npm ci && npm run build -w apps/api
+     - Start Command: npm start -w apps/api
+     - Health Check Path: /api/v2/health
+     - Environment: dán lại khối trong env.md bằng Add from .env.
+  3. Nếu Runtime đã là Node mà vẫn lỗi: đổi Start Command thành cd apps/api &&
+     node dist/server.js (chạy thẳng bằng Node, không qua npm) rồi deploy lại.
+     Gửi mình log mới, nhất là khi nó báo node: command not found.
+
+  Khi chạy đúng, log sẽ có dòng api listening on http://localhost:...
+  (cloudinary: on, postgres: off). postgres: off là đúng, vì A2 chỉ chạy local.
+
+> /model sonnet
+  ⎿  Set model to claude-sonnet-5-5
+
+> ✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 40ms
+
+  ==> Uploading build...
+  ==> Compressed and uploaded 256 MiB build in 8s.
+  ==> Build successful 🎉
+  ==> Deploying...
+  ==> Setting WEB_CONCURRENCY=1 by default, based on available CPUs in the
+  instance
+  ==> Running 'npm start -w apps/api'
+
+  > @hw/api@0.0.0 start
+  > node --env-file-if-exists=../../.env dist/server.js
+
+  ../../.env not found. Continuing without it.
+  api listening on http://localhost:10000 (cloudinary: on, postgres: off)
+  ==> Your service is live 🎉
+  ==>
+  ==> ///////////////////////////////////////////////////////////
+  ==>
+  ==> Available at your primary URL
+  https://two4520626-quangphuhung-msis207-lab06.onrender.com
+  ==>
+  ==> ///////////////////////////////////////////////////////////
+  ok r nè
+
+● API đã lên. Mình kiểm tra bản live trước khi build web.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● API live đúng hết. Giờ build web trỏ vào URL này rồi deploy. Trước hết mình
+  đặt VITE_API_URL cho lần build deploy, không ghi vào .env thường dùng.
+
+  Ran 1 shell command (ctrl+o to expand)

@@ -65,7 +65,7 @@ Không dán secret vào chat: điền thẳng vào `Homework_Lab06/.env` (đã g
 | [x] H3-03 | web: `/streak` (số chuỗi thua, bảng hạng, stories fan dùng lại `StoriesCarousel`), cập nhật realtime | Test + e2e |
 | [x] H3-04 | `lib/observability.ts`: Sentry + `browserTracingIntegration()` + ErrorBoundary (**U-01**); kiểm LCP/INP có tự được đo không | Test: không DSN thì không khởi tạo; event thử hiện trên Sentry (**U-02** xong 24/12: `evidence/hw3/sentry-*.png`, đã che IP; LCP 1756 ms, INP 48 ms, CLS 0 được đo tự động) |
 | [x] H3-05 | e2e Homework (`tests/e2e`): feed, streak, kiểm tên nút; CI chạy trong matrix | CI xanh |
-| [ ] H3-06 | `DEPLOY.md` (chép từ Lab05, sửa cho monorepo), `firebase.json`; deploy theo **U-05, U-06, U-07** | URL live; 401 đúng; Pusher realtime chạy trên bản deploy |
+| [x] H3-06 | `DEPLOY.md` (chép từ Lab05, sửa cho monorepo), `firebase.json`; deploy theo **U-05, U-06, U-07** | URL live; 401 đúng; Pusher realtime chạy trên bản deploy (`evidence/deploy/live.md`: web https://msis207-lab06.web.app, API trên Render) |
 | [x] H3-07 | README kiến trúc, Lighthouse (**U-08**) ≥ 95, bằng chứng | `evidence/hw3/`, Lighthouse ở `evidence/a4/lighthouse.md` (100 a11y cả 5 trang) |
 
 ## A1 — Optimistic UI, Idempotency, Offline Queue (slide 36)
@@ -112,7 +112,7 @@ Postgres chỉ chứa user, role và audit log; post, reel, streak vẫn ở Mon
 | [x] C-03 | M2 | Port petition: `AppealSignature` unique, `$inc`, Pusher `petition` / `signed` | Stress 50 request đồng thời ra đúng số |
 | [x] C-04 | M3 | Port WebMCP: shim, `ConsentDialog`, tool, `/public/llms.txt` (từ Lab05) sang TS, không `any` | Test: từ chối consent thì không gọi API |
 | [x] C-05 | M3 | `AGENTS.md` ghi schema tool của cả 2 agent | Review |
-| [ ] C-06 | M4 | CI + Sentry phủ trang capstone, deploy lại, hoàn thiện `AI_FAILURE_AUDIT.md` (**U-10**) | URL live, `evidence/capstone/` |
+| [ ] C-06 | M4 | CI + Sentry phủ trang capstone, deploy lại, hoàn thiện `AI_FAILURE_AUDIT.md` (**U-10**) | URL live, `evidence/capstone/` (24/12: CI, Sentry và deploy lại đã xong, xem `evidence/deploy/live.md`; còn **U-10**) |
 
 ## Thứ tự làm
 
