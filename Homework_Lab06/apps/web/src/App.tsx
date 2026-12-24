@@ -1,6 +1,7 @@
 import { NavLink, Route, Routes } from 'react-router';
 import { AuthButton } from './app/AuthButton';
 import { FeedPage } from './features/feed/FeedPage';
+import { StreakPage } from './features/streak/StreakPage';
 
 // Route theo Homework_Lab06/README.md: HW1 /feed, HW3 /streak, capstone / và /pulse/*, A2 /admin/*, A4 /agent-console.
 const sections = [
@@ -42,7 +43,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Hub />} />
           <Route path="/feed" element={<FeedPage />} />
-          {sections.slice(1).map((s) => (
+          <Route path="/streak" element={<StreakPage />} />
+          {sections.slice(2).map((s) => (
             <Route key={s.path} path={s.path} element={<Pending title={s.label} />} />
           ))}
         </Routes>

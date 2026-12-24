@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { PostSchema, type Post } from '../types/post';
+import { StreakSummarySchema, type MatchInput, type StreakSummary } from '../types/streak';
 
 const SignResponseSchema = z.object({ uploadUrl: z.url(), fields: z.record(z.string(), z.string()) });
 export type SignResponse = z.infer<typeof SignResponseSchema>;
@@ -28,6 +29,11 @@ export const getPosts = (signal?: AbortSignal): Promise<Post[]> => call(z.array(
 
 export const signUpload = (token: string, file: File) =>
   call(SignResponseSchema, '/api/v2/media/sign', authJson(token, { mimeType: file.type, size: file.size }));
+
+export const getStreak = (signal?: AbortSignal): Promise<StreakSummary> => call(StreakSummarySchema, '/api/v2/streak', { signal });
+
+export const postMatch = (token: string, body: MatchInput): Promise<StreakSummary> =>
+  call(StreakSummarySchema, '/api/v2/matches', authJson(token, body));
 
 export const createPost = (token: string, body: { caption: string; publicId: string }): Promise<Post> =>
   call(PostSchema, '/api/v2/posts', authJson(token, body));
