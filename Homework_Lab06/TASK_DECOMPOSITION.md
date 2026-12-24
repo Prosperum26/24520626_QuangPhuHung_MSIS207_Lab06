@@ -26,7 +26,7 @@ Không dán secret vào chat: điền thẳng vào `Homework_Lab06/.env` (đã g
 | ~~U-08~~ ✓ | Lighthouse Accessibility (24/12: mình tự chạy bằng `tests/e2e/lighthouse.mjs`, 100 điểm cả 5 trang, không cần bạn làm) | H3-07, A4-03 | Edge DevTools → Lighthouse → Accessibility, chụp điểm các trang `/feed`, `/streak`, `/` | Sửa nếu < 95 |
 | ~~U-09~~ ✓ OK 24/12 | Cho phép đẩy secret GitHub (chỉ khi làm A3 thật) | A3-03 | Trả lời "ok" để mình `gh secret set` key Gemini từ `.env` (không in ra), và bật branch protection cho `main` | Làm và chụp bằng chứng |
 | ~~U-11~~ ✓ OK 24/12 | Cho phép tải thêm cho A2 | A2-01 | Trả lời "ok" để mình kéo image `postgres:17` (khoảng 150 MB) và cài `prisma` (npm). Nếu không đồng ý thì A2 để trống | Làm A2 |
-| U-10 | Viết `AI_FAILURE_AUDIT.md` | Trước khi nộp | Dựa trên bản nháp trong `Exercise_Lab06/evidence/ex3-audit-drafts.md` và lỗi mới | – |
+| ~~U-10~~ ✓ 24/12: 12 mục đã dựng từ git log (bạn đọc lại bằng lời mình) | Viết `AI_FAILURE_AUDIT.md` | Trước khi nộp | Dựa trên bản nháp trong `Exercise_Lab06/evidence/ex3-audit-drafts.md` và lỗi mới | – |
 
 ## H0 — Nền (chép từ Exercise)
 
@@ -112,7 +112,7 @@ Postgres chỉ chứa user, role và audit log; post, reel, streak vẫn ở Mon
 | [x] C-03 | M2 | Port petition: `AppealSignature` unique, `$inc`, Pusher `petition` / `signed` | Stress 50 request đồng thời ra đúng số |
 | [x] C-04 | M3 | Port WebMCP: shim, `ConsentDialog`, tool, `/public/llms.txt` (từ Lab05) sang TS, không `any` | Test: từ chối consent thì không gọi API |
 | [x] C-05 | M3 | `AGENTS.md` ghi schema tool của cả 2 agent | Review |
-| [ ] C-06 | M4 | CI + Sentry phủ trang capstone, deploy lại, hoàn thiện `AI_FAILURE_AUDIT.md` (**U-10**) | URL live, `evidence/capstone/` (24/12: CI, Sentry và deploy lại đã xong, xem `evidence/deploy/live.md`; còn **U-10**) |
+| [x] C-06 | M4 | CI + Sentry phủ trang capstone, deploy lại, hoàn thiện `AI_FAILURE_AUDIT.md` (**U-10**) | URL live, `evidence/capstone/` (24/12: CI, Sentry và deploy lại đã xong, xem `evidence/deploy/live.md`; còn **U-10**) |
 
 ## Thứ tự làm
 
