@@ -17,7 +17,7 @@ Không dán secret vào chat: điền thẳng vào `Homework_Lab06/.env` (đã g
 | ID | Việc | Cần trước task | Cách làm | Mình làm gì sau đó |
 |---|---|---|---|---|
 | U-01 | Tạo Sentry (miễn phí) | H3-04 | sentry.io → Create project → platform **React** → copy **DSN** vào `VITE_SENTRY_DSN` | Cài đặt, bắn event thử |
-| U-02 | Chụp ảnh event trên Sentry | H3-04 | Vào Issues, chụp màn hình event thử và lỗi LCP/INP (nếu có) vào `evidence/hw3/` | Ghi vào report |
+| ~~U-02~~ ✓ | Chụp ảnh event trên Sentry | H3-04 | Vào Issues, chụp màn hình event thử và lỗi LCP/INP (nếu có) vào `evidence/hw3/` | Ghi vào report |
 | U-03 | ~~Key Gemini + tên model~~ **Bỏ** (24/12: không có key, dùng model kịch bản) | H2-04, A3-02 | Điền `GOOGLE_GENERATIVE_AI_API_KEY`, `QA_AGENT_MODEL`. **Bỏ qua được**: mình chạy bằng model kịch bản và ghi rõ trong report | Chạy agent thật |
 | U-04 | Đăng nhập Google và đăng 1 ảnh thật | H1-03 | `npm run dev`, mở `/feed`, đăng nhập, đăng ảnh, báo kết quả | Chụp bằng chứng, sửa lỗi nếu có |
 | U-05 | MongoDB Atlas | H3-06 | Dùng lại cluster M0 của Lab05, thêm database `lab06_homework`, copy chuỗi kết nối vào `MONGODB_URI` (bản deploy) | Seed dữ liệu, kiểm |
@@ -63,7 +63,7 @@ Không dán secret vào chat: điền thẳng vào `Homework_Lab06/.env` (đã g
 | [x] H3-01 | api: hàm thuần `computeStreak` (chuỗi thua liên tiếp) và `computeStanding` (hạng, "thứ 2 từ dưới", delta) | Test biên: danh sách rỗng, hòa cắt chuỗi, bằng điểm |
 | [x] H3-02 | api: model `Match`, bảng xếp hạng bịa để seed, `GET /api/v2/streak`, `POST /api/v2/matches` (cần token), Pusher `streak` / `updated` | supertest; không token → 401 |
 | [x] H3-03 | web: `/streak` (số chuỗi thua, bảng hạng, stories fan dùng lại `StoriesCarousel`), cập nhật realtime | Test + e2e |
-| [x] H3-04 | `lib/observability.ts`: Sentry + `browserTracingIntegration()` + ErrorBoundary (**U-01**); kiểm LCP/INP có tự được đo không | Test: không DSN thì không khởi tạo; event thử hiện trên Sentry (**U-02**: đã gửi 24/12, `evidence/hw3/sentry-ping.txt`; chờ ảnh chụp Issues) |
+| [x] H3-04 | `lib/observability.ts`: Sentry + `browserTracingIntegration()` + ErrorBoundary (**U-01**); kiểm LCP/INP có tự được đo không | Test: không DSN thì không khởi tạo; event thử hiện trên Sentry (**U-02** xong 24/12: `evidence/hw3/sentry-*.png`, đã che IP; LCP 1756 ms, INP 48 ms, CLS 0 được đo tự động) |
 | [x] H3-05 | e2e Homework (`tests/e2e`): feed, streak, kiểm tên nút; CI chạy trong matrix | CI xanh |
 | [ ] H3-06 | `DEPLOY.md` (chép từ Lab05, sửa cho monorepo), `firebase.json`; deploy theo **U-05, U-06, U-07** | URL live; 401 đúng; Pusher realtime chạy trên bản deploy |
 | [ ] H3-07 | README kiến trúc, Lighthouse (**U-08**) ≥ 95, bằng chứng | `evidence/hw3/` |
