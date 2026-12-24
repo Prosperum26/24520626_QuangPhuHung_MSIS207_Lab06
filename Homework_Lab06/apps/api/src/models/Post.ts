@@ -6,9 +6,13 @@ const postSchema = new Schema(
     username: { type: String, required: true },
     caption: { type: String, required: true },
     mediaUrl: { type: String, required: true },
+    // A1 (slide 36): id do client sinh (crypto.randomUUID) để gửi lại không tạo bài thứ hai.
+    clientRequestId: { type: String },
   },
   { timestamps: true },
 );
 postSchema.index({ createdAt: -1 });
+// Unique theo từng người; partial để bài cũ không có clientRequestId vẫn hợp lệ.
+postSchema.index({ authorUid: 1, clientRequestId: 1 }, { unique: true, partialFilterExpression: { clientRequestId: { $type: 'string' } } });
 
 export const Post = model('Post', postSchema);

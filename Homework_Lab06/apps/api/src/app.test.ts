@@ -3,6 +3,7 @@ import request from 'supertest';
 import { createApp } from './app.js';
 import { FORMATS, type MediaStore, type StoredImage } from './media/mediaStore.js';
 import { cloudinaryStore } from './media/mediaStore.js';
+import { Post } from './models/Post.js';
 import { watchPosts } from './realtime/changeStream.js';
 
 const images = new Map<string, StoredImage>();
@@ -86,6 +87,23 @@ describe('posts', () => {
     await stream.close();
     const list = await request(app).get('/api/v2/posts');
     expect(list.body[0]._id).toBe(res.body._id);
+  });
+
+  it('A1: 5 request đồng thời cùng clientRequestId chỉ tạo 1 bài (1 lần 201, còn lại 200 trả cùng bài)', async () => {
+    await Post.syncIndexes();
+    images.set(mine, { url: 'https://res.cloudinary.com/demo/a.png', bytes: 100, format: 'png' });
+    const clientRequestId = crypto.randomUUID();
+    const send = () => request(app).post('/api/v2/posts').set(auth).send({ caption: 'Retry', publicId: mine, clientRequestId });
+    const results = await Promise.all(Array.from({ length: 5 }, send));
+    expect(results.map((r) => r.status).sort()).toEqual([200, 200, 200, 200, 201]);
+    expect(new Set(results.map((r) => r.body._id)).size).toBe(1);
+    expect(await Post.countDocuments({ clientRequestId })).toBe(1);
+    expect((await send()).status).toBe(200); // gửi lại sau đó vẫn 200
+  });
+
+  it('A1: clientRequestId không phải UUID thì 400', async () => {
+    const res = await request(app).post('/api/v2/posts').set(auth).send({ caption: 'x', publicId: mine, clientRequestId: 'abc' });
+    expect(res.status).toBe(400);
   });
 });
 
