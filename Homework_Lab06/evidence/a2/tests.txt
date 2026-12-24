@@ -1,0 +1,44 @@
+# A2 bằng chứng, 24/12/2026 (PostgreSQL 17 trong Docker, Prisma 7.10.1)
+
+## Vitest: apps/api/src/rbac (route + middleware với store giả, và PostgreSQL thật)
+ ✓ src/rbac/rbac.test.ts > A2: RBAC + moderation audit log > không token → 401, không phải moderator → 403
+ ✓ src/rbac/rbac.test.ts > A2: RBAC + moderation audit log > moderator verify post: Mongo đánh dấu bài, Postgres ghi 1 dòng log
+ ✓ src/rbac/rbac.test.ts > A2: RBAC + moderation audit log > user thường không verify được, id sai 400, bài không có 404
+ ✓ src/rbac/rbac.test.ts > A2: RBAC + moderation audit log > append-only: không có route sửa hay xóa log
+ ✓ src/rbac/rbac.test.ts > A2: RBAC + moderation audit log > không có DATABASE_URL thì /moderation trả 503
+ ✓ src/rbac/pg.test.ts > A2: PostgreSQL thật qua Prisma 7 > cấp role moderator theo Firebase uid rồi tra lại được
+ ✓ src/rbac/pg.test.ts > A2: PostgreSQL thật qua Prisma 7 > insert tham số hóa: chuỗi kiểu SQL injection được lưu nguyên văn
+ ✓ src/rbac/pg.test.ts > A2: PostgreSQL thật qua Prisma 7 > append-only ở tầng database: UPDATE, DELETE, TRUNCATE đều bị trigger chặn
+ ✓ src/rbac/pg.test.ts > A2: PostgreSQL thật qua Prisma 7 > có index (target_id, action_timestamp) và index role_id
+      Tests  9 passed (9)
+   Duration  8.01s (tests 67%, import 31%, transform 2%)
+
+## psql: bảng, index, trigger append-only (database lab06_homework_test)
+              List of relations
+ Schema |        Name        | Type  | Owner 
+--------+--------------------+-------+-------
+ public | _prisma_migrations | table | lab06
+ public | moderation_logs    | table | lab06
+ public | roles              | table | lab06
+ public | user_roles         | table | lab06
+ public | users              | table | lab06
+(5 rows)
+
+                   indexname                    
+------------------------------------------------
+ moderation_logs_pkey
+ moderation_logs_target_id_action_timestamp_idx
+ user_roles_pkey
+ user_roles_role_id_idx
+(4 rows)
+
+              tgname              
+----------------------------------
+ moderation_logs_no_update_delete
+ moderation_logs_no_truncate
+(2 rows)
+
+ERROR:  moderation_logs là append-only: không được UPDATE 
+CONTEXT:  PL/pgSQL function moderation_logs_append_only() line 3 at RAISE
+ERROR:  moderation_logs là append-only: không được DELETE 
+CONTEXT:  PL/pgSQL function moderation_logs_append_only() line 3 at RAISE

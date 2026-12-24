@@ -1,5 +1,6 @@
 import { NavLink, Route, Routes } from 'react-router';
 import { AuthButton } from './app/AuthButton';
+import { AuditPage } from './features/admin/AuditPage';
 import { AgentConsolePage } from './features/agent-console/AgentConsolePage';
 import { FeedPage } from './features/feed/FeedPage';
 import { HubPage } from './features/pulse/HubPage';
@@ -14,10 +15,6 @@ const sections = [
   { path: '/admin/audit', label: 'Moderation Audit (A2)' },
   { path: '/agent-console', label: 'Agent Console (A4)' },
 ] as const;
-
-function Pending({ title }: { title: string }) {
-  return <h2>{title}: chưa làm.</h2>;
-}
 
 export default function App() {
   return (
@@ -45,9 +42,7 @@ export default function App() {
           <Route path="/streak" element={<StreakPage />} />
           <Route path="/pulse/reels" element={<ReelsPage />} />
           <Route path="/agent-console" element={<AgentConsolePage />} />
-          {sections.slice(3, 4).map((s) => (
-            <Route key={s.path} path={s.path} element={<Pending title={s.label} />} />
-          ))}
+          <Route path="/admin/audit" element={<AuditPage />} />
         </Routes>
       </main>
     </>

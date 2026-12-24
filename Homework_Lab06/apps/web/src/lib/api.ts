@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { AuditEntrySchema, MeSchema, type AuditEntry } from '../types/moderation';
 import { PostSchema, type Post } from '../types/post';
 import { PetitionSchema, ReelSchema, SignedSchema, type Reel, type Signed } from '../types/pulse';
 import { StreakSummarySchema, type MatchInput, type StreakSummary } from '../types/streak';
@@ -24,7 +25,8 @@ async function call<T>(schema: z.ZodType<T>, url: string, init?: RequestInit): P
   const res = await fetch(`${BASE}${url}`, init);
   if (!res.ok) {
     if (res.status === 401) throw new ApiError(401, 'Phiên đăng nhập không hợp lệ');
-    if (res.status === 503) throw new ApiError(503, 'Server chưa cấu hình kho ảnh');
+    if (res.status === 403) throw new ApiError(403, 'Bạn không có quyền làm việc này');
+    if (res.status === 503) throw new ApiError(503, 'Server chưa cấu hình dịch vụ này');
     throw new ApiError(res.status, `Yêu cầu thất bại (${res.status})`);
   }
   return schema.parse(await res.json());
@@ -55,3 +57,13 @@ export const getPetition = (signal?: AbortSignal) => call(PetitionSchema, '/api/
 
 export const signReel = (token: string, reelId: string): Promise<Signed> =>
   call(SignedSchema, `/api/v2/reels/${encodeURIComponent(reelId)}/signatures`, authJson(token, {}));
+
+const bearer = (token: string): RequestInit => ({ headers: { Authorization: `Bearer ${token}` } });
+
+// A2: kiểm duyệt (role tra ở PostgreSQL theo Firebase uid).
+export const getMyRoles = (token: string) => call(MeSchema, '/api/v2/moderation/me', bearer(token));
+
+export const getAuditLogs = (token: string): Promise<AuditEntry[]> => call(z.array(AuditEntrySchema), '/api/v2/moderation/logs', bearer(token));
+
+export const verifyPost = (token: string, postId: string, reason?: string) =>
+  call(z.object({ log: AuditEntrySchema }), `/api/v2/moderation/posts/${encodeURIComponent(postId)}/verify`, authJson(token, { reason }));

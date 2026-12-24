@@ -17,6 +17,7 @@ Làm đúng thứ tự, vì bước sau cần URL của bước trước. `<proj
 2. **Connect → Drivers**: copy chuỗi kết nối, đổi tên database thành `lab06_homework` (đặt trước dấu `?`):
    `mongodb+srv://<user>:<password>@<cluster>.mongodb.net/lab06_homework?retryWrites=true&w=majority`
 3. Không cần seed tay: API tự seed 10 trận của Man Dan FC khi collection `matches` còn trống.
+4. Đã làm 24/12: chuỗi Lab05 nằm trong `.env` ở biến `MONGODB_URI_ATLAS` (đã thử kết nối và seed). Lúc tạo Render chỉ cần copy giá trị đó vào `MONGODB_URI`.
 
 ## 2. Render: API (U-06)
 
@@ -43,6 +44,9 @@ Làm đúng thứ tự, vì bước sau cần URL của bước trước. `<proj
 | `PUSHER_APP_ID`, `PUSHER_KEY`, `PUSHER_CLUSTER` | từ Pusher dashboard | không |
 | `PUSHER_SECRET` | từ Pusher dashboard | có |
 | `FIREBASE_PROJECT_ID` | `<project-id>` | không |
+| `DATABASE_URL` (tùy chọn, A2) | Postgres của Render (New → PostgreSQL, Free) hoặc bỏ trống | có |
+
+Không có `DATABASE_URL` thì `/api/v2/moderation/*` trả 503, các phần khác vẫn chạy. Có thì thêm `&& npx prisma migrate deploy -w apps/api` vào cuối Build Command.
 
 API chỉ **xác minh** ID token nên chỉ cần `FIREBASE_PROJECT_ID`, không cần file service account.
 

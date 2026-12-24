@@ -10,6 +10,8 @@ export const PostSchema = z.object({
   createdAt: z.iso.datetime(),
   // A1: id client sinh để chống gửi trùng.
   clientRequestId: z.string().optional(),
+  // A2: moderator đã xác minh (uid).
+  verifiedBy: z.string().optional(),
 });
 
 export const StorySchema = z.object({

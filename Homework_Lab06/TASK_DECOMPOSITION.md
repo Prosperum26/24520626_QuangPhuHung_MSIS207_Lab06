@@ -82,10 +82,10 @@ Postgres chỉ chứa user, role và audit log; post, reel, streak vẫn ở Mon
 
 | ID | Việc | Xong khi |
 |---|---|---|
-| [ ] A2-01 | `docker compose --profile bonus up -d`; Prisma schema `User`, `Role`, `UserRole`, `ModerationLog` (index `(targetId, actionTimestamp)`), migration | `prisma migrate dev` chạy được |
-| [ ] A2-02 | api: middleware `requireRole('moderator')` (tra role theo Firebase `uid`) | Test: không phải moderator → 403 |
-| [ ] A2-03 | api: moderator verify post thì ghi audit log (append-only, insert tham số hóa) | Test: không có route sửa hay xóa log |
-| [ ] A2-04 | web: `/admin/audit` xem log | e2e |
+| [x] A2-01 | `docker compose --profile bonus up -d`; Prisma schema `User`, `Role`, `UserRole`, `ModerationLog` (index `(targetId, actionTimestamp)`), migration | `prisma migrate dev` chạy được (Prisma 7: Prisma 8 đổi mô hình contract; trigger chặn UPDATE/DELETE/TRUNCATE; `evidence/a2/tests.txt`) |
+| [x] A2-02 | api: middleware `requireRole('moderator')` (tra role theo Firebase `uid`) | Test: không phải moderator → 403 |
+| [x] A2-03 | api: moderator verify post thì ghi audit log (append-only, insert tham số hóa) | Test: không có route sửa hay xóa log |
+| [x] A2-04 | web: `/admin/audit` xem log | e2e |
 
 ## A3 — Streamable HTTP MCP PR Reviewer (slide 38)
 

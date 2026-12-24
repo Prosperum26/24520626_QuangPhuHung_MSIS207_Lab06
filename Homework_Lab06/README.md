@@ -13,7 +13,7 @@ Một npm workspace theo repo tree slide 34: `apps/web`, `apps/api`, `packages/m
 | **HW2** MCP server + QA agent | `npm run mcp -w packages/mcp-audit-server` | – | `packages/mcp-audit-server/src/{tools,agent}/` | `H2` | `evidence/hw2/` |
 | **HW3** Man Dan FC tracker, CI, Sentry | `/streak` | `apps/web/src/features/streak/`, `apps/web/src/lib/observability.ts` | `apps/api/src/routes/streak.ts`, `streak/{compute,seed}.ts`, `models/Match.ts`, `../.github/workflows/ci.yml` | `H3` | `evidence/hw3/` |
 | **A1** Optimistic + idempotency + offline | `/feed` | `features/feed/` (`useOptimistic`, `offlineQueue.ts`) | `clientRequestId` unique trong `Post` | `A1` | `evidence/a1/` |
-| **A2** PostgreSQL RBAC + audit log | `/admin/audit` | `features/admin/` | `apps/api/prisma/`, `apps/api/src/rbac/` | `A2` | `evidence/a2/` |
+| **A2** PostgreSQL RBAC + audit log | `/admin/audit` | `features/admin/` | `apps/api/prisma/` (Prisma 7, migration có trigger append-only), `apps/api/src/{rbac,routes/moderation.ts}` | `A2` | `evidence/a2/` |
 | **A3** MCP PR reviewer (Streamable HTTP) | `npm run mcp:http -w packages/mcp-audit-server` (`POST 127.0.0.1:3333/mcp`), `npm run review -w packages/mcp-audit-server` | – | `packages/mcp-audit-server/src/{http,review}.ts`, `../.github/workflows/pr-review.yml` | `A3` | `evidence/a3/` |
 | **A4** Security + INP hardening | `/agent-console` | `features/agent-console/` (`useTokenStream.ts`: gom token theo rAF + `startTransition`) | `apps/api/src/middleware/{security,magicBytes}.ts` (helmet CSP/HSTS), `routes/agentStream.ts` | `A4` | `evidence/a4/` (INP trước/sau, axe, Lighthouse 100 a11y) |
 | **Capstone** S3T Pulse | `/` (hub), `/pulse/reels` | `features/pulse/` (hub, reels, `webmcp/`), `public/{reels,llms.txt}` | `apps/api/src/routes/reels.ts`, `models/Reel.ts`, `pulse/seed.ts` | `C` | `evidence/capstone/` |
@@ -63,9 +63,11 @@ Theo slide 40–45 nhưng giữ nhỏ:
 ## 5. Chạy
 
 ```bash
-docker compose up -d          # ở gốc Lab06 (thêm --profile bonus khi làm A2)
+docker compose --profile bonus up -d   # ở gốc Lab06: mongo + postgres (A2)
 cp .env.example .env
 npm install
+npm run db:migrate -w apps/api          # A2: tạo bảng Postgres
+npm run rbac:grant -w apps/api -- <firebase-uid>   # A2: cấp role moderator để mở /admin/audit
 npm run dev                   # web :5173 + api :3001
 npm run typecheck && npm run lint && npm run test
 npm run e2e

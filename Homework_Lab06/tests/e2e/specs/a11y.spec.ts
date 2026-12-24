@@ -4,7 +4,7 @@ import { appendFileSync, mkdirSync } from 'node:fs';
 
 // A4-03: audit a11y tự động cho mọi trang. axe-core kiểm contrast 4.5:1, nhãn, landmark (WCAG 2.2 AA);
 // phần axe không kiểm được thì tự kiểm: vùng bấm 44px, focus nhìn thấy được, không bẫy bàn phím.
-const ROUTES = ['/', '/feed', '/streak', '/pulse/reels', '/agent-console'];
+const ROUTES = ['/', '/feed', '/streak', '/pulse/reels', '/agent-console', '/admin/audit'];
 const REPORT = '../../evidence/a4/a11y-audit.txt';
 
 async function mockApi(page: Page) {
