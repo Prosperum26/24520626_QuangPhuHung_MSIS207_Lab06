@@ -6,19 +6,24 @@ permissions:
   contents: read
 
 jobs:
-  exercise:
+  gates:
+    name: ${{ matrix.block }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        block: [Exercise_Lab06, Homework_Lab06]
     defaults:
       run:
-        working-directory: Exercise_Lab06
+        working-directory: ${{ matrix.block }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24 # firebase yêu cầu >= 24.12
           cache: npm
-          cache-dependency-path: Exercise_Lab06/package-lock.json
+          cache-dependency-path: ${{ matrix.block }}/package-lock.json
       - name: Banned patterns
         working-directory: .
         run: bash scripts/check-banned.sh
@@ -34,13 +39,13 @@ jobs:
         run: npm run test
       - run: npm run build
       - name: Audit secret và WCAG (tool MCP)
-        run: npm run audit
+        run: npm run audit --if-present
       - run: npx playwright install --with-deps chromium
       - name: Gate 4 - Playwright
         run: npm run e2e
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: playwright-results
-          path: Exercise_Lab06/test-results
+          name: playwright-results-${{ matrix.block }}
+          path: ${{ matrix.block }}/**/test-results
           if-no-files-found: ignore
