@@ -27,9 +27,9 @@ jobs:
       - name: Banned patterns
         working-directory: .
         run: bash scripts/check-banned.sh
-      - name: MongoDB replica set
+      - name: MongoDB replica set + PostgreSQL (A2)
         working-directory: .
-        run: docker compose up -d --wait mongo
+        run: docker compose --profile bonus up -d --wait mongo postgres
       - run: npm ci
       # Cài trước Vitest: test audit_wcag_route (HW2) mở Chromium thật.
       - run: npx playwright install --with-deps chromium

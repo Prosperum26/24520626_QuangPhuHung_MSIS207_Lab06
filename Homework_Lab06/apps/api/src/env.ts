@@ -19,6 +19,8 @@ const Fields = z.object({
   // Số proxy đứng trước API (Render: 1) để req.ip đúng.
   TRUST_PROXY: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().min(0).default(0)),
   FIREBASE_PROJECT_ID: optional,
+  // A2: không có thì các route /moderation trả 503, phần còn lại vẫn chạy.
+  DATABASE_URL: optional,
   CLOUDINARY_URL: cloudinaryUrl,
   CLOUDINARY_CLOUD_NAME: optional,
   CLOUDINARY_API_KEY: optional,

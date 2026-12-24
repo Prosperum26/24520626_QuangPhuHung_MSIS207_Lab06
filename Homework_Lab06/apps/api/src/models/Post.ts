@@ -8,6 +8,9 @@ const postSchema = new Schema(
     mediaUrl: { type: String, required: true },
     // A1 (slide 36): id do client sinh (crypto.randomUUID) để gửi lại không tạo bài thứ hai.
     clientRequestId: { type: String },
+    // A2: moderator xác minh bài (ai và khi nào); nhật ký chi tiết nằm ở PostgreSQL.
+    verifiedBy: { type: String },
+    verifiedAt: { type: Date },
   },
   { timestamps: true },
 );

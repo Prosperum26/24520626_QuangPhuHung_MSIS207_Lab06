@@ -6,6 +6,8 @@ import { securityHeaders } from './middleware/security.js';
 import { verifyFirebaseToken, type VerifyToken } from './middleware/verifyFirebaseToken.js';
 import { agentStreamRouter } from './routes/agentStream.js';
 import { mediaRouter } from './routes/media.js';
+import { moderationRouter } from './routes/moderation.js';
+import type { RbacStore } from './rbac/store.js';
 import { postsRouter } from './routes/posts.js';
 import { reelsRouter } from './routes/reels.js';
 import { streakRouter } from './routes/streak.js';
@@ -16,10 +18,11 @@ export interface Deps {
   media: MediaStore | null;
   origins?: string[];
   publish?: Publish | null;
+  rbac?: RbacStore | null;
 }
 
 // Express 5 tự chuyển promise bị reject sang error middleware, route không cần try/catch (slide 11).
-export function createApp({ verifyToken, media, origins = [], publish = null }: Deps) {
+export function createApp({ verifyToken, media, origins = [], publish = null, rbac = null }: Deps) {
   const app = express();
   app.use(securityHeaders);
   // Web và API deploy khác domain: chỉ origin trong CLIENT_ORIGIN được gọi API từ trình duyệt.
@@ -49,6 +52,8 @@ export function createApp({ verifyToken, media, origins = [], publish = null }: 
   app.use('/api/v2', streakRouter(auth, publish));
   app.use('/api/v2', reelsRouter(auth, publish));
   app.use('/api/v2', agentStreamRouter());
+  if (rbac) app.use('/api/v2/moderation', moderationRouter(auth, rbac));
+  else app.use('/api/v2/moderation', (_req, res) => void res.status(503).json({ error: 'Chưa cấu hình PostgreSQL (DATABASE_URL)' }));
 
   const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     if (err instanceof ZodError) {

@@ -19,7 +19,8 @@ playwright-report/
 blob-report/
 playwright/.cache/
 
-# Prisma (bonus A2) sinh client vào node_modules; migration thì commit
+# Prisma 7 (bonus A2) sinh client vào src/generated (tạo lại bằng prisma generate); migration thì commit
+**/src/generated/
 # Report LaTeX (biên dịch trên Overleaf, giống Lab04/Lab05)
 docs/report_*
 

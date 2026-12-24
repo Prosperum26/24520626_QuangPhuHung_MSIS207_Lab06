@@ -7,6 +7,7 @@ import { EnvSchema } from './env.js';
 import { cloudinaryStore } from './media/mediaStore.js';
 import type { VerifyToken } from './middleware/verifyFirebaseToken.js';
 import { watchPosts, type Publish } from './realtime/changeStream.js';
+import { createPrisma, prismaRbacStore } from './rbac/store.js';
 import { seedReels } from './pulse/seed.js';
 import { seedMatches } from './streak/seed.js';
 
@@ -35,8 +36,11 @@ if (env.PUSHER_APP_ID && env.PUSHER_KEY && env.PUSHER_SECRET && env.PUSHER_CLUST
   watchPosts(publish);
 }
 
-const app = createApp({ verifyToken, media, origins: env.CLIENT_ORIGIN, publish });
+// A2: PostgreSQL tùy chọn (docker compose --profile bonus); không có thì /moderation trả 503.
+const rbac = env.DATABASE_URL ? prismaRbacStore(createPrisma(env.DATABASE_URL)) : null;
+
+const app = createApp({ verifyToken, media, origins: env.CLIENT_ORIGIN, publish, rbac });
 app.set('trust proxy', env.TRUST_PROXY);
 app.listen(env.PORT, () => {
-  console.log(`api listening on http://localhost:${env.PORT} (cloudinary: ${media ? 'on' : 'off'})`);
+  console.log(`api listening on http://localhost:${env.PORT} (cloudinary: ${media ? 'on' : 'off'}, postgres: ${rbac ? 'on' : 'off'})`);
 });

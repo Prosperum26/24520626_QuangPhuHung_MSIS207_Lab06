@@ -1,0 +1,52 @@
+// A2 (slide 37): PostgreSQL chỉ giữ user, role và audit log kiểm duyệt; post/reel/streak vẫn ở MongoDB.
+// Slide ghi "Prisma": Prisma 8 (12/2026) đổi sang mô hình contract mới, bài này dùng Prisma 7 (generator prisma-client + adapter pg).
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id          Int        @id @default(autoincrement())
+  firebaseUid String     @unique @map("firebase_uid")
+  createdAt   DateTime   @default(now()) @map("created_at")
+  roles       UserRole[]
+
+  @@map("users")
+}
+
+model Role {
+  id    Int        @id @default(autoincrement())
+  name  String     @unique
+  users UserRole[]
+
+  @@map("roles")
+}
+
+// Khóa chính (user_id, role_id) đã là index cho user_id; thêm index role_id cho chiều ngược lại.
+model UserRole {
+  userId Int  @map("user_id")
+  roleId Int  @map("role_id")
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role   Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@index([roleId])
+  @@map("user_roles")
+}
+
+// Append-only: không có route sửa/xóa, và trigger trong migration chặn UPDATE/DELETE ở tầng database.
+model ModerationLog {
+  id              BigInt   @id @default(autoincrement())
+  actorUid        String   @map("actor_uid")
+  action          String
+  targetId        String   @map("target_id")
+  reason          String?
+  actionTimestamp DateTime @default(now()) @map("action_timestamp")
+
+  @@index([targetId, actionTimestamp])
+  @@map("moderation_logs")
+}
