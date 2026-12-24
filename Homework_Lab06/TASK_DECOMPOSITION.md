@@ -72,9 +72,9 @@ Không dán secret vào chat: điền thẳng vào `Homework_Lab06/.env` (đã g
 
 | ID | Việc | Xong khi |
 |---|---|---|
-| [ ] A1-01 | api: `clientRequestId` unique index; trùng thì trả 200 bản đã lưu | Test: 2 request cùng id chỉ tạo 1 bản ghi |
-| [ ] A1-02 | web: `useOptimistic` + `crypto.randomUUID()`; bỏ event Pusher trùng `clientRequestId`; rollback và nút thử lại khi lỗi | Test: không có thẻ đôi; timeout thì rollback |
-| [ ] A1-03 | web: hàng đợi IndexedDB, badge "Pending Sync", flush khi `online` (`fake-indexeddb` cho test) | Test: offline lưu hàng đợi, online thì gửi đúng 1 lần |
+| [x] A1-01 | api: `clientRequestId` unique index; trùng thì trả 200 bản đã lưu | Test: 2 request cùng id chỉ tạo 1 bản ghi |
+| [x] A1-02 | web: `useOptimistic` + `crypto.randomUUID()`; bỏ event Pusher trùng `clientRequestId`; rollback và nút thử lại khi lỗi | Test: không có thẻ đôi; timeout thì rollback |
+| [x] A1-03 | web: hàng đợi IndexedDB, badge "Pending Sync", flush khi `online` (`fake-indexeddb` cho test) | Test: offline lưu hàng đợi, online thì gửi đúng 1 lần |
 
 ## A2 — PostgreSQL + MongoDB (slide 37), làm cuối, cần **U-11**
 

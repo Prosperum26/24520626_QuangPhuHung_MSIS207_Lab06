@@ -1,0 +1,19 @@
+# A1 bằng chứng: Vitest, 24/12/2026
+ ✓ src/features/feed/useSocialFeed.test.tsx > useSocialFeed (HW1 + A1) > delta: prepend, bỏ event trùng _id và payload sai schema 20ms
+ ✓ src/features/feed/useSocialFeed.test.tsx > useSocialFeed (HW1 + A1) > useOptimistic: thẻ tạm hiện ngay, xong thì thay bằng bài thật 6ms
+ ✓ src/features/feed/useSocialFeed.test.tsx > useSocialFeed (HW1 + A1) > Pusher tới trước khi POST trả về: không có thẻ đôi (dedupe theo clientRequestId) 4ms
+ ✓ src/features/feed/useSocialFeed.test.tsx > useSocialFeed (HW1 + A1) > lỗi hoặc timeout: thẻ tạm rollback, có mục thử lại; thử lại dùng đúng clientRequestId cũ 5ms
+ ✓ src/features/feed/useSocialFeed.test.tsx > useSocialFeed (HW1 + A1) > chưa đăng nhập thì báo lỗi, không gửi 4ms
+ ✓ src/features/feed/useSocialFeed.test.tsx > useSocialFeed (HW1 + A1) > offline: vào hàng đợi IndexedDB (Pending Sync); online lại thì gửi đúng 1 lần 130ms
+ ✓ src/features/feed/useSocialFeed.test.tsx > useSocialFeed (HW1 + A1) > unmount thì dọn đủ 3 bước Pusher 1ms
+ ✓ src/features/feed/UploadComposer.test.tsx > UploadComposer > tạo Draft với clientRequestId UUID mới mỗi lần gửi 276ms
+ ✓ src/features/feed/UploadComposer.test.tsx > UploadComposer > hiện progress và lỗi 11ms
+ ✓ src/features/feed/UploadComposer.test.tsx > publishDraft > chưa đăng nhập thì ném lỗi, không gọi API 3ms
+ ✓ src/features/feed/UploadComposer.test.tsx > publishDraft > sign → upload thẳng Cloudinary → POST /posts kèm clientRequestId và signal timeout 5ms
+ ✓ src/features/feed/UploadComposer.test.tsx > publishDraft > /sign trả 401 thì ném lỗi và không upload 1ms
+      Tests  12 passed (12)
+   Duration  1.89s (environment 48%, setup 20%, tests 16%, import 13%, transform 3%, worker 1%)
+ ✓ src/app.test.ts > posts > A1: 5 request đồng thời cùng clientRequestId chỉ tạo 1 bài (1 lần 201, còn lại 200 trả cùng bài) 223ms
+ ✓ src/app.test.ts > posts > A1: clientRequestId không phải UUID thì 400 8ms
+      Tests  2 passed | 9 skipped (11)
+   Duration  2.07s (import 68%, tests 21%, transform 11%, worker 1%)
