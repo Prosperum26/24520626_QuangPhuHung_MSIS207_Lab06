@@ -63,7 +63,7 @@ Không dán secret vào chat: điền thẳng vào `Homework_Lab06/.env` (đã g
 | [x] H3-01 | api: hàm thuần `computeStreak` (chuỗi thua liên tiếp) và `computeStanding` (hạng, "thứ 2 từ dưới", delta) | Test biên: danh sách rỗng, hòa cắt chuỗi, bằng điểm |
 | [x] H3-02 | api: model `Match`, bảng xếp hạng bịa để seed, `GET /api/v2/streak`, `POST /api/v2/matches` (cần token), Pusher `streak` / `updated` | supertest; không token → 401 |
 | [x] H3-03 | web: `/streak` (số chuỗi thua, bảng hạng, stories fan dùng lại `StoriesCarousel`), cập nhật realtime | Test + e2e |
-| [x] H3-04 | `lib/observability.ts`: Sentry + `browserTracingIntegration()` + ErrorBoundary (**U-01**); kiểm LCP/INP có tự được đo không | Test: không DSN thì không khởi tạo; event thử hiện trên Sentry (**U-02**, chờ DSN) |
+| [x] H3-04 | `lib/observability.ts`: Sentry + `browserTracingIntegration()` + ErrorBoundary (**U-01**); kiểm LCP/INP có tự được đo không | Test: không DSN thì không khởi tạo; event thử hiện trên Sentry (**U-02**: đã gửi 24/12, `evidence/hw3/sentry-ping.txt`; chờ ảnh chụp Issues) |
 | [x] H3-05 | e2e Homework (`tests/e2e`): feed, streak, kiểm tên nút; CI chạy trong matrix | CI xanh |
 | [ ] H3-06 | `DEPLOY.md` (chép từ Lab05, sửa cho monorepo), `firebase.json`; deploy theo **U-05, U-06, U-07** | URL live; 401 đúng; Pusher realtime chạy trên bản deploy |
 | [ ] H3-07 | README kiến trúc, Lighthouse (**U-08**) ≥ 95, bằng chứng | `evidence/hw3/` |

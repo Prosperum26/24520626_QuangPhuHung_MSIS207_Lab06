@@ -1,0 +1,8 @@
+# HW3 / U-02: gửi event thử lên Sentry, 24/12/2026
+# web dev (VITE_SENTRY_DSN trong .env) mở /?sentry-test=1 rồi chuyển /streak, /feed bằng Playwright headless
+# lệnh: node tests/e2e/sentry-ping.mjs   (project id đã che)
+POST /api/<project>/envelope/ -> 200
+POST /api/<project>/envelope/ -> 200
+POST /api/<project>/envelope/ -> 200
+POST /api/<project>/envelope/ -> 200
+# 4 envelope: event lỗi "Lab06 Sentry test event" + transaction pageload/navigation (Web Vitals)
