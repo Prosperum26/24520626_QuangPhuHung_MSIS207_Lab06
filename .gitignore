@@ -26,3 +26,6 @@ docs/report_*
 
 # Cache deploy
 .firebase/
+
+# File gom biến env để dán vào Render (có secret, không bao giờ commit)
+**/env.md
