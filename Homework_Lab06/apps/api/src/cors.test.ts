@@ -20,4 +20,9 @@ describe('CORS theo CLIENT_ORIGIN', () => {
     expect(res.status).toBe(204);
     expect(res.headers['access-control-allow-headers']).toContain('Authorization');
   });
+
+  it('preflight cho phép header tracing của Sentry', async () => {
+    const res = await request(app).options('/api/v2/posts').set('Origin', 'https://lab06.web.app');
+    expect(res.headers['access-control-allow-headers']).toMatch(/sentry-trace, baggage/);
+  });
 });

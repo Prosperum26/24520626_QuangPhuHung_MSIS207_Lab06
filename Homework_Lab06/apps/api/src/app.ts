@@ -28,7 +28,8 @@ export function createApp({ verifyToken, media, origins = [], publish = null }: 
     if (origin && origins.includes(origin)) {
       res.set({
         'Access-Control-Allow-Origin': origin,
-        'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+        // sentry-trace/baggage: Sentry gắn vào request tới API (tracePropagationTargets), thiếu thì preflight bị chặn.
+        'Access-Control-Allow-Headers': 'Content-Type, Authorization, sentry-trace, baggage',
         'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE',
         Vary: 'Origin',
       });
