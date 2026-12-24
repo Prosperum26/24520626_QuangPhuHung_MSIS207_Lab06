@@ -678,6 +678,9 @@ Stack Overflow 2026, GitHub Octoverse 2026, State of React 2025, Stanford Digita
 | 14 | Storage provider | Đề cho chọn R2 / S3 / Cloudinary | **Cloudinary signed** cho cả Exercise, Homework và deploy (free, không cần thẻ). MinIO không dùng: image không còn kéo được |
 | 15 | Tailwind vs CSS Modules | Slide 4, 34 nhắc Tailwind | CSS Modules như Lab 4–5 |
 | 16 | `isError` khi phát hiện vi phạm | Slide 17: phát hiện secret / nút thiếu nhãn trả `isError: true`; slide 26: `isError` chỉ dùng cho lỗi chạy | Theo slide 17: có vi phạm → `isError: true` **kèm** `structuredContent`; lỗi chạy → `isError: true` chỉ có text |
+| 17 | Domain trong `tracePropagationTargets` (slide 32) | `api.s3t-lab6.uit.edu.vn` là tên giả, không có thật | Dùng `localhost` và URL API Render của mình |
+| 18 | Web Vitals thủ công (slide 32) | `browserTracingIntegration()` đã tự đo LCP, CLS, INP; hàm `trackCoreWebVitals` chỉ cần nếu muốn gửi số đo riêng | Bật tracing trước; khi cài Sentry kiểm event có LCP/INP rồi mới quyết định có thêm `setMeasurement` |
+| 19 | Package và API của Homework | **Đã kiểm 24/12/2026** (npm + type): `@sentry/react` 11, `web-vitals` 6, `fake-indexeddb` 6, `@google/genai` 3.12 (có `interactions`), `helmet` 9, `prisma` 8; MCP SDK có `createMcpHandler`, `originValidationResponse`, `localhostAllowedOrigins`, header `Mcp-Method`, `MCP-Protocol-Version` | Không có package bịa. Chỗ duy nhất phải thay là `page.accessibility.snapshot()` (#3) |
 
 ---
 
