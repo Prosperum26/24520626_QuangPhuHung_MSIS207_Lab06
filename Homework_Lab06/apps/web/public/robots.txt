@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Tài liệu cho AI agent (WebMCP): /llms.txt

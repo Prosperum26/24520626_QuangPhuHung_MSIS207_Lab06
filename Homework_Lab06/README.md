@@ -15,7 +15,7 @@ Một npm workspace theo repo tree slide 34: `apps/web`, `apps/api`, `packages/m
 | **A1** Optimistic + idempotency + offline | `/feed` | `features/feed/` (`useOptimistic`, `offlineQueue.ts`) | `clientRequestId` unique trong `Post` | `A1` | `evidence/a1/` |
 | **A2** PostgreSQL RBAC + audit log | `/admin/audit` | `features/admin/` | `apps/api/prisma/`, `apps/api/src/rbac/` | `A2` | `evidence/a2/` |
 | **A3** MCP PR reviewer (Streamable HTTP) | `POST /mcp` | – | `packages/mcp-audit-server/src/http.ts`, `../.github/workflows/pr-review.yml` | `A3` | `evidence/a3/` |
-| **A4** Security + INP hardening | `/agent-console` | `features/agent-console/` | `apps/api/src/middleware/{security,magicBytes}.ts` | `A4` | `evidence/a4/` |
+| **A4** Security + INP hardening | `/agent-console` | `features/agent-console/` (`useTokenStream.ts`: gom token theo rAF + `startTransition`) | `apps/api/src/middleware/{security,magicBytes}.ts` (helmet CSP/HSTS), `routes/agentStream.ts` | `A4` | `evidence/a4/` (INP trước/sau, axe, Lighthouse 100 a11y) |
 | **Capstone** S3T Pulse | `/` (hub), `/pulse/reels` | `features/pulse/` (hub, reels, `webmcp/`), `public/{reels,llms.txt}` | `apps/api/src/routes/reels.ts`, `models/Reel.ts`, `pulse/seed.ts` | `C` | `evidence/capstone/` |
 
 Trạng thái từng task: [TASK_DECOMPOSITION.md](TASK_DECOMPOSITION.md).
@@ -27,7 +27,7 @@ Trạng thái từng task: [TASK_DECOMPOSITION.md](TASK_DECOMPOSITION.md).
 | `apps/web/src/lib/firebase.ts`, `useAuthUser.ts`, `app/AuthButton.tsx` | Đăng nhập Google (Firebase modular) | HW1, A1, A2, C |
 | `apps/web/src/lib/api.ts` | `fetch` kiểm `res.ok` + parse Zod | Tất cả |
 | `apps/web/src/app/StoriesCarousel.tsx` | Carousel stories, nút cuộn có tên | HW1 (sự cố), HW3 (phản ứng fan) |
-| `apps/web/src/lib/usePusherEvent.ts` | Subscribe 1 event Pusher, parse Zod, cleanup | HW3 hub, C |
+| `apps/web/src/lib/usePusherEvent.ts` | Một kết nối Pusher dùng chung, subscribe 1 event, parse Zod, gỡ handler khi unmount | HW1, HW3, C |
 | `apps/web/src/lib/observability.ts` | Sentry + `browserTracingIntegration()` + ErrorBoundary, tắt khi không có DSN | Toàn app |
 | `apps/api/src/middleware/verifyFirebaseToken.ts` | Bearer guard → 401 | HW1, HW3, A2, C |
 | `apps/api/src/realtime/` | Pusher server + Change Stream | HW1, HW3, C |
@@ -69,4 +69,7 @@ npm install
 npm run dev                   # web :5173 + api :3001
 npm run typecheck && npm run lint && npm run test
 npm run e2e
+# Đo tay (cần api :3001 + `vite preview --port 5173`):
+node tests/e2e/inp-measure.mjs     # A4-02 INP trước/sau
+node tests/e2e/lighthouse.mjs      # H3-07/A4-03 Lighthouse, báo cáo vào evidence/a4/lighthouse/
 ```

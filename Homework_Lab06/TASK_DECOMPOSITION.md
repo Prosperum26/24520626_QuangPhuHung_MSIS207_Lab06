@@ -20,12 +20,12 @@ Không dán secret vào chat: điền thẳng vào `Homework_Lab06/.env` (đã g
 | ~~U-02~~ ✓ | Chụp ảnh event trên Sentry | H3-04 | Vào Issues, chụp màn hình event thử và lỗi LCP/INP (nếu có) vào `evidence/hw3/` | Ghi vào report |
 | U-03 | ~~Key Gemini + tên model~~ **Bỏ** (24/12: không có key, dùng model kịch bản) | H2-04, A3-02 | Điền `GOOGLE_GENERATIVE_AI_API_KEY`, `QA_AGENT_MODEL`. **Bỏ qua được**: mình chạy bằng model kịch bản và ghi rõ trong report | Chạy agent thật |
 | U-04 | Đăng nhập Google và đăng 1 ảnh thật | H1-03 | `npm run dev`, mở `/feed`, đăng nhập, đăng ảnh, báo kết quả | Chụp bằng chứng, sửa lỗi nếu có |
-| U-05 | MongoDB Atlas | H3-06 | Dùng lại cluster M0 của Lab05, thêm database `lab06_homework`, copy chuỗi kết nối vào `MONGODB_URI` (bản deploy) | Seed dữ liệu, kiểm |
+| ~~U-05~~ ✓ | MongoDB Atlas (24/12: lấy chuỗi Lab05 vào `MONGODB_URI_ATLAS` trong `.env`, đã kết nối và seed) | H3-06 | Dùng lại cluster M0 của Lab05, thêm database `lab06_homework`, copy chuỗi kết nối vào `MONGODB_URI` (bản deploy) | Seed dữ liệu, kiểm |
 | U-06 | Render | H3-06 | New → Web Service từ repo GitHub Lab06, **Root Directory** `Homework_Lab06`, điền biến môi trường theo [DEPLOY.md](DEPLOY.md) (không cần file service account) | Kiểm health và 401 sau deploy |
 | U-07 | Firebase Hosting | H3-06 | `npx firebase-tools login` (mở trình duyệt, một lần); tạo site mới `msis207-lab06` trong project Firebase của Lab05; thêm `msis207-lab06.web.app` vào Authentication → Authorized domains | Build và `deploy --only hosting` |
-| U-08 | Lighthouse Accessibility | H3-07, A4-03 | Edge DevTools → Lighthouse → Accessibility, chụp điểm các trang `/feed`, `/streak`, `/` | Sửa nếu < 95 |
-| U-09 | Cho phép đẩy secret GitHub (chỉ khi làm A3 thật) | A3-03 | Trả lời "ok" để mình `gh secret set` key Gemini từ `.env` (không in ra), và bật branch protection cho `main` | Làm và chụp bằng chứng |
-| U-11 | Cho phép tải thêm cho A2 | A2-01 | Trả lời "ok" để mình kéo image `postgres:17` (khoảng 150 MB) và cài `prisma` (npm). Nếu không đồng ý thì A2 để trống | Làm A2 |
+| ~~U-08~~ ✓ | Lighthouse Accessibility (24/12: mình tự chạy bằng `tests/e2e/lighthouse.mjs`, 100 điểm cả 5 trang, không cần bạn làm) | H3-07, A4-03 | Edge DevTools → Lighthouse → Accessibility, chụp điểm các trang `/feed`, `/streak`, `/` | Sửa nếu < 95 |
+| ~~U-09~~ ✓ OK 24/12 | Cho phép đẩy secret GitHub (chỉ khi làm A3 thật) | A3-03 | Trả lời "ok" để mình `gh secret set` key Gemini từ `.env` (không in ra), và bật branch protection cho `main` | Làm và chụp bằng chứng |
+| ~~U-11~~ ✓ OK 24/12 | Cho phép tải thêm cho A2 | A2-01 | Trả lời "ok" để mình kéo image `postgres:17` (khoảng 150 MB) và cài `prisma` (npm). Nếu không đồng ý thì A2 để trống | Làm A2 |
 | U-10 | Viết `AI_FAILURE_AUDIT.md` | Trước khi nộp | Dựa trên bản nháp trong `Exercise_Lab06/evidence/ex3-audit-drafts.md` và lỗi mới | – |
 
 ## H0 — Nền (chép từ Exercise)
@@ -66,7 +66,7 @@ Không dán secret vào chat: điền thẳng vào `Homework_Lab06/.env` (đã g
 | [x] H3-04 | `lib/observability.ts`: Sentry + `browserTracingIntegration()` + ErrorBoundary (**U-01**); kiểm LCP/INP có tự được đo không | Test: không DSN thì không khởi tạo; event thử hiện trên Sentry (**U-02** xong 24/12: `evidence/hw3/sentry-*.png`, đã che IP; LCP 1756 ms, INP 48 ms, CLS 0 được đo tự động) |
 | [x] H3-05 | e2e Homework (`tests/e2e`): feed, streak, kiểm tên nút; CI chạy trong matrix | CI xanh |
 | [ ] H3-06 | `DEPLOY.md` (chép từ Lab05, sửa cho monorepo), `firebase.json`; deploy theo **U-05, U-06, U-07** | URL live; 401 đúng; Pusher realtime chạy trên bản deploy |
-| [ ] H3-07 | README kiến trúc, Lighthouse (**U-08**) ≥ 95, bằng chứng | `evidence/hw3/` |
+| [x] H3-07 | README kiến trúc, Lighthouse (**U-08**) ≥ 95, bằng chứng | `evidence/hw3/`, Lighthouse ở `evidence/a4/lighthouse.md` (100 a11y cả 5 trang) |
 
 ## A1 — Optimistic UI, Idempotency, Offline Queue (slide 36)
 
@@ -99,9 +99,9 @@ Postgres chỉ chứa user, role và audit log; post, reel, streak vẫn ở Mon
 
 | ID | Việc | Xong khi |
 |---|---|---|
-| [ ] A4-01 | api: header CSP, HSTS, `nosniff` (`helmet`), CORS allowlist; magic bytes đã chép ở H0-01, chỉ cần đối chiếu | Test header; test file giả đuôi |
-| [ ] A4-02 | web: `/agent-console` nhận luồng token do api tạo (giả lập), gom cập nhật bằng `startTransition` hoặc `requestAnimationFrame`; Playwright đo thời gian sự kiện dài nhất trước và sau | Số liệu trước/sau trong `evidence/a4/` |
-| [ ] A4-03 | Audit a11y: 44px, contrast 4.5:1, `:focus-visible`, không keyboard trap; Lighthouse ≥ 95 (**U-08**) | `evidence/a4/` |
+| [x] A4-01 | api: header CSP, HSTS, `nosniff` (`helmet`), CORS allowlist; magic bytes đã chép ở H0-01, chỉ cần đối chiếu | Test header; test file giả đuôi |
+| [x] A4-02 | web: `/agent-console` nhận luồng token do api tạo (giả lập), gom cập nhật bằng `startTransition` hoặc `requestAnimationFrame`; Playwright đo thời gian sự kiện dài nhất trước và sau | Số liệu trước/sau trong `evidence/a4/` (`inp-measure.md`: event dài nhất 64 → 48 ms) |
+| [x] A4-03 | Audit a11y: 44px, contrast 4.5:1, `:focus-visible`, không keyboard trap; Lighthouse ≥ 95 (**U-08**) | `evidence/a4/` |
 
 ## C — Capstone S3T Pulse bản gọn (slide 40–45)
 
