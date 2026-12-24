@@ -91,9 +91,9 @@ Postgres chỉ chứa user, role và audit log; post, reel, streak vẫn ở Mon
 
 | ID | Việc | Xong khi |
 |---|---|---|
-| [ ] A3-01 | `http.ts`: `createMcpHandler`, bind `127.0.0.1`, `Origin` ngoài allowlist → 403, kiểm `MCP-Protocol-Version` | Test 403 và 200 |
-| [ ] A3-02 | Script review: build web, chạy preview, gọi tool qua HTTP, tóm tắt thành bảng Markdown (Gemini qua `@google/genai` nếu có key, nếu không thì dùng template) | Chạy local ra file review |
-| [ ] A3-03 | `.github/workflows/pr-review.yml`: `pull_request` (không dùng secret cho PR từ fork), quyền `pull-requests: write` + `contents: read`, comment bảng lên PR; PR thử; branch protection (**U-09**) | PR thử có comment; ảnh vào `evidence/a3/` |
+| [x] A3-01 | `http.ts`: `createMcpHandler`, bind `127.0.0.1`, `Origin` ngoài allowlist → 403, kiểm `MCP-Protocol-Version` | Test 403 và 200 |
+| [x] A3-02 | Script review: build web, chạy preview, gọi tool qua HTTP, tóm tắt thành bảng Markdown (Gemini qua `@google/genai` nếu có key, nếu không thì dùng template) | Chạy local ra file review |
+| [x] A3-03 | `.github/workflows/pr-review.yml`: `pull_request` (không dùng secret cho PR từ fork), quyền `pull-requests: write` + `contents: read`, comment bảng lên PR; PR thử; branch protection (**U-09**) | PR thử có comment; ảnh vào `evidence/a3/` (PR #1: ❌ rồi ✅, branch protection 3 check) |
 
 ## A4 — Security, Magic-Byte, INP (slide 39)
 
