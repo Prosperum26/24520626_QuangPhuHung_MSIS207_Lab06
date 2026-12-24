@@ -33,8 +33,8 @@ Không dán secret vào chat: điền thẳng vào `Homework_Lab06/.env` (đã g
 | ID | Việc | Xong khi |
 |---|---|---|
 | [x] H0-00 | Workspace `apps/web`, `apps/api`, `packages/mcp-audit-server`, `tests/e2e`; tsconfig strict, ESLint, Vitest, Playwright | `typecheck`, `lint`, `test`, `build` pass trên khung rỗng |
-| [ ] H0-01 | api: chép `env`, `app`, `auth`, `media`, `models/Post`, `routes`, `realtime` và test từ `Exercise_Lab06/api`; thêm CORS theo `CLIENT_ORIGIN` và `TRUST_PROXY`; DB `lab06_homework`; folder Cloudinary `evidence-feed` | `npm run test -w apps/api` pass (gồm 401, 400, magic bytes, 413) |
-| [ ] H0-02 | web: chép `lib/` (firebase, api, useAuthUser, usePusherDelta, uploadWithProgress), `types/`; Router v7 (`/`, `/feed`, `/streak`), layout, skip link; **nút đăng nhập Google popup** thay `AuthDialog` | Test điều hướng; test đăng nhập với Firebase giả; không warning console |
+| [x] H0-01 | api: chép `env`, `app`, `auth`, `media`, `models/Post`, `routes`, `realtime` và test từ `Exercise_Lab06/api`; thêm CORS theo `CLIENT_ORIGIN` và `TRUST_PROXY`; DB `lab06_homework`; folder Cloudinary `evidence-feed` | `npm run test -w apps/api` pass (gồm 401, 400, magic bytes, 413) |
+| [x] H0-02 | web: chép `lib/` (firebase, api, useAuthUser, usePusherDelta, uploadWithProgress), `types/`; Router v7 (`/`, `/feed`, `/streak`), layout, skip link; **nút đăng nhập Google popup** thay `AuthDialog` | Test điều hướng; test đăng nhập với Firebase giả; không warning console |
 | [ ] H0-03 | `.github/workflows/ci.yml` chuyển thành **matrix** `[Exercise_Lab06, Homework_Lab06]` (`npm run audit --if-present`) | Cả hai khối xanh trên GitHub |
 
 ## H1 — Media Social Platform (slide 19, 30)

@@ -1,4 +1,5 @@
 import { NavLink, Route, Routes } from 'react-router';
+import { AuthButton } from './app/AuthButton';
 
 // Route theo Homework_Lab06/README.md: HW1 /feed, HW3 /streak, capstone / và /pulse/*, A2 /admin/*, A4 /agent-console.
 const sections = [
@@ -10,30 +11,33 @@ const sections = [
 ] as const;
 
 function Hub() {
-  return (
-    <nav aria-label="Các phần của S3T Pulse">
-      <ul>
-        {sections.map((s) => (
-          <li key={s.path}>
-            <NavLink to={s.path}>{s.label}</NavLink>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
+  return <h2>Chọn một phần ở thanh điều hướng.</h2>;
 }
 
 function Pending({ title }: { title: string }) {
-  return <p>{title}: chưa làm.</p>;
+  return <h2>{title}: chưa làm.</h2>;
 }
 
 export default function App() {
   return (
     <>
-      <header>
+      <a className="skip-link" href="#main">
+        Bỏ qua tới nội dung chính
+      </a>
+      <header className="app-header">
         <h1>S3T Pulse</h1>
+        <nav aria-label="Điều hướng chính">
+          <ul>
+            {sections.map((s) => (
+              <li key={s.path}>
+                <NavLink to={s.path}>{s.label}</NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <AuthButton />
       </header>
-      <main>
+      <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Hub />} />
           {sections.map((s) => (

@@ -8,7 +8,7 @@ Một npm workspace theo repo tree slide 34: `apps/web`, `apps/api`, `packages/m
 
 | Phần | Route / lệnh | Code web | Code api / package | Task ID | Bằng chứng |
 |---|---|---|---|---|---|
-| Nền dùng chung | – | `apps/web/src/lib/`, `apps/web/src/app/` | `apps/api/src/{env,db,auth,realtime}/` | `H0` | – |
+| Nền dùng chung | – | `apps/web/src/lib/`, `apps/web/src/app/` | `apps/api/src/{env.ts,app.ts,middleware,media,realtime}/` | `H0` | – |
 | **HW1** Media Social Platform | `/feed` | `apps/web/src/features/feed/` | `apps/api/src/routes/{media,posts}.ts`, `models/Post.ts` | `H1` | `evidence/hw1/` |
 | **HW2** MCP server + QA agent | `npm run mcp -w packages/mcp-audit-server` | – | `packages/mcp-audit-server/src/{tools,agent}/` | `H2` | `evidence/hw2/` |
 | **HW3** Man Dan FC tracker, CI, Sentry | `/streak` | `apps/web/src/features/streak/`, `apps/web/src/lib/observability.ts` | `apps/api/src/routes/streak.ts`, `../.github/workflows/ci.yml` | `H3` | `evidence/hw3/` |
@@ -24,10 +24,10 @@ Trạng thái từng task: [TASK_DECOMPOSITION.md](TASK_DECOMPOSITION.md).
 
 | File / folder | Vai trò | Dùng bởi |
 |---|---|---|
-| `apps/web/src/lib/firebase.ts`, `useAuthUser.ts` | Đăng nhập Firebase modular | HW1, A1, A2, C |
+| `apps/web/src/lib/firebase.ts`, `useAuthUser.ts`, `app/AuthButton.tsx` | Đăng nhập Google (Firebase modular) | HW1, A1, A2, C |
 | `apps/web/src/lib/api.ts` | `fetch` kiểm `res.ok` + parse Zod | Tất cả |
 | `apps/web/src/lib/usePusherChannel.ts` | Subscribe + cleanup chuẩn | HW1, HW3, C |
-| `apps/api/src/auth/verifyFirebaseToken.ts` | Bearer guard → 401 | HW1, HW3, A2, C |
+| `apps/api/src/middleware/verifyFirebaseToken.ts` | Bearer guard → 401 | HW1, HW3, A2, C |
 | `apps/api/src/realtime/` | Pusher server + Change Stream | HW1, HW3, C |
 
 ## 3. Capstone S3T Pulse (bản gọn)

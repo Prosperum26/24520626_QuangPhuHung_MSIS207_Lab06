@@ -34,7 +34,7 @@ npm install
 | A3 | – | `packages/mcp-audit-server/src/http.ts`, `../.github/workflows/pr-review.yml` |
 | A4 | `features/agent-console/` | `apps/api/src/middleware/` |
 | Capstone | `features/pulse/` | `apps/api/src/routes/{reels,petition}.ts` |
-| Dùng chung | `apps/web/src/lib/`, `apps/web/src/app/` | `apps/api/src/{env,db,auth,realtime}/` |
+| Dùng chung | `apps/web/src/lib/`, `apps/web/src/app/` | `apps/api/src/{env.ts,app.ts,middleware,media,realtime}/` |
 
 Thêm file mới thì cập nhật bảng trong [README.md](README.md).
 
