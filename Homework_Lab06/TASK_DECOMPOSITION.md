@@ -50,11 +50,11 @@ Không dán secret vào chat: điền thẳng vào `Homework_Lab06/.env` (đã g
 
 | ID | Việc | Xong khi |
 |---|---|---|
-| [ ] H2-01 | Chép `mcp/src` của Exercise vào `packages/mcp-audit-server`; đổi `check_env_leaks` thành `scan_env_secrets` | Client test list được tool; test cũ vẫn pass |
-| [ ] H2-02 | `audit_wcag_route`: Playwright mở URL, `ariaSnapshot()`, bắt nút/link/ô nhập không tên, ảnh thiếu `alt`, heading nhảy cấp; `outputSchema` + `structuredContent` (Challenge C) | Test với trang HTML dựng ngay trong test: có lỗi thì báo đúng; stdout chỉ có JSON-RPC |
-| [ ] H2-03 | `propose_a11y_patch` (`readOnlyHint: false`): nhận `{file, line, ariaLabel}`, trả unified diff, chỉ ghi file khi `apply: true` | Test: mặc định không ghi; `apply: true` mới ghi; không thoát khỏi thư mục gốc |
-| [ ] H2-04 | `qaAgent`: `isStepCount(15)`, `toolApproval: { propose_a11y_patch: 'user-approval' }`; CLI có `--mock` chạy model kịch bản, có key (**U-03**) thì chạy thật | Test mock: ≤ 15 bước, chờ duyệt mới ghi |
-| [ ] H2-05 | `AGENTS.md` ghi 3 tool và giới hạn agent; bằng chứng | `evidence/hw2/` (log smoke, transcript agent) |
+| [x] H2-01 | Chép `mcp/src` của Exercise vào `packages/mcp-audit-server`; đổi `check_env_leaks` thành `scan_env_secrets` | Client test list được tool; test cũ vẫn pass |
+| [x] H2-02 | `audit_wcag_route`: Playwright mở URL, `ariaSnapshot()`, bắt nút/link/ô nhập không tên, ảnh thiếu `alt`, heading nhảy cấp; `outputSchema` + `structuredContent` (Challenge C) | Test với trang HTML dựng ngay trong test: có lỗi thì báo đúng; stdout chỉ có JSON-RPC |
+| [x] H2-03 | `propose_a11y_patch` (`readOnlyHint: false`): nhận `{file, line, ariaLabel}`, trả unified diff, chỉ ghi file khi `apply: true` | Test: mặc định không ghi; `apply: true` mới ghi; không thoát khỏi thư mục gốc |
+| [x] H2-04 | `qaAgent`: `isStepCount(15)`, `toolApproval: { propose_a11y_patch: 'user-approval' }`; CLI có `--mock` chạy model kịch bản, có key (**U-03**) thì chạy thật | Test mock: ≤ 15 bước, chờ duyệt mới ghi (chế độ Gemini thật chưa chạy, chờ U-03) |
+| [x] H2-05 | `AGENTS.md` ghi 3 tool và giới hạn agent; bằng chứng | `evidence/hw2/` (log smoke, transcript agent) |
 
 ## H3 — Man Dan FC Tracker, CI/CD, Sentry, deploy (slide 21, 32)
 

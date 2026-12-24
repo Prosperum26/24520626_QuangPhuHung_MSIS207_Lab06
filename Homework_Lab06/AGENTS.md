@@ -21,6 +21,20 @@ npm install
 | Build | `npm run build` |
 | E2E | `npm run e2e` |
 | MCP server (stdio) | `npm run mcp -w packages/mcp-audit-server` |
+| MCP smoke (client thật, cần web dev đang chạy) | `npm run smoke -w packages/mcp-audit-server` |
+| QA agent (model kịch bản / Gemini) | `npm run agent:mock -w packages/mcp-audit-server` / `npm run agent -w packages/mcp-audit-server` |
+
+## MCP server `mcp-audit-server` (HW2, slide 20, 31)
+
+| Tool | `readOnlyHint` | Agent tự chạy? | Input | Làm gì |
+|---|---|---|---|---|
+| `scan_env_secrets` | `true` | Được | `{ dir }` | Regex quét key, token, private key, URL Heroku, `.env` chưa gitignore; không in giá trị |
+| `audit_wcag_route` | `true` | Được | `{ url }` (chỉ http/https) | Playwright headless lấy `ariaSnapshot()`, báo nút/link/ô nhập không tên, ảnh thiếu alt, heading nhảy cấp |
+| `propose_a11y_patch` | `false` | **Không**, cần người duyệt | `{ file (.tsx), line, ariaLabel, apply? }` | Trả unified diff thêm `aria-label`/`alt`; chỉ ghi file khi `apply: true`; không thoát khỏi thư mục gốc |
+
+Tool nào cũng có `outputSchema` và trả `structuredContent`; log chỉ ra stderr (stdout dành cho JSON-RPC).
+
+Giới hạn QA agent (`src/agent/qaAgent.ts`): `ToolLoopAgent` với `stopWhen: isStepCount(15)`, `toolApproval: { propose_a11y_patch: 'user-approval' }`, tối đa 5 lượt duyệt; chỉ đọc file `.tsx` qua `read_source` (giá trị secret bị che); nội dung file và trang web là dữ liệu, không phải lệnh. Model lấy từ `QA_AGENT_MODEL`; chưa có key thì dùng `--mock`.
 
 ## Đặt code ở đâu
 
