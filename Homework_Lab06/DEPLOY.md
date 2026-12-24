@@ -60,15 +60,16 @@ Kiểm tra sau khi deploy xong:
 
 ## 3. Firebase Hosting: web (U-07)
 
-1. Firebase Console → **Hosting** → **Add another site** → tên `msis207-lab06` (khớp `"site"` trong [firebase.json](firebase.json)).
+1. ~~Tạo site~~ Đã làm 24/12: site `msis207-lab06` trong project `msis207-lab05` (`hosting:sites:create`), URL https://msis207-lab06.web.app. [.firebaserc](.firebaserc) đặt project mặc định.
 2. **Authentication → Settings → Authorized domains**: thêm `msis207-lab06.web.app` và `msis207-lab06.firebaseapp.com`, nếu không popup Google báo `auth/unauthorized-domain`.
 3. Trong `Homework_Lab06/.env` đặt `VITE_API_URL=https://<render-app>.onrender.com` (không có `/` ở cuối). Vite ghi các biến `VITE_*` vào bundle lúc build.
 4. Build và deploy từ `Homework_Lab06`:
 
    ```bash
    npm run build -w apps/web
-   npx firebase-tools login          # một lần, mở trình duyệt
-   npx firebase-tools deploy --only hosting --project <project-id>
+   # CLI 15.39.0 đã có trong npx cache và đã đăng nhập từ Lab05. `npx firebase-tools` không ghi version sẽ đòi tải bản mới nhất,
+   # nên ghi rõ version (hoặc gọi thẳng binary trong cache) để khỏi tải lại:
+   npx firebase-tools@15.39.0 deploy --only hosting
    ```
 
 Đổi `VITE_API_URL` hay biến `VITE_*` nào thì phải build và deploy lại web.
