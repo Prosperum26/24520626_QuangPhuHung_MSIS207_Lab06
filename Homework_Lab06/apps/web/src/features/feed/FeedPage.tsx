@@ -9,10 +9,32 @@ import { UploadComposer } from './UploadComposer';
 import { useSocialFeed } from './useSocialFeed';
 
 function Feed({ initial }: { initial: Post[] }) {
-  const { items, addPending, confirm, drop } = useSocialFeed(initial);
+  const { items, send, failed, dismiss, queued, progress, error } = useSocialFeed(initial);
   return (
     <>
-      <UploadComposer onPending={addPending} onPosted={confirm} onFailed={drop} />
+      <UploadComposer onSend={send} progress={progress} error={error} />
+      {queued > 0 && (
+        <p role="status" className={styles.badge}>
+          Pending Sync: {queued} bài chờ có mạng để gửi
+        </p>
+      )}
+      {failed.length > 0 && (
+        <ul aria-label="Bài gửi lỗi" className={styles.failed}>
+          {failed.map((draft) => (
+            <li key={draft.clientRequestId}>
+              <span role="alert">
+                Chưa gửi được “{draft.caption}”: {draft.error}
+              </span>
+              <button type="button" onClick={() => send(draft)}>
+                Thử lại
+              </button>
+              <button type="button" onClick={() => dismiss(draft.clientRequestId)}>
+                Bỏ
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       {items.length === 0 ? (
         <p>Chưa có bằng chứng nào.</p>
       ) : (

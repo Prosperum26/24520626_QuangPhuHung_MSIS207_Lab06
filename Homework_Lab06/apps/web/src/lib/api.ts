@@ -45,8 +45,8 @@ export const getStreak = (signal?: AbortSignal): Promise<StreakSummary> => call(
 export const postMatch = (token: string, body: MatchInput): Promise<StreakSummary> =>
   call(StreakSummarySchema, '/api/v2/matches', authJson(token, body));
 
-export const createPost = (token: string, body: { caption: string; publicId: string }): Promise<Post> =>
-  call(PostSchema, '/api/v2/posts', authJson(token, body));
+export const createPost = (token: string, body: { caption: string; publicId: string; clientRequestId?: string }, signal?: AbortSignal): Promise<Post> =>
+  call(PostSchema, '/api/v2/posts', { ...authJson(token, body), signal });
 
 export const getReels = (signal?: AbortSignal): Promise<Reel[]> => call(z.array(ReelSchema), '/api/v2/reels', { signal });
 

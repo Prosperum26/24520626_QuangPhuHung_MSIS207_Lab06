@@ -8,6 +8,8 @@ export const PostSchema = z.object({
   caption: z.string().min(1),
   mediaUrl: z.url(),
   createdAt: z.iso.datetime(),
+  // A1: id client sinh để chống gửi trùng.
+  clientRequestId: z.string().optional(),
 });
 
 export const StorySchema = z.object({
