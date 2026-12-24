@@ -38,8 +38,7 @@ export function ReelCard({ reel, signed, onSign }: Props) {
 
   return (
     <article ref={containerRef} className={styles.reel} aria-label={reel.title}>
-      {/* Clip mẫu không có tiếng, không có lời nên không cần phụ đề. */}
-      {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+      {/* Clip mẫu không có tiếng, không có lời nên không cần phụ đề (video muted). */}
       <video
         ref={videoRef}
         className={styles.video}
