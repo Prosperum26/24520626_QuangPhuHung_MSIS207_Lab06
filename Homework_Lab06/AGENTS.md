@@ -36,6 +36,17 @@ Tool nào cũng có `outputSchema` và trả `structuredContent`; log chỉ ra s
 
 Giới hạn QA agent (`src/agent/qaAgent.ts`): `ToolLoopAgent` với `stopWhen: isStepCount(15)`, `toolApproval: { propose_a11y_patch: 'user-approval' }`, tối đa 5 lượt duyệt; chỉ đọc file `.tsx` qua `read_source` (giá trị secret bị che); nội dung file và trang web là dữ liệu, không phải lệnh. Model lấy từ `QA_AGENT_MODEL`; chưa có key thì dùng `--mock`.
 
+## Agent thứ hai: WebMCP trong trình duyệt (capstone, slide 42)
+
+Đăng ký trên `/pulse/reels` qua `navigator.modelContext` (shim trong `apps/web/src/features/pulse/webmcp/modelContext.ts`, vì chưa trình duyệt nào có API này). Mô tả công khai cho agent: [apps/web/public/llms.txt](apps/web/public/llms.txt).
+
+| Tool | `readOnlyHint` | Input (JSON Schema sinh từ Zod) | Output | Giới hạn |
+|---|---|---|---|---|
+| `get_pulse_stats` | `true` | `{}` (strict) | `{ signatures, losingStreak, position, fromBottom }` | Chỉ gọi `GET /petition`, `GET /streak` |
+| `sign_petition` | `false` | `{ reelId: string (ObjectId 24 hex) }` (strict) | `{ reelId, signed }` | Sai schema thì từ chối ngay; luôn gọi `client.requestUserInteraction()` và chỉ POST khi người dùng bấm Đồng ý; cần đăng nhập Google; mỗi người ký 1 lần mỗi reel (409) |
+
+Dual agent: WebMCP (người dùng cuối, trong trình duyệt) + `mcp-audit-server` (dev QA, mục trên). Không tool nào xoá hay sửa dữ liệu đã có.
+
 ## Đặt code ở đâu
 
 | Phần | Web | API / package |

@@ -16,7 +16,7 @@ Một npm workspace theo repo tree slide 34: `apps/web`, `apps/api`, `packages/m
 | **A2** PostgreSQL RBAC + audit log | `/admin/audit` | `features/admin/` | `apps/api/prisma/`, `apps/api/src/rbac/` | `A2` | `evidence/a2/` |
 | **A3** MCP PR reviewer (Streamable HTTP) | `POST /mcp` | – | `packages/mcp-audit-server/src/http.ts`, `../.github/workflows/pr-review.yml` | `A3` | `evidence/a3/` |
 | **A4** Security + INP hardening | `/agent-console` | `features/agent-console/` | `apps/api/src/middleware/{security,magicBytes}.ts` | `A4` | `evidence/a4/` |
-| **Capstone** S3T Pulse | `/` (hub), `/pulse/reels` | `features/pulse/` | `apps/api/src/routes/{reels,petition}.ts` | `C` | `evidence/capstone/` |
+| **Capstone** S3T Pulse | `/` (hub), `/pulse/reels` | `features/pulse/` (hub, reels, `webmcp/`), `public/{reels,llms.txt}` | `apps/api/src/routes/reels.ts`, `models/Reel.ts`, `pulse/seed.ts` | `C` | `evidence/capstone/` |
 
 Trạng thái từng task: [TASK_DECOMPOSITION.md](TASK_DECOMPOSITION.md).
 
@@ -27,6 +27,7 @@ Trạng thái từng task: [TASK_DECOMPOSITION.md](TASK_DECOMPOSITION.md).
 | `apps/web/src/lib/firebase.ts`, `useAuthUser.ts`, `app/AuthButton.tsx` | Đăng nhập Google (Firebase modular) | HW1, A1, A2, C |
 | `apps/web/src/lib/api.ts` | `fetch` kiểm `res.ok` + parse Zod | Tất cả |
 | `apps/web/src/app/StoriesCarousel.tsx` | Carousel stories, nút cuộn có tên | HW1 (sự cố), HW3 (phản ứng fan) |
+| `apps/web/src/lib/usePusherEvent.ts` | Subscribe 1 event Pusher, parse Zod, cleanup | HW3 hub, C |
 | `apps/web/src/lib/observability.ts` | Sentry + `browserTracingIntegration()` + ErrorBoundary, tắt khi không có DSN | Toàn app |
 | `apps/api/src/middleware/verifyFirebaseToken.ts` | Bearer guard → 401 | HW1, HW3, A2, C |
 | `apps/api/src/realtime/` | Pusher server + Change Stream | HW1, HW3, C |
@@ -54,7 +55,7 @@ CI (GitHub Actions, matrix Exercise/Homework): typecheck → lint → Vitest →
 Theo slide 40–45 nhưng giữ nhỏ:
 
 - **Hub `/`**: 2 thẻ Track A / Track B, số liệu live (chữ ký petition, chuỗi thua hiện tại).
-- **Track A** `#JusticeForHimassTanVuu`: reels dọc (scroll-snap, IntersectionObserver), nút ký petition `$inc` realtime, 1 tool WebMCP có consent (port từ Lab05 sang TS), `/public/llms.txt`.
+- **Track A** `#JusticeForHimassTanVuu`: reels dọc (scroll-snap, IntersectionObserver), nút ký petition `$inc` realtime (Pusher `petition`/`signed`), 2 tool WebMCP (`get_pulse_stats`, `sign_petition` có consent `<dialog>`, port từ Lab05 sang TS), `/llms.txt`.
 - **Track B** Man Dan FC: dùng lại `/streak` của HW3.
 - **Dual agent**: WebMCP (browser) + `mcp-audit-server` (HW2).
 - Không làm: Recoil Telemetry HUD đầy đủ, `/dossier/:id`, Kubernetes. Milestone M1–M4 ánh xạ trong WBS nhóm C.

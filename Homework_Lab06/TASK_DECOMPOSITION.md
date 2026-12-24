@@ -107,11 +107,11 @@ Postgres chỉ chứa user, role và audit log; post, reel, streak vẫn ở Mon
 
 | ID | Milestone | Việc | Xong khi |
 |---|---|---|---|
-| [ ] C-01 | M1 | Hub `/` với 2 thẻ Track A / Track B và số liệu live (số chữ ký petition, chuỗi thua hiện tại) | e2e hub |
-| [ ] C-02 | M2 | Port Lab05 `features/reels` sang TS: `/pulse/reels` (scroll-snap, IntersectionObserver, `play().catch()`), model `Reel`, 4 clip (368 KB) | Test cleanup của observer |
-| [ ] C-03 | M2 | Port petition: `AppealSignature` unique, `$inc`, Pusher `petition` / `signed` | Stress 50 request đồng thời ra đúng số |
-| [ ] C-04 | M3 | Port WebMCP: shim, `ConsentDialog`, tool, `/public/llms.txt` (từ Lab05) sang TS, không `any` | Test: từ chối consent thì không gọi API |
-| [ ] C-05 | M3 | `AGENTS.md` ghi schema tool của cả 2 agent | Review |
+| [x] C-01 | M1 | Hub `/` với 2 thẻ Track A / Track B và số liệu live (số chữ ký petition, chuỗi thua hiện tại) | e2e hub |
+| [x] C-02 | M2 | Port Lab05 `features/reels` sang TS: `/pulse/reels` (scroll-snap, IntersectionObserver, `play().catch()`), model `Reel`, 4 clip (368 KB) | Test cleanup của observer |
+| [x] C-03 | M2 | Port petition: `AppealSignature` unique, `$inc`, Pusher `petition` / `signed` | Stress 50 request đồng thời ra đúng số |
+| [x] C-04 | M3 | Port WebMCP: shim, `ConsentDialog`, tool, `/public/llms.txt` (từ Lab05) sang TS, không `any` | Test: từ chối consent thì không gọi API |
+| [x] C-05 | M3 | `AGENTS.md` ghi schema tool của cả 2 agent | Review |
 | [ ] C-06 | M4 | CI + Sentry phủ trang capstone, deploy lại, hoàn thiện `AI_FAILURE_AUDIT.md` (**U-10**) | URL live, `evidence/capstone/` |
 
 ## Thứ tự làm
