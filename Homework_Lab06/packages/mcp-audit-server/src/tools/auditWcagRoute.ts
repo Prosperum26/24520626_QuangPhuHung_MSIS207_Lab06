@@ -14,12 +14,15 @@ const NEEDS_NAME: Record<string, string> = {
 };
 // Dòng snapshot dạng `- button "Gửi"`; không có chuỗi trong nháy là không có tên.
 const NODE = /^\s*- (\w+)(?: "(.*?)")?(?: \[(.*?)\])?:?\s*$/;
+// Tên có `:` hoặc `#` thì YAML bọc cả dòng trong nháy đơn: `- 'heading "A: B" [level=2]'` (A3 review bắt được lỗi này).
+const QUOTED = /^(\s*- )'(.*)'(:?)\s*$/;
+const unquote = (text: string) => text.replace(QUOTED, (_all, head: string, body: string, colon: string) => `${head}${body.replaceAll("''", "'")}${colon}`);
 
 export function findIssues(snapshot: string, url: string): Finding[] {
   const findings: Finding[] = [];
   let lastLevel = 0;
   snapshot.split('\n').forEach((text, index) => {
-    const match = NODE.exec(text);
+    const match = NODE.exec(unquote(text));
     if (!match) return;
     const [, role = '', name, attrs = ''] = match;
     const line = index + 1;

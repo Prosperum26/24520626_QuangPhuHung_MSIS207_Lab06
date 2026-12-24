@@ -123,6 +123,17 @@ describe('audit_wcag_route', () => {
     expect(result.isError).toBe(true);
   });
 
+  it('findIssues đọc dòng YAML bị bọc nháy đơn (tên có dấu :), không báo heading-skip giả', () => {
+    const snapshot = [
+      '- heading "S3T Pulse" [level=1]',
+      `- 'heading "Hub: Civic & Media" [level=2]'`,
+      `  - 'heading "Track A · #Justice" [level=3]'`,
+      `  - 'button "It''s: ok"'`,
+    ].join('\n');
+    expect(findIssues(snapshot, 'u')).toEqual([]);
+    expect(findIssues(`- heading "A" [level=1]\n- 'heading "B: c" [level=3]'`, 'u').map((f) => f.rule)).toEqual(['heading-skip']);
+  });
+
   it('findIssues đọc được snapshot YAML', () => {
     const snapshot = ['- heading "A" [level=1]', '- heading "B" [level=2]', '- button "Gửi"', '- link:', '  - /url: /x'].join('\n');
     expect(findIssues(snapshot, 'u').map((f) => [f.rule, f.line])).toEqual([['link-no-name', 4]]);
