@@ -18,10 +18,10 @@ Không dán secret vào chat: điền thẳng vào `Homework_Lab06/.env` (đã g
 |---|---|---|---|---|
 | U-01 | Tạo Sentry (miễn phí) | H3-04 | sentry.io → Create project → platform **React** → copy **DSN** vào `VITE_SENTRY_DSN` | Cài đặt, bắn event thử |
 | U-02 | Chụp ảnh event trên Sentry | H3-04 | Vào Issues, chụp màn hình event thử và lỗi LCP/INP (nếu có) vào `evidence/hw3/` | Ghi vào report |
-| U-03 | Key Gemini + tên model | H2-04, A3-02 | Điền `GOOGLE_GENERATIVE_AI_API_KEY`, `QA_AGENT_MODEL`. **Bỏ qua được**: mình chạy bằng model kịch bản và ghi rõ trong report | Chạy agent thật |
+| U-03 | ~~Key Gemini + tên model~~ **Bỏ** (24/12: không có key, dùng model kịch bản) | H2-04, A3-02 | Điền `GOOGLE_GENERATIVE_AI_API_KEY`, `QA_AGENT_MODEL`. **Bỏ qua được**: mình chạy bằng model kịch bản và ghi rõ trong report | Chạy agent thật |
 | U-04 | Đăng nhập Google và đăng 1 ảnh thật | H1-03 | `npm run dev`, mở `/feed`, đăng nhập, đăng ảnh, báo kết quả | Chụp bằng chứng, sửa lỗi nếu có |
 | U-05 | MongoDB Atlas | H3-06 | Dùng lại cluster M0 của Lab05, thêm database `lab06_homework`, copy chuỗi kết nối vào `MONGODB_URI` (bản deploy) | Seed dữ liệu, kiểm |
-| U-06 | Render | H3-06 | New → Web Service từ repo GitHub Lab06, **Root Directory** `Homework_Lab06`, điền biến môi trường và Secret File `firebase-sa.json` theo `DEPLOY.md` (mình viết) | Kiểm health và 401 sau deploy |
+| U-06 | Render | H3-06 | New → Web Service từ repo GitHub Lab06, **Root Directory** `Homework_Lab06`, điền biến môi trường theo [DEPLOY.md](DEPLOY.md) (không cần file service account) | Kiểm health và 401 sau deploy |
 | U-07 | Firebase Hosting | H3-06 | `npx firebase-tools login` (mở trình duyệt, một lần); tạo site mới `msis207-lab06` trong project Firebase của Lab05; thêm `msis207-lab06.web.app` vào Authentication → Authorized domains | Build và `deploy --only hosting` |
 | U-08 | Lighthouse Accessibility | H3-07, A4-03 | Edge DevTools → Lighthouse → Accessibility, chụp điểm các trang `/feed`, `/streak`, `/` | Sửa nếu < 95 |
 | U-09 | Cho phép đẩy secret GitHub (chỉ khi làm A3 thật) | A3-03 | Trả lời "ok" để mình `gh secret set` key Gemini từ `.env` (không in ra), và bật branch protection cho `main` | Làm và chụp bằng chứng |
@@ -53,18 +53,18 @@ Không dán secret vào chat: điền thẳng vào `Homework_Lab06/.env` (đã g
 | [x] H2-01 | Chép `mcp/src` của Exercise vào `packages/mcp-audit-server`; đổi `check_env_leaks` thành `scan_env_secrets` | Client test list được tool; test cũ vẫn pass |
 | [x] H2-02 | `audit_wcag_route`: Playwright mở URL, `ariaSnapshot()`, bắt nút/link/ô nhập không tên, ảnh thiếu `alt`, heading nhảy cấp; `outputSchema` + `structuredContent` (Challenge C) | Test với trang HTML dựng ngay trong test: có lỗi thì báo đúng; stdout chỉ có JSON-RPC |
 | [x] H2-03 | `propose_a11y_patch` (`readOnlyHint: false`): nhận `{file, line, ariaLabel}`, trả unified diff, chỉ ghi file khi `apply: true` | Test: mặc định không ghi; `apply: true` mới ghi; không thoát khỏi thư mục gốc |
-| [x] H2-04 | `qaAgent`: `isStepCount(15)`, `toolApproval: { propose_a11y_patch: 'user-approval' }`; CLI có `--mock` chạy model kịch bản, có key (**U-03**) thì chạy thật | Test mock: ≤ 15 bước, chờ duyệt mới ghi (chế độ Gemini thật chưa chạy, chờ U-03) |
+| [x] H2-04 | `qaAgent`: `isStepCount(15)`, `toolApproval: { propose_a11y_patch: 'user-approval' }`; CLI có `--mock` chạy model kịch bản, có key (**U-03**) thì chạy thật | Test mock: ≤ 15 bước, chờ duyệt mới ghi (chốt 24/12: không có key Gemini, nộp bằng model kịch bản) |
 | [x] H2-05 | `AGENTS.md` ghi 3 tool và giới hạn agent; bằng chứng | `evidence/hw2/` (log smoke, transcript agent) |
 
 ## H3 — Man Dan FC Tracker, CI/CD, Sentry, deploy (slide 21, 32)
 
 | ID | Việc | Xong khi |
 |---|---|---|
-| [ ] H3-01 | api: hàm thuần `computeStreak` (chuỗi thua liên tiếp) và `computeStanding` (hạng, "thứ 2 từ dưới", delta) | Test biên: danh sách rỗng, hòa cắt chuỗi, bằng điểm |
-| [ ] H3-02 | api: model `Match`, bảng xếp hạng bịa để seed, `GET /api/v2/streak`, `POST /api/v2/matches` (cần token), Pusher `streak` / `updated` | supertest; không token → 401 |
-| [ ] H3-03 | web: `/streak` (số chuỗi thua, bảng hạng, stories fan dùng lại `StoriesCarousel`), cập nhật realtime | Test + e2e |
-| [ ] H3-04 | `lib/observability.ts`: Sentry + `browserTracingIntegration()` + ErrorBoundary (**U-01**); kiểm LCP/INP có tự được đo không | Test: không DSN thì không khởi tạo; event thử hiện trên Sentry (**U-02**) |
-| [ ] H3-05 | e2e Homework (`tests/e2e`): feed, streak, kiểm tên nút; CI chạy trong matrix | CI xanh |
+| [x] H3-01 | api: hàm thuần `computeStreak` (chuỗi thua liên tiếp) và `computeStanding` (hạng, "thứ 2 từ dưới", delta) | Test biên: danh sách rỗng, hòa cắt chuỗi, bằng điểm |
+| [x] H3-02 | api: model `Match`, bảng xếp hạng bịa để seed, `GET /api/v2/streak`, `POST /api/v2/matches` (cần token), Pusher `streak` / `updated` | supertest; không token → 401 |
+| [x] H3-03 | web: `/streak` (số chuỗi thua, bảng hạng, stories fan dùng lại `StoriesCarousel`), cập nhật realtime | Test + e2e |
+| [x] H3-04 | `lib/observability.ts`: Sentry + `browserTracingIntegration()` + ErrorBoundary (**U-01**); kiểm LCP/INP có tự được đo không | Test: không DSN thì không khởi tạo; event thử hiện trên Sentry (**U-02**, chờ DSN) |
+| [x] H3-05 | e2e Homework (`tests/e2e`): feed, streak, kiểm tên nút; CI chạy trong matrix | CI xanh |
 | [ ] H3-06 | `DEPLOY.md` (chép từ Lab05, sửa cho monorepo), `firebase.json`; deploy theo **U-05, U-06, U-07** | URL live; 401 đúng; Pusher realtime chạy trên bản deploy |
 | [ ] H3-07 | README kiến trúc, Lighthouse (**U-08**) ≥ 95, bằng chứng | `evidence/hw3/` |
 

@@ -1,0 +1,6 @@
+# HW3: API build (node dist/server.js), MongoDB compose, 24/12/2026
+GET  /streak -> 200
+   streak=4 position=7 fromBottom=2 delta=0
+POST /matches không token -> 401
+POST /matches token giả   -> 401
+(400 cho body sai, 201 + Pusher streak/updated: apps/api/src/routes/streak.test.ts)

@@ -11,7 +11,7 @@ Một npm workspace theo repo tree slide 34: `apps/web`, `apps/api`, `packages/m
 | Nền dùng chung | – | `apps/web/src/lib/`, `apps/web/src/app/` | `apps/api/src/{env.ts,app.ts,middleware,media,realtime}/` | `H0` | – |
 | **HW1** Media Social Platform | `/feed` | `apps/web/src/features/feed/` | `apps/api/src/routes/{media,posts}.ts`, `models/Post.ts` | `H1` | `evidence/hw1/` |
 | **HW2** MCP server + QA agent | `npm run mcp -w packages/mcp-audit-server` | – | `packages/mcp-audit-server/src/{tools,agent}/` | `H2` | `evidence/hw2/` |
-| **HW3** Man Dan FC tracker, CI, Sentry | `/streak` | `apps/web/src/features/streak/`, `apps/web/src/lib/observability.ts` | `apps/api/src/routes/streak.ts`, `../.github/workflows/ci.yml` | `H3` | `evidence/hw3/` |
+| **HW3** Man Dan FC tracker, CI, Sentry | `/streak` | `apps/web/src/features/streak/`, `apps/web/src/lib/observability.ts` | `apps/api/src/routes/streak.ts`, `streak/{compute,seed}.ts`, `models/Match.ts`, `../.github/workflows/ci.yml` | `H3` | `evidence/hw3/` |
 | **A1** Optimistic + idempotency + offline | `/feed` | `features/feed/` (`useOptimistic`, `offlineQueue.ts`) | `clientRequestId` unique trong `Post` | `A1` | `evidence/a1/` |
 | **A2** PostgreSQL RBAC + audit log | `/admin/audit` | `features/admin/` | `apps/api/prisma/`, `apps/api/src/rbac/` | `A2` | `evidence/a2/` |
 | **A3** MCP PR reviewer (Streamable HTTP) | `POST /mcp` | – | `packages/mcp-audit-server/src/http.ts`, `../.github/workflows/pr-review.yml` | `A3` | `evidence/a3/` |
@@ -26,11 +26,30 @@ Trạng thái từng task: [TASK_DECOMPOSITION.md](TASK_DECOMPOSITION.md).
 |---|---|---|
 | `apps/web/src/lib/firebase.ts`, `useAuthUser.ts`, `app/AuthButton.tsx` | Đăng nhập Google (Firebase modular) | HW1, A1, A2, C |
 | `apps/web/src/lib/api.ts` | `fetch` kiểm `res.ok` + parse Zod | Tất cả |
-| `apps/web/src/lib/usePusherChannel.ts` | Subscribe + cleanup chuẩn | HW1, HW3, C |
+| `apps/web/src/app/StoriesCarousel.tsx` | Carousel stories, nút cuộn có tên | HW1 (sự cố), HW3 (phản ứng fan) |
+| `apps/web/src/lib/observability.ts` | Sentry + `browserTracingIntegration()` + ErrorBoundary, tắt khi không có DSN | Toàn app |
 | `apps/api/src/middleware/verifyFirebaseToken.ts` | Bearer guard → 401 | HW1, HW3, A2, C |
 | `apps/api/src/realtime/` | Pusher server + Change Stream | HW1, HW3, C |
 
-## 3. Capstone S3T Pulse (bản gọn)
+## 3. Kiến trúc (HW3 portfolio)
+
+```text
+Trình duyệt (React 19, Firebase Hosting)
+  ├─ Google sign-in (Firebase Auth) ──── ID token ───┐
+  ├─ ảnh: POST thẳng lên Cloudinary (chữ ký từ API)  │
+  ├─ pusher-js: posts/inserted, streak/updated ◄──┐  │
+  └─ Sentry: lỗi + pageload/navigation (LCP, INP, CLS)
+                                                  │  ▼
+API Express 5 (Render) ── verifyIdToken (401) ── Zod (400)
+  ├─ MongoDB Atlas: Post, Match (Change Stream → Pusher posts)
+  └─ POST /matches → Pusher streak/updated ───────┘
+CI (GitHub Actions, matrix Exercise/Homework): typecheck → lint → Vitest → build → Playwright
+```
+
+- Secret chỉ ở server (`.env` / Render); web chỉ có biến `VITE_*` công khai. Quét bundle: `evidence/hw1/api-checks.txt`.
+- Deploy từng bước: [DEPLOY.md](DEPLOY.md). URL live: _(điền sau khi deploy)_.
+
+## 4. Capstone S3T Pulse (bản gọn)
 
 Theo slide 40–45 nhưng giữ nhỏ:
 
@@ -40,7 +59,7 @@ Theo slide 40–45 nhưng giữ nhỏ:
 - **Dual agent**: WebMCP (browser) + `mcp-audit-server` (HW2).
 - Không làm: Recoil Telemetry HUD đầy đủ, `/dossier/:id`, Kubernetes. Milestone M1–M4 ánh xạ trong WBS nhóm C.
 
-## 4. Chạy
+## 5. Chạy
 
 ```bash
 docker compose up -d          # ở gốc Lab06 (thêm --profile bonus khi làm A2)
