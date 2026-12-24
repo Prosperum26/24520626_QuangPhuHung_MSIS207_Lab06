@@ -38,7 +38,7 @@ export function findIssues(snapshot: string, url: string): Finding[] {
   return findings;
 }
 
-// Slide 31 ghi `page.accessibility.snapshot()`, API này không còn trong Playwright 1.66: dùng `ariaSnapshot()` (Context.md §4 dòng 3).
+// Slide 31 dùng API accessibility snapshot cũ, đã bị gỡ khỏi Playwright 1.66: dùng `ariaSnapshot()` (Context.md §4 dòng 3).
 export async function auditWcagRoute(url: string): Promise<Report> {
   const browser = await chromium.launch();
   try {
