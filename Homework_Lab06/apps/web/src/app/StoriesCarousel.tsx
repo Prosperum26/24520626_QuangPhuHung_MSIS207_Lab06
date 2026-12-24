@@ -1,13 +1,14 @@
 import { useRef } from 'react';
-import type { Story } from '../../types/post';
-import styles from './Feed.module.css';
+import type { Story } from '../types/post';
+import styles from './StoriesCarousel.module.css';
 
-export function StoriesCarousel({ stories }: { stories: Story[] }) {
+// Dùng chung cho stories sự cố (HW1) và phản ứng fan (HW3).
+export function StoriesCarousel({ stories, label = 'Stories sự cố' }: { stories: Story[]; label?: string }) {
   const listRef = useRef<HTMLUListElement>(null);
   const scroll = (direction: 1 | -1) => listRef.current?.scrollBy({ left: direction * 200, behavior: 'smooth' });
 
   return (
-    <section aria-label="Stories sự cố" className={styles.carousel}>
+    <section aria-label={label} className={styles.carousel}>
       <button type="button" aria-label="Story trước" onClick={() => scroll(-1)}>
         ‹
       </button>

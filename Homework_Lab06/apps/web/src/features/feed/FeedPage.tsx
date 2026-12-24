@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
+import { StoriesCarousel } from '../../app/StoriesCarousel';
 import { getPosts } from '../../lib/api';
 import type { Post } from '../../types/post';
 import { EvidencePostCard } from './EvidencePostCard';
 import styles from './Feed.module.css';
 import { incidentStories } from './stories';
-import { StoriesCarousel } from './StoriesCarousel';
 import { UploadComposer } from './UploadComposer';
 import { useSocialFeed } from './useSocialFeed';
 

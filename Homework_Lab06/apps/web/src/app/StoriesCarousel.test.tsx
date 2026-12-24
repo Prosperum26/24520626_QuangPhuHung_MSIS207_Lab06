@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { StoriesCarousel } from './StoriesCarousel';
-import { incidentStories } from './stories';
+import { incidentStories } from '../features/feed/stories';
 
 describe('StoriesCarousel', () => {
   it('liệt kê stories sự cố và cuộn bằng nút có tên', async () => {

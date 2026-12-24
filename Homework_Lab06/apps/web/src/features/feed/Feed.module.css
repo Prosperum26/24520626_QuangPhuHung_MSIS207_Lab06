@@ -13,36 +13,12 @@
   gap: 0.75rem;
 }
 
-.carousel {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.stories {
-  display: flex;
-  gap: 0.75rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.story,
 .card,
 .form {
   border: 1px solid #334155;
   border-radius: 0.75rem;
   background: #1e293b;
   padding: 0.75rem;
-}
-
-.story {
-  display: grid;
-  flex: 0 0 10rem;
-  scroll-snap-align: start;
 }
 
 .stream,
