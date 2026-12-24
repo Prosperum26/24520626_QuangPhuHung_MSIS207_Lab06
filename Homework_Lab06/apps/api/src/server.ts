@@ -7,11 +7,13 @@ import { EnvSchema } from './env.js';
 import { cloudinaryStore } from './media/mediaStore.js';
 import type { VerifyToken } from './middleware/verifyFirebaseToken.js';
 import { watchPosts, type Publish } from './realtime/changeStream.js';
+import { seedReels } from './pulse/seed.js';
 import { seedMatches } from './streak/seed.js';
 
 const env = EnvSchema.parse(process.env);
 await mongoose.connect(env.MONGODB_URI);
 await seedMatches();
+await seedReels();
 
 // Xác minh ID token chỉ cần projectId, không cần service account.
 const firebaseAuth = env.FIREBASE_PROJECT_ID ? getAuth(initializeApp({ projectId: env.FIREBASE_PROJECT_ID })) : null;
