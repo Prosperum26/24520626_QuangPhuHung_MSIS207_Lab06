@@ -6,10 +6,12 @@ import { createApp } from './app.js';
 import { EnvSchema } from './env.js';
 import { cloudinaryStore } from './media/mediaStore.js';
 import type { VerifyToken } from './middleware/verifyFirebaseToken.js';
-import { watchPosts } from './realtime/changeStream.js';
+import { watchPosts, type Publish } from './realtime/changeStream.js';
+import { seedMatches } from './streak/seed.js';
 
 const env = EnvSchema.parse(process.env);
 await mongoose.connect(env.MONGODB_URI);
+await seedMatches();
 
 // Xác minh ID token chỉ cần projectId, không cần service account.
 const firebaseAuth = env.FIREBASE_PROJECT_ID ? getAuth(initializeApp({ projectId: env.FIREBASE_PROJECT_ID })) : null;
@@ -24,12 +26,14 @@ const media =
     ? cloudinaryStore({ cloudName: env.CLOUDINARY_CLOUD_NAME, apiKey: env.CLOUDINARY_API_KEY, apiSecret: env.CLOUDINARY_API_SECRET })
     : null;
 
+let publish: Publish | null = null;
 if (env.PUSHER_APP_ID && env.PUSHER_KEY && env.PUSHER_SECRET && env.PUSHER_CLUSTER) {
   const pusher = new Pusher({ appId: env.PUSHER_APP_ID, key: env.PUSHER_KEY, secret: env.PUSHER_SECRET, cluster: env.PUSHER_CLUSTER, useTLS: true });
-  watchPosts((channel, event, data) => pusher.trigger(channel, event, data));
+  publish = (channel, event, data) => pusher.trigger(channel, event, data);
+  watchPosts(publish);
 }
 
-const app = createApp({ verifyToken, media, origins: env.CLIENT_ORIGIN });
+const app = createApp({ verifyToken, media, origins: env.CLIENT_ORIGIN, publish });
 app.set('trust proxy', env.TRUST_PROXY);
 app.listen(env.PORT, () => {
   console.log(`api listening on http://localhost:${env.PORT} (cloudinary: ${media ? 'on' : 'off'})`);

@@ -5,15 +5,18 @@ import type { MediaStore } from './media/mediaStore.js';
 import { verifyFirebaseToken, type VerifyToken } from './middleware/verifyFirebaseToken.js';
 import { mediaRouter } from './routes/media.js';
 import { postsRouter } from './routes/posts.js';
+import { streakRouter } from './routes/streak.js';
+import type { Publish } from './realtime/changeStream.js';
 
 export interface Deps {
   verifyToken: VerifyToken;
   media: MediaStore | null;
   origins?: string[];
+  publish?: Publish | null;
 }
 
 // Express 5 tự chuyển promise bị reject sang error middleware, route không cần try/catch (slide 11).
-export function createApp({ verifyToken, media, origins = [] }: Deps) {
+export function createApp({ verifyToken, media, origins = [], publish = null }: Deps) {
   const app = express();
   // Web và API deploy khác domain: chỉ origin trong CLIENT_ORIGIN được gọi API từ trình duyệt.
   app.use((req, res, next) => {
@@ -38,6 +41,7 @@ export function createApp({ verifyToken, media, origins = [] }: Deps) {
   if (media) app.use('/api/v2/media', mediaRouter(auth, media));
   else app.use('/api/v2/media', (_req, res) => void res.status(503).json({ error: 'Chưa cấu hình Cloudinary' }));
   app.use('/api/v2/posts', postsRouter(auth, media));
+  app.use('/api/v2', streakRouter(auth, publish));
 
   const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     if (err instanceof ZodError) {
