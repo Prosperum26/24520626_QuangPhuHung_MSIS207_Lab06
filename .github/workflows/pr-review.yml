@@ -1,0 +1,52 @@
+# A3-03: bot review PR bằng MCP server (Streamable HTTP) của Homework_Lab06.
+# Không dùng secret nào (không có key LLM, tóm tắt bằng template), nên PR từ fork cũng chạy được;
+# với fork, GITHUB_TOKEN chỉ có quyền đọc nên chỉ ghi vào Job summary, không comment.
+name: PR review (MCP)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Homework_Lab06
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Homework_Lab06/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build -w apps/web
+      - name: Chạy bản build (vite preview)
+        run: |
+          npm run preview -w apps/web -- --host 127.0.0.1 --port 4173 --strictPort &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4173 > /dev/null && exit 0; sleep 2; done; exit 1
+      - name: Review qua MCP HTTP
+        id: review
+        continue-on-error: true
+        run: npm run review -w packages/mcp-audit-server -- http://127.0.0.1:4173 "$GITHUB_WORKSPACE/review.md"
+      - name: Job summary
+        if: always()
+        run: cat "$GITHUB_WORKSPACE/review.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment lên PR (sửa comment cũ thay vì đăng mới)
+        if: always() && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment ${{ github.event.pull_request.number }} --body-file "$GITHUB_WORKSPACE/review.md" --edit-last --create-if-none
+      - name: Fail nếu bot tìm thấy vấn đề
+        if: steps.review.outcome == 'failure'
+        run: exit 1
