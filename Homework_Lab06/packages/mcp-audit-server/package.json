@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "mcp": "tsx src/server.ts",
+    "smoke": "tsx src/smoke.ts",
+    "agent": "tsx --env-file-if-exists=../../.env src/agent/run.ts",
+    "agent:mock": "tsx src/agent/run.ts --mock",
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run"
