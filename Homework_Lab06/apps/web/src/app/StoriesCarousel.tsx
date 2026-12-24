@@ -12,7 +12,8 @@ export function StoriesCarousel({ stories, label = 'Stories sự cố' }: { stor
       <button type="button" aria-label="Story trước" onClick={() => scroll(-1)}>
         ‹
       </button>
-      <ul ref={listRef} className={styles.stories}>
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- vùng cuộn phải focus được để cuộn bằng phím (WCAG 2.1.1, axe scrollable-region-focusable) */}
+      <ul ref={listRef} className={styles.stories} tabIndex={0} aria-label={label}>
         {stories.map((story) => (
           <li key={story._id} className={styles.story}>
             <strong>{story.username}</strong>

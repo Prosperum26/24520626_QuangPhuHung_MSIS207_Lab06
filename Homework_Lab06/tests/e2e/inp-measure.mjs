@@ -2,7 +2,7 @@
 // Cần: api chạy ở :3001 (npm run dev -w apps/api) và bản build web ở :5173
 // (npm run build -w apps/web && npm run preview -w apps/web -- --port 5173 --strictPort).
 // Dùng: node tests/e2e/inp-measure.mjs [baseUrl] [số lần mỗi chế độ]
-/* global process, console, PerformanceObserver, performance, window */
+/* global process, console, PerformanceObserver, window */
 import { chromium } from '@playwright/test';
 
 const base = process.argv[2] ?? 'http://localhost:5173';

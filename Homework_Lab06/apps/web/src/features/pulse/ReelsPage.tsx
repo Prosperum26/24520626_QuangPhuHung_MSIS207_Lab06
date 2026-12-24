@@ -14,7 +14,8 @@ export function ReelsPage() {
       <h2>#JusticeForHimassTanVuu · Handcam Reels</h2>
       <p role="status">{notice}</p>
       {error && <p role="alert">{error}</p>}
-      <section aria-label="Danh sách clip handcam" className={styles.feed}>
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- vùng cuộn phải focus được để cuộn bằng phím (WCAG 2.1.1, axe scrollable-region-focusable) */}
+      <section aria-label="Danh sách clip handcam" className={styles.feed} tabIndex={0}>
         {reels.map((reel) => (
           <ReelCard key={reel._id} reel={reel} signed={signedIds.has(reel._id)} onSign={(id) => void sign(id)} />
         ))}

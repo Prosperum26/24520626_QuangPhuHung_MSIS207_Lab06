@@ -1,0 +1,5 @@
+/agent-console: axe passes=23 violations=[] small=[] focusable=11 noOutline=[]
+/feed: axe passes=22 violations=[] small=[] focusable=10 noOutline=[]
+/streak: axe passes=26 violations=[] small=[] focusable=12 noOutline=[]
+/pulse/reels: axe passes=22 violations=[] small=[] focusable=12 noOutline=[]
+/: axe passes=19 violations=[] small=[] focusable=9 noOutline=[]

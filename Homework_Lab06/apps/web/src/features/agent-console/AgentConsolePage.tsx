@@ -38,7 +38,8 @@ export function AgentConsolePage() {
         {status === 'error' ? 'Không kết nối được API.' : `${tokens.length} token${status === 'done' ? ', xong' : ''}`}
       </p>
       {/* Không dùng <output> (role status = live region): đọc từng token sẽ làm phiền người dùng trình đọc màn hình. */}
-      <section className={styles.output} aria-label="Câu trả lời của agent">
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- vùng cuộn phải focus được để cuộn bằng phím (WCAG 2.1.1, axe scrollable-region-focusable) */}
+      <section className={styles.output} aria-label="Câu trả lời của agent" tabIndex={0}>
         {tokens.map((token, index) => (
           <span key={index}>{token} </span>
         ))}
