@@ -26,7 +26,7 @@ export function HubPage() {
   return (
     <div className={styles.page}>
       <h2>S3T Pulse: Verified Civic &amp; Media Hub</h2>
-      <button type="button">
+      <button type="button" aria-label="Bật thông báo khi có chữ ký mới">
         <span aria-hidden="true">🔔</span>
       </button>
       <div className={styles.cards}>
