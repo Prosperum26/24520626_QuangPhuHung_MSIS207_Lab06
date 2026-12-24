@@ -10,7 +10,7 @@ vi.mock('pusher-js', () => ({
       bind: (_event: string, handler: (data: unknown) => void) => {
         pusher.handler = handler;
       },
-      unbind_all: vi.fn(),
+      unbind: vi.fn(),
     });
     unsubscribe = vi.fn();
     disconnect = pusher.disconnect;

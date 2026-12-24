@@ -11,7 +11,7 @@ vi.mock('pusher-js', () => ({
   default: class {
     subscribe = (channel: string) => ({
       bind: (event: string, handler: (data: unknown) => void) => pusher.handlers.set(`${channel}/${event}`, handler),
-      unbind_all: vi.fn(),
+      unbind: vi.fn(),
     });
     unsubscribe = vi.fn();
     disconnect = vi.fn();

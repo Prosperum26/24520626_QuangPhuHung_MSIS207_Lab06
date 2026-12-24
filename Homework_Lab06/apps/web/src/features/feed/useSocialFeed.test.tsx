@@ -117,11 +117,11 @@ describe('useSocialFeed (HW1 + A1)', () => {
     expect(ids(result.current.items)).toEqual(['real-off', 'p1', 'p2']);
   });
 
-  it('unmount thì dọn đủ 3 bước Pusher', () => {
+  it('unmount thì gỡ handler và unsubscribe, giữ kết nối dùng chung', () => {
     const { unmount } = renderHook(() => useSocialFeed(posts));
     unmount();
-    expect(fakePusher.unbindAll).toHaveBeenCalled();
+    expect(fakePusher.unbind).toHaveBeenCalledWith('inserted', expect.any(Function));
     expect(fakePusher.unsubscribe).toHaveBeenCalledWith('posts');
-    expect(fakePusher.disconnect).toHaveBeenCalled();
+    expect(fakePusher.disconnect).not.toHaveBeenCalled();
   });
 });
