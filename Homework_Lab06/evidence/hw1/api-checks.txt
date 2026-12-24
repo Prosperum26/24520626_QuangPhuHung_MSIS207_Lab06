@@ -11,3 +11,5 @@ CLOUDINARY_SECRET trong bundle: 0 file
 PUSHER_SECRET trong bundle: 0 file
 chuỗi 'private_key' trong bundle: 0 file
 chuỗi 'cloudinary://' trong bundle: 0 file
+
+# H1-03 chạy thật (24/12/2026): đăng nhập Google, đăng ảnh thật lên Cloudinary, tab thứ hai nhận post qua Pusher: OK (người làm lab tự kiểm tra)
