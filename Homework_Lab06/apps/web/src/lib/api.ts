@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { PostSchema, type Post } from '../types/post';
+import { PetitionSchema, ReelSchema, SignedSchema, type Reel, type Signed } from '../types/pulse';
 import { StreakSummarySchema, type MatchInput, type StreakSummary } from '../types/streak';
 
 const SignResponseSchema = z.object({ uploadUrl: z.url(), fields: z.record(z.string(), z.string()) });
@@ -8,13 +9,22 @@ export type SignResponse = z.infer<typeof SignResponseSchema>;
 // Deploy: web (Firebase Hosting) và API (Render) khác domain, nên gọi qua VITE_API_URL.
 const BASE = import.meta.env.VITE_API_URL ?? '';
 
+// Giữ status để UI phân biệt được, ví dụ 409 "đã ký rồi".
+export class ApiError extends Error {
+  readonly status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
 // Luôn kiểm res.ok rồi mới parse (Challenge D, slide 28).
 async function call<T>(schema: z.ZodType<T>, url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE}${url}`, init);
   if (!res.ok) {
-    if (res.status === 401) throw new Error('Phiên đăng nhập không hợp lệ');
-    if (res.status === 503) throw new Error('Server chưa cấu hình kho ảnh');
-    throw new Error(`Yêu cầu thất bại (${res.status})`);
+    if (res.status === 401) throw new ApiError(401, 'Phiên đăng nhập không hợp lệ');
+    if (res.status === 503) throw new ApiError(503, 'Server chưa cấu hình kho ảnh');
+    throw new ApiError(res.status, `Yêu cầu thất bại (${res.status})`);
   }
   return schema.parse(await res.json());
 }
@@ -37,3 +47,10 @@ export const postMatch = (token: string, body: MatchInput): Promise<StreakSummar
 
 export const createPost = (token: string, body: { caption: string; publicId: string }): Promise<Post> =>
   call(PostSchema, '/api/v2/posts', authJson(token, body));
+
+export const getReels = (signal?: AbortSignal): Promise<Reel[]> => call(z.array(ReelSchema), '/api/v2/reels', { signal });
+
+export const getPetition = (signal?: AbortSignal) => call(PetitionSchema, '/api/v2/petition', { signal });
+
+export const signReel = (token: string, reelId: string): Promise<Signed> =>
+  call(SignedSchema, `/api/v2/reels/${encodeURIComponent(reelId)}/signatures`, authJson(token, {}));
