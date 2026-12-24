@@ -31,6 +31,8 @@ jobs:
         working-directory: .
         run: docker compose up -d --wait mongo
       - run: npm ci
+      # Cài trước Vitest: test audit_wcag_route (HW2) mở Chromium thật.
+      - run: npx playwright install --with-deps chromium
       - name: Gate 1 - TypeScript strict
         run: npm run typecheck
       - name: Gate 2 - ESLint
@@ -40,7 +42,6 @@ jobs:
       - run: npm run build
       - name: Audit secret và WCAG (tool MCP)
         run: npm run audit --if-present
-      - run: npx playwright install --with-deps chromium
       - name: Gate 4 - Playwright
         run: npm run e2e
       - uses: actions/upload-artifact@v7
