@@ -39,3 +39,16 @@ describe('A4: magic bytes, không tin đuôi file hay mimetype', () => {
     expect(sniffImage(Buffer.from(bytes))).toBe(expected);
   });
 });
+
+describe('A4: luồng token giả lập', () => {
+  it('trả đúng số token dạng text/plain', async () => {
+    const res = await request(app).get('/api/v2/agent/stream?tokens=40');
+    expect(res.status).toBe(200);
+    expect(res.headers['content-type']).toContain('text/plain');
+    expect(res.text.trim().split(' ')).toHaveLength(40);
+  });
+
+  it('tokens ngoài khoảng 1–5000 thì 400', async () => {
+    expect((await request(app).get('/api/v2/agent/stream?tokens=99999')).status).toBe(400);
+  });
+});

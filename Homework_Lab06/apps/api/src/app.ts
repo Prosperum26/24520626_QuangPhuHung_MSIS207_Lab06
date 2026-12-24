@@ -4,6 +4,7 @@ import { ZodError } from 'zod';
 import type { MediaStore } from './media/mediaStore.js';
 import { securityHeaders } from './middleware/security.js';
 import { verifyFirebaseToken, type VerifyToken } from './middleware/verifyFirebaseToken.js';
+import { agentStreamRouter } from './routes/agentStream.js';
 import { mediaRouter } from './routes/media.js';
 import { postsRouter } from './routes/posts.js';
 import { reelsRouter } from './routes/reels.js';
@@ -46,6 +47,7 @@ export function createApp({ verifyToken, media, origins = [], publish = null }: 
   app.use('/api/v2/posts', postsRouter(auth, media));
   app.use('/api/v2', streakRouter(auth, publish));
   app.use('/api/v2', reelsRouter(auth, publish));
+  app.use('/api/v2', agentStreamRouter());
 
   const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     if (err instanceof ZodError) {
