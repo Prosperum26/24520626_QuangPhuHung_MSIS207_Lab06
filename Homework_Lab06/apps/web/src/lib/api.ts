@@ -8,6 +8,7 @@ export type SignResponse = z.infer<typeof SignResponseSchema>;
 
 // Deploy: web (Firebase Hosting) và API (Render) khác domain, nên gọi qua VITE_API_URL.
 const BASE = import.meta.env.VITE_API_URL ?? '';
+export const apiUrl = (path: string) => `${BASE}${path}`;
 
 // Giữ status để UI phân biệt được, ví dụ 409 "đã ký rồi".
 export class ApiError extends Error {

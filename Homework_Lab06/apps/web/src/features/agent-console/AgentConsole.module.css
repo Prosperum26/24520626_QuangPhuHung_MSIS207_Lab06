@@ -1,0 +1,47 @@
+.page {
+  display: grid;
+  gap: 1rem;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.modes {
+  display: grid;
+  gap: 0.5rem;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+}
+
+.modes label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+.modes input {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.actions button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.output {
+  display: block;
+  max-height: 50vh;
+  overflow-y: auto;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+  background: #1e293b;
+  padding: 0.75rem;
+  line-height: 1.6;
+}

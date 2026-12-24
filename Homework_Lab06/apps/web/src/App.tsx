@@ -1,5 +1,6 @@
 import { NavLink, Route, Routes } from 'react-router';
 import { AuthButton } from './app/AuthButton';
+import { AgentConsolePage } from './features/agent-console/AgentConsolePage';
 import { FeedPage } from './features/feed/FeedPage';
 import { HubPage } from './features/pulse/HubPage';
 import { ReelsPage } from './features/pulse/ReelsPage';
@@ -43,7 +44,8 @@ export default function App() {
           <Route path="/feed" element={<FeedPage />} />
           <Route path="/streak" element={<StreakPage />} />
           <Route path="/pulse/reels" element={<ReelsPage />} />
-          {sections.slice(3).map((s) => (
+          <Route path="/agent-console" element={<AgentConsolePage />} />
+          {sections.slice(3, 4).map((s) => (
             <Route key={s.path} path={s.path} element={<Pending title={s.label} />} />
           ))}
         </Routes>
