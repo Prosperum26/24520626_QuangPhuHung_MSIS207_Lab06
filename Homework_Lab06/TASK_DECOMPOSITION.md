@@ -41,10 +41,10 @@ Không dán secret vào chat: điền thẳng vào `Homework_Lab06/.env` (đã g
 
 | ID | Việc | Xong khi |
 |---|---|---|
-| [ ] H1-01 | web: `StoriesCarousel` (stories sự cố, cuộn bằng bàn phím) và `EvidencePostCard` (`<button aria-pressed>`, `loading="lazy"`, `key` ở `.map()`) | Test role/aria; không warning |
-| [ ] H1-02 | web: `UploadComposer` (chép `MediaUpload` của Ex1: XHR có progress, lỗi `role="alert"`) và `useSocialFeed`: delta dedupe (Challenge B) + optimistic cơ bản (thẻ "đang gửi" thay bằng thẻ thật) | Test: event trùng không nhân đôi; lỗi thì thẻ tạm biến mất |
+| [x] H1-01 | web: `StoriesCarousel` (stories sự cố, cuộn bằng bàn phím) và `EvidencePostCard` (`<button aria-pressed>`, `loading="lazy"`, `key` ở `.map()`) | Test role/aria; không warning |
+| [x] H1-02 | web: `UploadComposer` (chép `MediaUpload` của Ex1: XHR có progress, lỗi `role="alert"`) và `useSocialFeed`: delta dedupe (Challenge B) + optimistic cơ bản (thẻ "đang gửi" thay bằng thẻ thật) | Test: event trùng không nhân đôi; lỗi thì thẻ tạm biến mất |
 | [ ] H1-03 | Chạy thật: đăng nhập Google và đăng ảnh (**U-04**) | Ảnh trên Cloudinary hiện ở tab thứ hai qua Pusher |
-| [ ] H1-04 | Bằng chứng HW1: e2e `EVIDENCE=1`, log 401/400, quét bundle không có secret | `evidence/hw1/` |
+| [x] H1-04 | Bằng chứng HW1: e2e `EVIDENCE=1`, log 401/400, quét bundle không có secret | `evidence/hw1/` |
 
 ## H2 — Custom Web-Dev MCP Server & QA Agent (slide 20, 31)
 

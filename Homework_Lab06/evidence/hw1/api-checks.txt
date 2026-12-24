@@ -1,0 +1,13 @@
+# HW1: API thật (Firebase Admin, Cloudinary, MongoDB compose), 24/12/2026
+GET  /health                       -> 200
+GET  /posts                        -> 200
+POST /posts không token            -> 401
+POST /media/sign token giả         -> 401
+CORS origin http://localhost:5173   -> Access-Control-Allow-Origin: http://localhost:5173
+CORS origin lạ                     -> 0 header
+(400 cho MIME sai / > 5MB: test apps/api/src/app.test.ts)
+# Quét bundle apps/web/dist (vite build), 24/12/2026
+CLOUDINARY_SECRET trong bundle: 0 file
+PUSHER_SECRET trong bundle: 0 file
+chuỗi 'private_key' trong bundle: 0 file
+chuỗi 'cloudinary://' trong bundle: 0 file
