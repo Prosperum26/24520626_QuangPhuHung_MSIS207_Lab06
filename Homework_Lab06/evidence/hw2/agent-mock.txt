@@ -1,0 +1,38 @@
+# HW2 agent --mock (model kịch bản, chưa có key Gemini), 24/12/2026
+## lần 1: duyệt y
+[mock] dự án mẫu: %TEMP%\lab06-mcp-1R8FoG
+
+propose_a11y_patch cần duyệt:
+--- a/src/Toolbar.tsx
++++ b/src/Toolbar.tsx
+@@ -2,1 +2,1 @@
+-  <button type="button" onClick={onClose}><svg aria-hidden="true" /></button>
++  <button aria-label="Đóng thanh công cụ" type="button" onClick={onClose}><svg aria-hidden="true" /></button>
+
+Duyệt? (y/N) y
+
+agent: Không lộ secret. Đã đề xuất aria-label cho nút đóng ở src/Toolbar.tsx:2.
+
+sau khi chạy:
+export const Toolbar = ({ onClose }: { onClose: () => void }) => (
+  <button aria-label="Đóng thanh công cụ" type="button" onClick={onClose}><svg aria-hidden="true" /></button>
+);
+
+## lần 2: từ chối n
+[mock] dự án mẫu: %TEMP%\lab06-mcp-9JiZ4U
+
+propose_a11y_patch cần duyệt:
+--- a/src/Toolbar.tsx
++++ b/src/Toolbar.tsx
+@@ -2,1 +2,1 @@
+-  <button type="button" onClick={onClose}><svg aria-hidden="true" /></button>
++  <button aria-label="Đóng thanh công cụ" type="button" onClick={onClose}><svg aria-hidden="true" /></button>
+
+Duyệt? (y/N) N
+
+agent: Không lộ secret. Đã đề xuất aria-label cho nút đóng ở src/Toolbar.tsx:2.
+
+sau khi chạy:
+export const Toolbar = ({ onClose }: { onClose: () => void }) => (
+  <button type="button" onClick={onClose}><svg aria-hidden="true" /></button>
+);

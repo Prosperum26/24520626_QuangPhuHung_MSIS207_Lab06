@@ -1,0 +1,16 @@
+# HW2 smoke: client MCP qua stdio, web dev server localhost:5173, 24/12/2026
+tools: scan_env_secrets (readOnlyHint=true), audit_wcag_route (readOnlyHint=true), propose_a11y_patch (readOnlyHint=false)
+
+## scan_env_secrets {"dir":"apps"} isError=false
+{
+  "clean": true,
+  "scanned": 50,
+  "findings": []
+}
+
+## audit_wcag_route {"url":"http://localhost:5173/feed"} isError=false
+{
+  "clean": true,
+  "scanned": 1,
+  "findings": []
+}
